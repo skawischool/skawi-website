@@ -67,7 +67,7 @@ main > .pricing {
 /* Unified typography */
 /* SKAWI typography system — desktop design sizes. */
 :root {
-  --type-family: Inter, sans-serif;
+  --type-family: Inter;
   --type-eyebrow: 16px;
   --type-author: 12px;
   --type-heading: 64px;

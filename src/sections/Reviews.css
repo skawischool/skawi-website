@@ -5,7 +5,7 @@
   min-height: 1002px;
   background: #023536;
   color: #F6FFFC;
-  font-family: Inter,sans-serif;
+  font-family: Inter;
   overflow: hidden;
   box-sizing: border-box;
   padding: 60px 0 164px;
@@ -89,7 +89,7 @@
 
 .reviews__text {
   margin: 24px 22px 0;
-  font: 400 16px/1.4 Inter,sans-serif;
+  font: 400 16px/1.4 Inter;
   white-space: pre-line;
   overflow-wrap: anywhere;
   display: -webkit-box;
@@ -110,7 +110,7 @@
   border: 0;
   background: none;
   color: inherit;
-  font: 600 14px/1.4 Inter,sans-serif;
+  font: 600 14px/1.4 Inter;
   cursor: pointer;
 }
 
