@@ -396,3 +396,30 @@
     transition: none;
   }
 }
+
+/* Unified typography */
+.hero-header__nav a,
+.hero-header__group-trigger,
+.hero-header__direct .hero-header__unavailable {
+  font-family: var(--type-family);
+  font-size: var(--type-menu);
+  font-weight: var(--type-medium);
+  line-height: 1.1;
+}
+
+.hero-header__cta {
+  font-family: var(--type-family);
+  font-size: var(--type-button);
+  font-weight: var(--type-semibold);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1550px) {
+  .hero-header__nav a,
+  .hero-header__group-trigger,
+  .hero-header__direct .hero-header__unavailable,
+  .hero-header__cta {
+    font-size: 15px;
+  }
+}

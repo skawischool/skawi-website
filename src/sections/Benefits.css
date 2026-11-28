@@ -371,3 +371,90 @@
     top: min(var(--section-top-inset), 10%);
   }
 }
+
+/* Unified typography */
+.benefits__heading {
+  font-family: var(--type-family);
+  font-size: var(--type-subheading);
+  font-weight: var(--type-medium);
+  line-height: var(--type-heading-leading);
+}
+
+.benefits__card h3 {
+  font-family: var(--type-family);
+  font-size: var(--type-card-heading);
+  font-weight: var(--type-medium);
+  line-height: var(--type-heading-leading);
+}
+
+.benefits__card p {
+  font-family: var(--type-family);
+  font-size: var(--type-body-large);
+  font-weight: var(--type-regular);
+  line-height: var(--type-body-leading);
+}
+
+.benefits__quote {
+  font-family: var(--type-family);
+  font-size: var(--type-eyebrow);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+  letter-spacing: var(--type-label-spacing);
+}
+
+.benefits__quote em {
+  font-family: var(--type-family);
+  font-size: var(--type-author);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+  font-style: italic;
+  letter-spacing: var(--type-author-spacing);
+}
+
+.benefits__intro {
+  font-family: var(--type-family);
+  font-size: var(--type-description);
+  font-weight: var(--type-regular);
+  line-height: var(--type-body-leading);
+}
+
+.benefits__card-number,
+.benefits__pagination {
+  font-family: var(--type-family);
+  font-size: var(--type-progress);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+}
+
+.benefits__motto {
+  font-family: var(--type-family);
+  font-size: var(--type-card-heading);
+  font-weight: var(--type-medium);
+  line-height: var(--type-heading-leading);
+}
+
+@media (max-width: 800px) {
+  .benefits__heading {
+    font-size: clamp(22px, 5.4cqw, 38px);
+  }
+  .benefits__card h3 {
+    font-size: clamp(19px, 5vw, 28px);
+  }
+  .benefits__card p {
+    font-size: clamp(13px, 3.5vw, 19px);
+  }
+  .benefits__quote {
+    font-size: 10px;
+  }
+  .benefits__intro {
+    font-size: clamp(12px, 3.3cqw, 17px);
+  }
+  .benefits__motto {
+    font-size: clamp(18px, 4.8cqw, 30px);
+  }
+}
+@media (min-width: 801px) and (max-height: 700px) {
+  .benefits__card p {
+    font-size: clamp(13px, 2.2vh, 20px);
+  }
+}

@@ -161,3 +161,30 @@
     top: auto;
   }
 }
+
+/* Unified typography */
+.awards__topline {
+  font-family: var(--type-family);
+  font-size: var(--type-eyebrow);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+  letter-spacing: var(--type-label-spacing);
+  text-transform: uppercase;
+}
+
+.awards__quote {
+  font-family: var(--type-family);
+  font-size: var(--type-eyebrow);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+  letter-spacing: var(--type-label-spacing);
+}
+
+.awards__signature {
+  font-family: var(--type-family);
+  font-size: var(--type-author);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+  font-style: italic;
+  letter-spacing: var(--type-author-spacing);
+}

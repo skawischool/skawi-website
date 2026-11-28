@@ -63,3 +63,50 @@ main > .enrollment,
 main > .pricing {
   margin-top: var(--section-gap);
 }
+
+/* Unified typography */
+/* SKAWI typography system — desktop design sizes. */
+:root {
+  --type-family: Inter, sans-serif;
+  --type-eyebrow: 16px;
+  --type-author: 12px;
+  --type-heading: 64px;
+  --type-subheading: 48px;
+  --type-card-heading: 32px;
+  --type-body-large: 20px;
+  --type-description: 18px;
+  --type-list: 16px;
+  --type-field: 16px;
+  --type-button: 18px;
+  --type-progress: 26px;
+  --type-menu: 18px;
+  --type-label-spacing: 0.7px;
+  --type-author-spacing: 0.6px;
+  --type-heading-leading: 1.1;
+  --type-body-leading: 1.4;
+  --type-placeholder-opacity: 0.4;
+  --type-regular: 400;
+  --type-medium: 500;
+  --type-semibold: 600;
+  --type-bold: 700;
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --type-heading: clamp(32px, 5.5vw, 64px);
+    --type-subheading: clamp(28px, 4.5vw, 48px);
+    --type-card-heading: clamp(22px, 3.4vw, 32px);
+  }
+}
+
+@media (max-width: 650px) {
+  :root {
+    --type-eyebrow: 12px;
+    --type-author: 11px;
+    --type-body-large: 16px;
+    --type-description: 16px;
+    --type-button: 14px;
+    --type-progress: 18px;
+    --type-menu: 16px;
+  }
+}

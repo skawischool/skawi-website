@@ -200,3 +200,51 @@
     padding-top: var(--section-top-inset);
   }
 }
+
+/* Unified typography */
+.about-us__eyebrow {
+  font-family: var(--type-family);
+  font-size: var(--type-eyebrow);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+  letter-spacing: var(--type-label-spacing);
+  text-transform: uppercase;
+}
+
+.about-us__title {
+  font-family: var(--type-family);
+  font-size: var(--type-subheading);
+  font-weight: var(--type-medium);
+  line-height: var(--type-heading-leading);
+}
+
+.about-us__signature {
+  font-family: var(--type-family);
+  font-size: var(--type-author);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+  font-style: italic;
+  letter-spacing: var(--type-author-spacing);
+}
+
+.about-us__body {
+  font-family: var(--type-family);
+  font-size: var(--type-body-large);
+  font-weight: var(--type-regular);
+  line-height: var(--type-body-leading);
+}
+
+@media (min-width: 801px) {
+  .about-us__title {
+    top: 112px;
+    width: 730px;
+  }
+  .about-us__signature {
+    top: 242px;
+  }
+}
+@media (max-width: 480px) {
+  .about-us__title {
+    font-size: 29px;
+  }
+}

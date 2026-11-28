@@ -351,3 +351,61 @@
 .pricing {
   padding-top: var(--section-top-inset);
 }
+
+/* Unified typography */
+.pricing__topline {
+  font-family: var(--type-family);
+  font-size: var(--type-eyebrow);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+  letter-spacing: var(--type-label-spacing);
+  text-transform: uppercase;
+}
+
+.pricing__head h3,
+.pricing__card--2 .pricing__head h3 {
+  font-family: var(--type-family);
+  font-size: var(--type-card-heading);
+  font-weight: var(--type-medium);
+  line-height: var(--type-heading-leading);
+}
+
+.pricing__head span,
+.pricing__description {
+  font-family: var(--type-family);
+  font-size: var(--type-description);
+  font-weight: var(--type-regular);
+  line-height: var(--type-body-leading);
+}
+
+.pricing__price {
+  font-family: var(--type-family);
+  font-size: var(--type-subheading);
+  font-weight: var(--type-medium);
+  line-height: var(--type-heading-leading);
+}
+
+.pricing__features {
+  font-family: var(--type-family);
+  font-size: var(--type-list);
+  font-weight: var(--type-regular);
+  line-height: var(--type-body-leading);
+}
+
+.pricing__cta {
+  font-family: var(--type-family);
+  font-size: var(--type-button);
+  font-weight: var(--type-semibold);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1550px) {
+  .pricing__head h3,
+  .pricing__card--2 .pricing__head h3 {
+    font-size: clamp(22px, 2.1vw, 32px);
+  }
+  .pricing__cta {
+    font-size: clamp(12px, 1.15vw, 18px);
+  }
+}

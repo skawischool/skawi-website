@@ -66,3 +66,20 @@
     height: 19px;
   }
 }
+
+/* Unified typography */
+.language-switcher__button {
+  font-family: var(--type-family);
+  font-size: var(--type-menu);
+  font-weight: var(--type-medium);
+  line-height: 1.1;
+}
+
+.language-switcher__button.is-active {
+  font-weight: var(--type-bold);
+}
+@media (max-width: 1100px) {
+  .language-switcher__button {
+    font-size: 14px;
+  }
+}

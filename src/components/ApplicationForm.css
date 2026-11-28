@@ -1067,3 +1067,86 @@
     gap: 40px
   }
 }
+
+/* Unified typography */
+.application__top {
+  font-family: var(--type-family);
+  font-size: var(--type-eyebrow);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+  letter-spacing: var(--type-label-spacing);
+  text-transform: uppercase;
+}
+
+.application__intro h2 {
+  font-family: var(--type-family);
+  font-size: var(--type-heading);
+  font-weight: var(--type-medium);
+  line-height: var(--type-heading-leading);
+}
+
+.application__content--3 h2 {
+  font-family: var(--type-family);
+  font-size: var(--type-subheading);
+  font-weight: var(--type-medium);
+  line-height: var(--type-heading-leading);
+}
+
+.application__intro p,
+.application__content--3 p {
+  font-family: var(--type-family);
+  font-size: var(--type-description);
+  font-weight: var(--type-regular);
+  line-height: var(--type-body-leading);
+}
+
+.application__field,
+.application__field input,
+.application__content textarea,
+.application__option,
+.application__privacy,
+.application__content legend,
+.application__delivery-heading {
+  font-family: var(--type-family);
+  font-size: var(--type-field);
+  font-weight: var(--type-regular);
+  line-height: var(--type-body-leading);
+}
+
+.application__progress,
+.application__counter {
+  font-family: var(--type-family);
+  font-size: var(--type-progress);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+}
+
+.application__action.pricing__cta {
+  font-family: var(--type-family);
+  font-size: var(--type-button);
+  font-weight: var(--type-semibold);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.application__field input::placeholder,
+.application__content textarea::placeholder {
+  font-family: var(--type-family);
+  font-size: var(--type-field);
+  font-weight: var(--type-regular);
+  line-height: var(--type-body-leading);
+  opacity: var(--type-placeholder-opacity);
+}
+
+.application__content--3 h3 {
+  font-family: var(--type-family);
+  font-size: var(--type-progress);
+  font-weight: var(--type-regular);
+  line-height: 1.1;
+}
+
+@media (max-width: 480px) {
+  .application__content--3 h3 {
+    font-size: 22px;
+  }
+}
