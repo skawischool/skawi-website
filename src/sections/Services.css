@@ -333,7 +333,7 @@
     width: 238px;
   }
   .services__nav-item {
-    font-size: 14px;
+    font-size: 16px;
   }
   .services__benefits li {
     font-size: 18px;
@@ -457,7 +457,7 @@
   }
   .services__nav-item {
     white-space: normal;
-    font-size: 10px;
+    font-size: 16px;
     min-height: 24px;
     line-height: 1.2;
   }
@@ -538,7 +538,6 @@
   line-height: var(--type-body-leading);
 }
 
-.services__nav-item,
 .services__benefits li {
   font-family: var(--type-family);
   font-size: var(--type-list);
@@ -560,7 +559,7 @@
 }
 @media (max-width: 650px) {
   .services__nav-item {
-    font-size: 10px;
+    font-size: 16px;
   }
   .services__title {
     font-size: clamp(28px, 7vw, 40px);
@@ -568,4 +567,10 @@
   .services__benefits li {
     font-size: 14px;
   }
+}
+
+.services__nav-item {
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 400;
 }
