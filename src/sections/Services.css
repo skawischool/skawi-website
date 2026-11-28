@@ -574,3 +574,16 @@
   font-size: 16px;
   font-weight: 400;
 }
+
+/* Service navigation and centered pagination. */
+.services__nav-item {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.services__pagination {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}

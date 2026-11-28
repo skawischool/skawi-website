@@ -248,3 +248,67 @@
     font-size: 29px;
   }
 }
+
+/* About Us typography from the approved design. */
+.about-us__eyebrow {
+  color: var(--color, #023536);
+  font-family: Inter;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 110%;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.about-us__title {
+  color: var(--color, #023536);
+  text-align: center;
+  font-family: Inter;
+  font-size: 36px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 110%;
+}
+
+.about-us__signature {
+  color: var(--color, #023536);
+  text-align: center;
+  font-family: Inter;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 110%;
+  letter-spacing: 0.6px;
+  text-transform: capitalize;
+}
+
+.about-us__body {
+  color: var(--color, #023536);
+  text-align: center;
+  font-family: Inter;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 160%;
+  width: 584px;
+  min-height: 255px;
+}
+
+@media (min-width: 801px) {
+  .about-us__title {
+    width: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-us__title {
+    font-size: 29px;
+  }
+
+  .about-us__body {
+    width: auto;
+    min-height: 0;
+    font-size: 16px;
+  }
+}

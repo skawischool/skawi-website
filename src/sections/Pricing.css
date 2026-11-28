@@ -409,3 +409,65 @@
     font-size: clamp(12px, 1.15vw, 18px);
   }
 }
+
+/* Identical typography for all three pricing cards. */
+.pricing__head h3,
+.pricing__card--2 .pricing__head h3 {
+  font-family: Inter;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 110%;
+}
+
+.pricing__head span,
+.pricing__description {
+  font-family: Inter;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 140%;
+}
+
+.pricing__price {
+  font-family: Inter;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 110%;
+}
+
+.pricing__features {
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 140%;
+}
+
+.pricing__cta {
+  font-family: Inter;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 110%;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1550px) {
+  .pricing__head h3,
+  .pricing__card--2 .pricing__head h3 {
+    font-size: clamp(22px, 2.1vw, 32px);
+  }
+
+  .pricing__cta {
+    font-size: clamp(12px, 1.15vw, 18px);
+  }
+}
+
+@media (max-width: 950px) {
+  .pricing__price {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 440px) {
+  .pricing__price {
+    font-size: 36px;
+  }
+}

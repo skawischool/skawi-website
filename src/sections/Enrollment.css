@@ -380,3 +380,43 @@
     font-size: clamp(22px, 2.1vw, 32px);
   }
 }
+
+/* Approved enrollment card typography. */
+.enrollment__card-head span {
+  font-family: Inter;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 110%;
+}
+
+.enrollment__card-head h3 {
+  font-family: Inter;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 110%;
+}
+
+.enrollment__lead {
+  font-family: Inter;
+  font-size: 30px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: 0.3px;
+}
+
+.enrollment__description {
+  font-family: Inter;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 140.035%;
+}
+
+@media (max-width: 1450px) {
+  .enrollment__lead {
+    font-size: clamp(23px, 2.1vw, 30px);
+  }
+}
