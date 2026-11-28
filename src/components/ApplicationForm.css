@@ -1092,8 +1092,7 @@
   line-height: var(--type-heading-leading);
 }
 
-.application__intro p,
-.application__content--3 p {
+.application__intro p {
   font-family: var(--type-family);
   font-size: var(--type-description);
   font-weight: var(--type-regular);
@@ -1148,5 +1147,22 @@
 @media (max-width: 480px) {
   .application__content--3 h3 {
     font-size: 22px;
+  }
+}
+
+.application__content--3 p {
+  font-family: Inter;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 160%;
+  text-align: center;
+  width: 584px;
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .application__content--3 p {
+    font-size: 16px;
   }
 }

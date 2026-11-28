@@ -427,10 +427,12 @@
 }
 
 .benefits__motto {
-  font-family: var(--type-family);
-  font-size: var(--type-card-heading);
-  font-weight: var(--type-medium);
-  line-height: var(--type-heading-leading);
+  color: var(--beckground, #F6FFFC);
+  font-family: Prata;
+  font-size: 40px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 90%;
 }
 
 @media (max-width: 800px) {
