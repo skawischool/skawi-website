@@ -469,3 +469,10 @@
     transition: none;
   }
 }
+
+/* Mobile header: centered language selector and right-hand burger. */
+@media(max-width:767px) {
+  .hero-header {display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;justify-content:normal;gap:0;padding:12px 15px;}
+  .hero-header__toggle {grid-column:3;grid-row:1;margin:0;justify-self:end;}
+  .hero-header__nav {grid-column:1 / -1;}
+}

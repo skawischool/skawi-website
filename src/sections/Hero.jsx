@@ -11,6 +11,15 @@ const heroTitles = {
   RU: ['Твой Язык.', 'Твоя Свобода.'],
 };
 
+const mobileTitles = {
+  UA: ['Твоя Мова', 'Твоя', 'Свобода'],
+  PL: ['Twój Język', 'Twoja', 'Wolność'],
+  EN: ['Your Language', 'Your', 'Freedom'],
+  SP: ['Tu Idioma', 'Tu', 'Libertad'],
+  RU: ['Твой Язык', 'Твоя', 'Свобода'],
+};
+const mobileCta = {UA:'ПОЧАТИ НАВЧАННЯ',PL:'ROZPOCZNIJ NAUKĘ',EN:'START LEARNING',SP:'EMPEZAR A APRENDER',RU:'НАЧАТЬ ОБУЧЕНИЕ'};
+
 export default function Hero({ revealing = false, language = 'UA', onLanguageChange, onSectionNavigate, onVideoReady }) {
   const videoRef = useRef(null);
 
@@ -110,9 +119,16 @@ export default function Hero({ revealing = false, language = 'UA', onLanguageCha
       </div>
 
       <div className="hero__heading" id="hero-heading">
-        <p className="hero__pretitle">{heroTitles[language][0]}</p>
-        <h1>{heroTitles[language][1]}</h1>
+        <p className="hero__pretitle"><span className="hero__desktop-copy">{heroTitles[language][0]}</span><span className="hero__mobile-copy">{mobileTitles[language][0]}</span></p>
+        <h1><span className="hero__desktop-copy">{heroTitles[language][1]}</span><span className="hero__mobile-copy">{mobileTitles[language][1]}<br />{mobileTitles[language][2]}</span></h1>
       </div>
+      <a className="hero-header__cta hero__mobile-cta" href="#pricing" onClick={e => {if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onSectionNavigate) {e.preventDefault();onSectionNavigate('#pricing');}}}>
+        <span className="hero-header__cta-label">{mobileCta[language]}</span>
+        <span className="hero-header__arrow" aria-hidden="true">
+          <img className="hero-header__arrow-default" src={`${import.meta.env.BASE_URL}icons/cta-arrow.svg`} width="36" height="36" alt="" />
+          <img className="hero-header__arrow-active" src={`${import.meta.env.BASE_URL}icons/cta-arrow-active.svg`} width="36" height="36" alt="" />
+        </span>
+      </a>
     </section>
   );
 }
