@@ -125,7 +125,7 @@
 
 .team__quotation blockquote {
   margin: 0;
-  font: italic 400 18px/1.4 Inter;
+  font: italic 300 18px/1.4 Inter;
 }
 
 .team__quotation figcaption {
@@ -376,7 +376,7 @@
 .team__quotation blockquote {
   font-family: Inter;
   font-size: 18px;
-  font-weight: 400;
+  font-weight: 300;
   font-style: italic;
   line-height: 140%;
 }
