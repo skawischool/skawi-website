@@ -29,7 +29,7 @@ const ukrainianServices = [
   {
     left: 'Чим ближче знайомишся з Польщею',
     right: 'Тим швидше почуваєшся своїм',
-    title: 'Мова та адаптація',
+    title: 'Мова та культурна адаптація в Польщі',
     description: 'Адаптуйся до нового життя разом зі SKAWI.',
     benefits: [
       'Мова та культура — знайомство з Польщею',
@@ -87,7 +87,7 @@ const serviceTranslations = {
       {
         "left": "Im lepiej poznajesz Polskę",
         "right": "Tym szybciej czujesz się jak u siebie",
-        "title": "Język i adaptacja",
+        "title": "Język i adaptacja kulturowa w Polsce",
         "description": "Odnajdź się w nowym życiu ze SKAWI.",
         "benefits": [
           "Język i kultura — poznawanie Polski",
@@ -142,7 +142,7 @@ const serviceTranslations = {
       {
         "left": "The more you discover Poland",
         "right": "The sooner you feel at home",
-        "title": "Language and adaptation",
+        "title": "Language and cultural adaptation in Poland",
         "description": "Settle into your new life with SKAWI.",
         "benefits": [
           "Language and culture — discovering Poland",
@@ -197,7 +197,7 @@ const serviceTranslations = {
       {
         "left": "Cuanto más conoces Polonia",
         "right": "Antes te sientes como en casa",
-        "title": "Idioma y adaptación",
+        "title": "Idioma y adaptación cultural en Polonia",
         "description": "Adáptate a tu nueva vida con SKAWI.",
         "benefits": [
           "Idioma y cultura — descubrir Polonia",
@@ -252,7 +252,7 @@ const serviceTranslations = {
       {
         "left": "Чем ближе знакомишься с Польшей",
         "right": "Тем быстрее чувствуешь себя своим",
-        "title": "Язык и адаптация",
+        "title": "Язык и культурная адаптация в Польше",
         "description": "Адаптируйся к новой жизни со SKAWI.",
         "benefits": [
           "Язык и культура — знакомство с Польшей",
