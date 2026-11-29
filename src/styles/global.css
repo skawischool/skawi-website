@@ -110,3 +110,41 @@ main > .pricing {
     --type-menu: 16px;
   }
 }
+
+/* SKAWI scrollbars for internal modal scrolling only. */
+:is(.footer-legal-modal__body, .reviews__card--full, .application, .application__panel, .level-test-modal) {
+  scrollbar-width: thin;
+  scrollbar-color: #023536 #D5E4DF;
+}
+.application__panel {
+  scrollbar-color: #A2E1CD #315657;
+}
+@supports selector(::-webkit-scrollbar) {
+  :is(.footer-legal-modal__body, .reviews__card--full, .application, .application__panel, .level-test-modal) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+    --modal-scroll-thumb: #023536;
+    --modal-scroll-track: rgba(2, 53, 54, .09);
+  }
+  .application__panel {
+    --modal-scroll-thumb: #A2E1CD;
+    --modal-scroll-track: rgba(234, 244, 240, .15);
+  }
+  :is(.footer-legal-modal__body, .reviews__card--full, .application, .application__panel, .level-test-modal)::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  :is(.footer-legal-modal__body, .reviews__card--full, .application, .application__panel, .level-test-modal)::-webkit-scrollbar-track {
+    background: var(--modal-scroll-track);
+    border-radius: 999px;
+  }
+  :is(.footer-legal-modal__body, .reviews__card--full, .application, .application__panel, .level-test-modal)::-webkit-scrollbar-thumb {
+    background: var(--modal-scroll-thumb);
+    border-radius: 999px;
+  }
+  :is(.footer-legal-modal__body, .reviews__card--full, .application, .application__panel, .level-test-modal)::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
