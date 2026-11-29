@@ -458,3 +458,11 @@
 @media (prefers-reduced-motion:reduce) {
   .enrollment__card[data-touch-active="true"] .enrollment__face--accent {clip-path:inset(0);transition:none;}
 }
+
+/* Mobile card typography matches Benefits; keep both color faces identical. */
+@media (max-width:767px) {
+  .enrollment .enrollment__card-head span {font:400 20px/1.1 Inter;}
+  .enrollment .enrollment__card-head h3 {font:500 20px/1.2 Inter;}
+  .enrollment .enrollment__lead {font:500 20px/1.2 Inter;letter-spacing:.3px;}
+  .enrollment .enrollment__description {font:300 14px/1.4 Inter;}
+}
