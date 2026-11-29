@@ -114,9 +114,9 @@
   visibility: hidden;
   opacity: 0;
   will-change: transform, opacity;
-  --card-x: min(60px, 3.125vw);
-  --card-y: min(60px, 5.988vh);
-  --card-gap: min(24px, 2.994vh);
+  --card-x: min(120px, 6.25vw);
+  --card-y: min(80px, 7.984vh);
+  --card-gap: min(30px, 2.994vh);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -140,7 +140,7 @@
   position: absolute;
   right: var(--card-x);
   top: calc(var(--card-y) + 13px);
-  width: min(204px, 30%);
+  width: min(300px, 40%);
   height: 1px;
   background: #023536;
 }
@@ -512,9 +512,12 @@
   display: none;
 }
 @media (min-width: 801px) {
-  .benefits__card p { width: 100%; max-width: 600px; }
+  .benefits__card p { width: 100%; max-width: 590px; }
 }
 @media (min-width: 1720px) {
+  .benefits__card-line {
+    right: max(var(--card-x), calc(100% - var(--card-x) - 590px));
+  }
   .benefits__card p {
     min-height: 3.2em;
     text-wrap: wrap;
@@ -522,4 +525,8 @@
   .benefits__description-break {
     display: initial;
   }
+}
+
+@media (max-width: 800px) {
+  .benefits__card-line { width: min(204px, 30%); }
 }
