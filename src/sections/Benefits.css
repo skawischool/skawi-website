@@ -429,10 +429,10 @@
 .benefits__motto {
   color: var(--beckground, #F6FFFC);
   font-family: Prata;
-  font-size: 40px;
+  font-size: 32px;
   font-style: normal;
   font-weight: 400;
-  line-height: 90%;
+  line-height: 110%;
 }
 
 @media (max-width: 800px) {
