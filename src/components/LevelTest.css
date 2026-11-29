@@ -737,3 +737,75 @@
     transform: none;
   }
 }
+
+/* Test card entrances: scroll and header navigation use separate effects. */
+@media (prefers-reduced-motion: no-preference) {
+  .level-test__card {
+    --test-scroll-offset: 40px;
+    --test-scroll-delay: 0ms;
+    --test-navigation-delay: 0ms;
+  }
+
+  .level-test__card:nth-child(2) {
+    --test-scroll-offset: 65px;
+    --test-scroll-delay: 120ms;
+    --test-navigation-delay: 180ms;
+  }
+
+  .level-test__card:nth-child(3) {
+    --test-scroll-offset: 85px;
+    --test-scroll-delay: 240ms;
+    --test-navigation-delay: 360ms;
+  }
+
+  .level-test__card.is-scroll-pending {
+    opacity: 0;
+    transform: translateY(var(--test-scroll-offset));
+  }
+
+  .level-test__card.is-scroll-visible {
+    animation: test-scroll-card 1.2s cubic-bezier(.22, 1, .36, 1) var(--test-scroll-delay) both;
+  }
+
+  .level-test-section.is-navigation-pending .level-test__card {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0 round 20px);
+    transform: translateY(45px);
+    animation: none;
+  }
+
+  .level-test-section.is-navigation-reveal .level-test__card {
+    animation: test-navigation-card 1.15s cubic-bezier(.22, 1, .36, 1) var(--test-navigation-delay) both;
+  }
+
+  .level-test__card.is-scroll-pending:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+
+  @keyframes test-scroll-card {
+    from {
+      opacity: 0;
+      transform: translateY(var(--test-scroll-offset));
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes test-navigation-card {
+    from {
+      opacity: 0;
+      clip-path: inset(100% 0 0 0 round 20px);
+      transform: translateY(45px);
+    }
+
+    to {
+      opacity: 1;
+      clip-path: inset(0 round 20px);
+      transform: translateY(0);
+    }
+  }
+}

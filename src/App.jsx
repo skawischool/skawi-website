@@ -173,6 +173,10 @@ export default function App() {
         await document.fonts.ready;
         currentSection.dispatchEvent(new Event('pricing:prepare-navigation'));
       }
+      if (href === '#test' && currentSection) {
+        await document.fonts.ready;
+        currentSection.dispatchEvent(new Event('test:prepare-navigation'));
+      }
       if (currentSection) {
         const sectionTop = window.scrollY + currentSection.getBoundingClientRect().top;
         const travel = Math.max(0, currentSection.offsetHeight - window.innerHeight);
@@ -188,6 +192,9 @@ export default function App() {
         setSectionTransitionPhase('logo-out');
         schedule(() => {
           setSectionTransitionPhase('exit');
+          if (href === '#test') {
+            schedule(() => currentSection?.dispatchEvent(new Event('test:reveal-navigation')), 480);
+          }
           if (href === '#pricing') {
             // Reveal the cards while the curtain lifts, not during the hidden jump.
             schedule(() => currentSection?.dispatchEvent(new Event('pricing:reveal-navigation')), 480);

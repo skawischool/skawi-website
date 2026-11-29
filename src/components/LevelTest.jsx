@@ -26,7 +26,74 @@ function Topline({ c, title, children }) {
 
 export function TestSection({ language, onStart }) {
   const c = testCopy[language] || testCopy.UA;
-  return <section id="test" className="level-test-section" aria-label={c.title}>
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const grid = section.querySelector('.level-test__cards');
+    const cards = [...grid.querySelectorAll('.level-test__card')];
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let observer;
+    let navigation = false;
+    let revealed = false;
+    const showAll = () => cards.forEach(card => {
+      card.classList.remove('is-scroll-pending', 'is-scroll-visible');
+    });
+    const prepare = () => {
+      if (motion.matches) return;
+      navigation = true;
+      section.classList.remove('is-navigation-reveal');
+      section.classList.add('is-navigation-pending');
+      showAll();
+    };
+    const reveal = () => {
+      if (motion.matches) return;
+      navigation = false;
+      revealed = true;
+      observer?.disconnect();
+      section.classList.remove('is-navigation-pending');
+      section.classList.add('is-navigation-reveal');
+    };
+    const finish = event => {
+      if (event.animationName === 'test-navigation-card' && event.target === cards[cards.length - 1]) {
+        section.classList.remove('is-navigation-reveal');
+      }
+    };
+    const init = () => {
+      observer?.disconnect();
+      section.classList.remove('is-navigation-pending', 'is-navigation-reveal');
+      showAll();
+      navigation = false;
+      if (motion.matches || !('IntersectionObserver' in window) || revealed) return;
+      cards.forEach(card => card.classList.add('is-scroll-pending'));
+      observer = new IntersectionObserver(entries => {
+        if (navigation) return;
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-scroll-visible');
+          entry.target.classList.remove('is-scroll-pending');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.15 });
+      cards.forEach(card => observer.observe(card));
+    };
+    section.addEventListener('test:prepare-navigation', prepare);
+    section.addEventListener('test:reveal-navigation', reveal);
+    section.addEventListener('animationend', finish);
+    motion.addEventListener('change', init);
+    init();
+    return () => {
+      observer?.disconnect();
+      section.removeEventListener('test:prepare-navigation', prepare);
+      section.removeEventListener('test:reveal-navigation', reveal);
+      section.removeEventListener('animationend', finish);
+      motion.removeEventListener('change', init);
+      showAll();
+      section.classList.remove('is-navigation-pending', 'is-navigation-reveal');
+    };
+  }, []);
+
+  return <section ref={sectionRef} id="test" className="level-test-section" aria-label={c.title}>
     <Topline c={c} title={c.title} />
     <div className="level-test__cards">
       {levels.map((id, i) => <article className="level-test__card" key={id}>
