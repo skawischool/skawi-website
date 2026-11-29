@@ -201,3 +201,13 @@
 @media (prefers-reduced-motion: reduce) {
   .contacts__link, .contacts__link::before, .contacts__link img { transition: none; }
 }
+
+/* Give the longest localized quote room without shifting the map. */
+@media (min-width: 1301px) {
+  .contacts__accent { width: max(38%, 680px); }
+  .contacts__quote { max-width: none; white-space: nowrap; }
+}
+@media (min-width: 1101px) and (max-width: 1300px) {
+  .contacts__accent { width: max(38%, 570px); }
+  .contacts__quote { max-width: none; white-space: nowrap; }
+}
