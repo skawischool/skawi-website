@@ -221,7 +221,7 @@ export default function LevelTest({ testId, language, closing, onClose }) {
         </div>
         <div className="level-test__actions">
           {index > 0 && <Action back label={c.back} disabled={busy || closing} onClick={() => { setError(''); setIndex(i => i - 1); }} />}
-          <Action wide={index === list.length - 1 ? 'level-test__finish' : ''} label={busy ? c.busy : index === list.length - 1 ? c.finish : c.next} disabled={!answers[index] || busy || closing} onClick={next} />
+          <Action outline wide={index === list.length - 1 ? 'level-test__finish' : ''} label={busy ? c.busy : index === list.length - 1 ? c.finish : c.next} disabled={!answers[index] || busy || closing} onClick={next} />
         </div>
       </>}
       {stage === 'result' && <div className="level-test__result-grid">

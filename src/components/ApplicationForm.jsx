@@ -20,14 +20,14 @@ export function loadTurnstile(){
  });
  return scriptPromise;
 }
-export function Action({label,back=false,wide='',onClick,disabled=false}){
+export function Action({label,back=false,wide='',onClick,disabled=false,outline=false}){
  const ref=useRef(null),text=useRef(null),arrow=useRef(null);
  useLayoutEffect(()=>{
   const el=ref.current;
   const measure=()=>{const s=getComputedStyle(el),w=el.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);el.style.setProperty('--plan-label-travel',(back?-1:1)*Math.max(0,w-text.current.offsetWidth)+'px');el.style.setProperty('--plan-arrow-travel',(back?1:-1)*Math.max(0,w-arrow.current.offsetWidth)+'px');};
   measure();const observer=new ResizeObserver(measure);observer.observe(el);observer.observe(text.current);return()=>observer.disconnect();
  },[label,back]);
- const light=wide==='application__action--return';
+ const light=outline||wide==='application__action--return';
  const icon=<span ref={arrow} className="pricing__arrow application__arrow" aria-hidden="true"><img src={base+'icons/'+(back?'application-back.svg':light?'application-next-hover.svg':'application-next.svg')} width="36" height="36" alt=""/><img className="pricing__arrow-hover" src={base+'icons/'+(back?'application-back-hover.svg':light?'application-next.svg':'application-next-hover.svg')} width="36" height="36" alt=""/></span>;
  return <button type="button" ref={ref} disabled={disabled} className={'pricing__cta application__action '+(back?'application__action--back ':'')+wide} onClick={onClick}>{back&&icon}<span ref={text} className="pricing__cta-label">{label}</span>{!back&&icon}</button>;
 }

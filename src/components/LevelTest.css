@@ -690,9 +690,27 @@
   }
 }
 
-/* Question navigation: stationary label and arrow, quick color feedback. */
+/* Question navigation: matching outline buttons with gentle feedback. */
 .level-test-modal--question .level-test__actions .pricing__cta {
-  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease, transform 120ms ease;
+  background: transparent;
+  color: #023536;
+  border-color: #023536;
+  --plan-hover: #023536;
+  --plan-hover-text: #EAF4F0;
+  transition: background-color 550ms cubic-bezier(.22,1,.36,1), color 550ms ease, border-color 550ms ease, opacity 450ms ease, transform 220ms cubic-bezier(.22,1,.36,1);
+}
+
+.level-test-modal--question .level-test__actions .pricing__cta:not(:disabled):is(:hover, :focus-visible) {
+  background: #023536;
+  color: #EAF4F0;
+  border-color: #023536;
+}
+
+.level-test-modal--question .level-test__actions .pricing__cta:disabled {
+  opacity: 0.4;
+  background: transparent;
+  color: #023536;
+  border-color: #023536;
 }
 
 .level-test-modal--question .level-test__actions .pricing__cta .pricing__cta-label,
@@ -702,7 +720,7 @@
 }
 
 .level-test-modal--question .level-test__actions .pricing__cta .pricing__arrow img {
-  transition: opacity 250ms ease;
+  transition: opacity 550ms ease;
 }
 
 .level-test-modal--question .level-test__actions .pricing__cta:not(:disabled):active {
