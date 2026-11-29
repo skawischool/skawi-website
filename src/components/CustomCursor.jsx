@@ -16,8 +16,14 @@ export default function CustomCursor() {
    cursor.classList.remove('is-visible','is-hover','is-text','is-pressed','is-dark');
    pressed = false;
   };
-  const darkAt = (el) => {
+  const darkAt = (el, y) => {
    for (let node = el; node && node !== root; node = node.parentElement) {
+    // Team uses a two-tone gradient instead of a solid background.
+    if (node.matches('.team')) {
+     const rect = node.getBoundingClientRect();
+     const split = matchMedia('(max-width: 700px)').matches ? .57 : .51896;
+     return y >= rect.top + rect.height * split;
+    }
     const bg = getComputedStyle(node).backgroundColor;
     const rgb = bg.match(/[\d.]+/g)?.map(Number);
     if (rgb?.length >= 3 && (rgb.length === 3 || rgb[3] >= .75)) {
@@ -46,7 +52,7 @@ export default function CustomCursor() {
     }
    }
    cursor.classList.toggle('is-text', overText);
-   cursor.classList.toggle('is-dark', darkAt(el));
+   cursor.classList.toggle('is-dark', darkAt(el, e.clientY));
    cursor.classList.toggle('is-pressed', pressed);
    cursor.classList.add('is-visible');
    root.classList.add('skawi-cursor-active');
