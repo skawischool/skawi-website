@@ -268,7 +268,7 @@ export default function LevelTest({ testId, language, closing, onClose }) {
     <div ref={root} role="dialog" aria-modal="true" aria-label={c.title} data-lenis-prevent className={'level-test-modal level-test-modal--' + stage + (closing && stage !== 'success' ? ' is-closing' : '')}>
       {stage === 'success' ? <div className="level-test__topline level-test__success-top"><span>{c.sent}</span><span>{c.done}</span></div> :
         <Topline c={c} title={stage === 'result' ? c.completed : c.title}>
-          <button className="level-test__close" type="button" disabled={busy || closing} onClick={close} aria-label={c.close}><img src={`${import.meta.env.BASE_URL}icons/test-close.svg`} width="28" height="28" alt="" /></button>
+          <button className="level-test__close" type="button" disabled={busy || closing} onClick={close} aria-label={c.close}><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="14" fill="#023536"/><path d="M15.7279 14.3137L20.6777 9.36396L19.2635 7.94975L14.3137 12.8995L9.36397 7.94976L7.94976 9.36396L12.8995 14.3137L7.94976 19.2635L9.36397 20.6777L14.3137 15.7279L19.2635 20.6777L20.6777 19.2635L15.7279 14.3137Z" fill="#F6FFFC"/></svg></button>
         </Topline>}
       {stage === 'question' && <>
         <div className="level-test__progress" aria-label={pad(index + 1) + ' / ' + list.length}>
