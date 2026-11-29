@@ -1173,3 +1173,103 @@
     row-gap: 60px;
   }
 }
+
+/* Mobile application: consistent site typography and a single vertical scroll area. */
+@media (max-width:767px) {
+  .application {overflow-x:hidden;overflow-y:auto;}
+  .application .application__shell {
+    width:100%;max-width:100%;min-width:0;
+    padding:20px var(--page-gutter,20px) 32px;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    align-content:start;gap:28px;
+  }
+  .application .application__top {
+    min-width:0;font:400 12px/1.1 Inter;letter-spacing:.7px;
+  }
+  .application .application__middle {
+    width:100%;min-width:0;max-width:100%;gap:24px;
+  }
+  .application .application__intro {width:100%;min-width:0;}
+  .application .application__intro h2,
+  .application .application__content--3 h2 {
+    font:500 28px/1.1 Inter;letter-spacing:0;
+    white-space:normal;overflow-wrap:anywhere;
+  }
+  .application .application__intro p {
+    font:300 14px/1.4 Inter;margin:16px 0 0;white-space:normal;
+  }
+  .application .application__panel,
+  .application.application--success .application__panel {
+    position:relative;inset:auto;transform:none;
+    width:100%;max-width:100%;min-width:0;height:auto;min-height:0;
+    margin:0;overflow:hidden;
+  }
+  .application .application__content {
+    min-width:0;min-height:0;width:100%;padding:24px;
+    font:400 14px/1.4 Inter;gap:20px;
+  }
+  .application .application__field,
+  .application .application__option,
+  .application .application__content legend,
+  .application .application__delivery-heading {
+    font:400 14px/1.4 Inter;
+  }
+  .application .application__field {gap:10px;min-width:0;}
+  .application .application__field input,
+  .application .application__content textarea {
+    font:400 16px/1.4 Inter;
+    width:100%;min-width:0;max-width:100%;
+  }
+  .application .application__field input {height:54px;padding:0 14px;}
+  .application .application__field input::placeholder,
+  .application .application__content textarea::placeholder {
+    font:400 14px/1.4 Inter;
+  }
+  .application .application__privacy {font:300 14px/1.4 Inter;margin:4px 0 0;}
+  .application .application__goals {gap:12px;}
+  .application .application__option {min-height:28px;align-items:center;}
+  .application .application__option > span:last-child {min-width:0;overflow-wrap:anywhere;}
+  .application .application__content--2 fieldset {gap:14px;}
+  .application .application__content--2 legend {margin-bottom:16px;font-weight:500;}
+  .application .application__delivery-heading {font-weight:500;}
+  .application .application__content--2 fieldset+fieldset {padding-top:20px;}
+  .application .application__bottom {
+    width:100%;min-width:0;flex-direction:column;align-items:center;gap:24px;
+  }
+  .application .application__bottom .application__progress {
+    width:100%;max-width:445px;flex:none;align-self:center;
+    font:400 18px/1.1 Inter;gap:16px;
+  }
+  .application .application__bottom .application__progress-lines {flex:1;min-width:0;}
+  .application .application__bottom .application__actions {
+    width:100%;min-width:0;flex:none;
+    flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:12px;
+  }
+  .application .application__action.pricing__cta {
+    width:min(309px,100%);max-width:100%;min-width:0;
+    min-height:54px;height:auto;flex:none;padding:8px 16px;
+    font:600 16px/1.1 Inter;text-align:left;gap:12px;
+  }
+  .application .application__action .pricing__cta-label {min-width:0;overflow-wrap:anywhere;}
+  .application .application__action .pricing__arrow {flex:0 0 36px;}
+  .application .application__error {max-width:100%;text-align:center;overflow-wrap:anywhere;}
+  .application .application__challenge {max-width:100%;min-width:0;}
+  .application.application--success .application__shell {row-gap:32px;}
+  .application.application--success .application__top {padding-right:0;flex-wrap:wrap;}
+  .application .application__content--3 {
+    min-height:340px;padding:32px 24px;
+    justify-content:center;align-items:center;text-align:center;gap:24px;
+  }
+  .application .application__content--3 p {
+    width:100%;max-width:100%;margin:0;font:300 14px/1.4 Inter;
+    overflow-wrap:anywhere;
+  }
+  .application .application__content--3 h3 {
+    font:400 20px/1.2 Inter;overflow-wrap:anywhere;
+  }
+}
+@media (max-width:360px) {
+  .application .application__content {padding:20px;}
+  .application .application__action.pricing__cta {font-size:14px;}
+}
