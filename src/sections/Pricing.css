@@ -536,3 +536,44 @@
   .pricing__head { flex-wrap: nowrap; }
   .pricing__head h3, .pricing__head span { white-space: nowrap; overflow-wrap: normal; }
 }
+
+/* Mobile pricing: preserve desktop font weights and allow content-driven height. */
+@media (max-width:767px) {
+  .pricing {padding-top:40px;}
+  .pricing .pricing__topline {
+    flex-direction:column;align-items:center;justify-content:flex-start;
+    gap:16px;text-align:center;font:400 12px/1.1 Inter;letter-spacing:.7px;
+  }
+  .pricing .pricing__topline h2,.pricing .pricing__topline span {
+    max-width:100%;text-align:center;text-wrap:balance;
+  }
+  .pricing .pricing__card {
+    min-height:600px;height:auto;
+    padding:24px;
+  }
+  .pricing .pricing__head {
+    flex-wrap:wrap;align-items:baseline;gap:8px 12px;
+  }
+  .pricing .pricing__head h3 {
+    font:500 22px/1.1 Inter;
+    overflow-wrap:normal;word-break:normal;
+    max-width:100%;
+  }
+  .pricing .pricing__head span {
+    font:400 14px/1.4 Inter;
+    white-space:nowrap;margin-left:auto;
+  }
+  .pricing .pricing__description {font:400 16px/1.4 Inter;}
+  .pricing .pricing__price {font:500 36px/1.1 Inter;}
+  .pricing .pricing__features {font:400 16px/1.4 Inter;}
+  .pricing .pricing__cta {
+    font:600 16px/1.1 Inter;
+    min-height:54px;height:auto;padding:8px 16px;
+    flex-shrink:0;text-align:left;
+  }
+  .pricing .pricing__cta-label {min-width:0;overflow-wrap:normal;}
+}
+@media (max-width:360px) {
+  .pricing .pricing__head h3 {font-size:20px;}
+  .pricing .pricing__cta {font-size:14px;}
+}
