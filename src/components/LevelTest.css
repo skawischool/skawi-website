@@ -407,6 +407,9 @@
   border-radius: 10px;
   padding: 20px 24px;
   color: #EAF4F0;
+  -webkit-text-fill-color: #EAF4F0;
+  caret-color: #EAF4F0;
+  color-scheme: dark;
   background: transparent;
   font-size: 16px;
   font-weight: 400;
@@ -414,6 +417,7 @@
 
 .level-test__contact input::placeholder {
   color: #EAF4F0;
+  -webkit-text-fill-color: #EAF4F0;
   opacity: 0.6;
 }
 
@@ -421,7 +425,10 @@
   outline: 1px solid #A2E1CD;
 }
 
-.level-test__contact input:-webkit-autofill {
+.level-test__contact input:-webkit-autofill,
+.level-test__contact input:-webkit-autofill:hover,
+.level-test__contact input:-webkit-autofill:focus,
+.level-test__contact input:-webkit-autofill:active {
   -webkit-text-fill-color: #EAF4F0;
   box-shadow: 0 0 0 100px #023536 inset;
 }
