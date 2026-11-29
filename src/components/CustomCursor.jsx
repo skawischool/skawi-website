@@ -13,7 +13,7 @@ export default function CustomCursor() {
   let pressed = false;
   const hide = () => {
    root.classList.remove('skawi-cursor-active');
-   cursor.classList.remove('is-visible','is-hover','is-pressed','is-dark');
+   cursor.classList.remove('is-visible','is-hover','is-text','is-pressed','is-dark');
    pressed = false;
   };
   const darkAt = (el) => {
@@ -33,6 +33,19 @@ export default function CustomCursor() {
    cursor.style.setProperty('--cursor-x', e.clientX+'px');
    cursor.style.setProperty('--cursor-y', e.clientY+'px');
    cursor.classList.toggle('is-hover', !!el.closest('a[href], button:not(:disabled), [role="button"], label, summary'));
+   // Check actual text rectangles, not the entire section or card.
+   let overText = false;
+   const textNode = el.closest('h1,h2,h3,h4,h5,h6,p,span,li,blockquote,figcaption,a,button,label,strong,em,small,td,th');
+   if (textNode) {
+    const walker = document.createTreeWalker(textNode, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    while (walker.nextNode()) {
+     if (!walker.currentNode.textContent.trim()) continue;
+     range.selectNodeContents(walker.currentNode);
+     if (Array.from(range.getClientRects()).some(r => e.clientX >= r.left-12 && e.clientX <= r.right+12 && e.clientY >= r.top-12 && e.clientY <= r.bottom+12)) { overText = true; break; }
+    }
+   }
+   cursor.classList.toggle('is-text', overText);
    cursor.classList.toggle('is-dark', darkAt(el));
    cursor.classList.toggle('is-pressed', pressed);
    cursor.classList.add('is-visible');

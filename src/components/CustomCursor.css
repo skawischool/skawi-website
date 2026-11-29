@@ -1,10 +1,12 @@
 .skawi-custom-cursor {position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;visibility:hidden;opacity:0;transform:translate3d(var(--cursor-x, -100px),var(--cursor-y, -100px),0);width:0;height:0;}
-.skawi-custom-cursor span {position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%) scale(1);background:#023536;color:#EAF4F0;font-family:Inter,sans-serif;font-size:6px;font-style:normal;font-weight:800;line-height:normal;transition:transform 240ms cubic-bezier(.22,1,.36,1),background-color 220ms ease,color 220ms ease;box-shadow:0 0 0 1px rgba(234,244,240,.2);}
+.skawi-custom-cursor span {position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%) scale(1);background:#023536;color:#EAF4F0;font-family:Inter,sans-serif;font-size:6px;font-style:normal;font-weight:800;line-height:normal;transition:transform 240ms cubic-bezier(.22,1,.36,1),background-color 220ms ease,color 220ms ease,border-color 220ms ease;border:1px solid transparent;}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
  .skawi-custom-cursor.is-visible {visibility:visible;opacity:1;}
  html.skawi-cursor-active,html.skawi-cursor-active body,html.skawi-cursor-active body * {cursor:none!important;}
  html.skawi-cursor-active :is(input,textarea,select,[contenteditable],iframe,video[controls],dialog,dialog *) {cursor:auto!important;}
- .skawi-custom-cursor.is-hover span {transform:translate(-50%,-50%) scale(1.333333);}
+ .skawi-custom-cursor.is-hover span {transform:translate(-50%,-50%) scale(1.166667);}
  .skawi-custom-cursor.is-dark span {background:#EAF4F0;color:#023536;}
- .skawi-custom-cursor.is-pressed span {transform:translate(-50%,-50%) scale(.777778);}
+ .skawi-custom-cursor:is(.is-hover,.is-text) span {background:transparent;color:transparent;border-color:#023536;}
+ .skawi-custom-cursor.is-dark:is(.is-hover,.is-text) span {background:transparent;color:transparent;border-color:#EAF4F0;}
+ .skawi-custom-cursor.is-pressed span {transform:translate(-50%,-50%) scale(.833333);}
 }
