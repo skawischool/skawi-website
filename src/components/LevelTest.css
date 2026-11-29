@@ -648,3 +648,22 @@
     animation: none;
   }
 }
+
+/* Keep the final test action on one line in every language. */
+.level-test__actions .level-test__finish.pricing__cta {
+  width: max-content;
+  min-width: min(290px, 100%);
+  max-width: 100%;
+  flex: 0 0 auto;
+}
+
+.level-test__finish .pricing__cta-label {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .level-test__actions .level-test__finish.pricing__cta {
+    min-width: min(240px, 100%);
+  }
+}
