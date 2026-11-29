@@ -9,7 +9,7 @@ const copy = {
  ['Початок навчання','Розпочни\nнавчання з нами','Відвідай пробне заняття безкоштовно та познайомся з викладачем.']]],
  RU: ['Как начать обучение','«От первого обращения до первого урока.»',[
  ['Консультация','Отправь заявку или позвони','Познакомимся, узнаем о твоей цели и определим уровень польского.'],
- ['Демонстрация','Выберем твой\nплан обучения','Вместе подберём удобный график, темп и программу с учётом твоих целей.'],
+ ['Демонстрация','Выберем твой\nплан обучения','Подберём график, темп и программу под твои цели.'],
  ['Оформление','Согласуем\nплан обучения','Подпишем договор и согласуем дату начала и организацию занятий.'],
  ['Начало обучения','Начни\nобучение с нами','Посети бесплатное пробное занятие и познакомься с преподавателем.']]],
  EN: ['How to start learning','“From the first inquiry to the first lesson.”',[
@@ -23,7 +23,7 @@ const copy = {
  ['Formalności','Uzgodnimy\nplan nauki','Podpiszemy umowę i ustalimy datę rozpoczęcia oraz organizację zajęć.'],
  ['Początek nauki','Rozpocznij\nnaukę z nami','Weź udział w bezpłatnej lekcji próbnej i poznaj nauczyciela.']]],
  SP: ['Cómo empezar a estudiar','«Desde el primer contacto hasta la primera clase.»',[
- ['Consulta','Envía una solicitud o llámanos','Nos conoceremos, hablaremos de tu objetivo y evaluaremos tu nivel de polaco.'],
+ ['Consulta','Envía una solicitud o llámanos','Conoceremos tus objetivos y evaluaremos tu nivel de polaco.'],
  ['Demostración','Elegiremos tu\nplan de estudios','Elegiremos juntos el horario, el ritmo y el programa según tus objetivos.'],
  ['Inscripción','Acordaremos tu\nplan de estudios','Firmaremos el contrato y acordaremos la fecha de inicio y las clases.'],
  ['Inicio de clases','Empieza a estudiar\ncon nosotros','Asiste a una clase de prueba gratuita y conoce a tu profesor.']]],

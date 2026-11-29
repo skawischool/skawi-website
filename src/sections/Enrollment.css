@@ -421,3 +421,10 @@
     font-size: clamp(23px, 2.1vw, 30px);
   }
 }
+
+/* Reserve the same two-line text area on wide screens for every locale. */
+@media (min-width: 1451px) {
+  .enrollment__card { --card-padding: 40px; }
+  .enrollment__lead { min-height: 2.2em; }
+  .enrollment__description { min-height: 2.8007em; }
+}
