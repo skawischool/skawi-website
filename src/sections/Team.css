@@ -426,3 +426,10 @@
     font-size: 13px;
   }
 }
+
+/* Shared text geometry across all three teachers and five locales. */
+@media (min-width: 1101px) {
+  .team__description { min-height: 3.3em; }
+  .team__description-line { display: block; }
+  .team__quotation blockquote { min-height: 2.8em; }
+}
