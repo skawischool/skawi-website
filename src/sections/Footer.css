@@ -70,3 +70,7 @@
   }
   .footer .footer__legal button {text-align:center;}
 }
+
+@media (max-width:767px) {
+  .footer .footer__rights {display:block;margin-top:4px;}
+}
