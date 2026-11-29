@@ -246,7 +246,7 @@ main > .pricing {
   .application .application__action.pricing__cta,
   .level-test-modal .level-test__actions .application__action.pricing__cta {
     box-sizing:border-box;
-    font:600 18px/1.1 Inter;
+    font:600 13px/1.1 Inter;
     min-height:54px;height:auto;max-height:none;
     padding:8px 16px;border-radius:50px;
     gap:12px;align-items:center;justify-content:space-between;
@@ -267,7 +267,7 @@ main > .pricing {
   }
   :is(.application,.level-test-modal) .application__action--back {order:2;}
   :is(.hero,.pricing,.application,.level-test-section,.level-test-modal) :is(.pricing__cta-label,.hero-header__cta-label) {
-    min-width:0;max-width:100%;white-space:normal;overflow-wrap:normal;
+    min-width:0;max-width:100%;white-space:nowrap;overflow-wrap:normal;
     flex:0 1 auto;
   }
   :is(.hero,.pricing,.application,.level-test-section,.level-test-modal) :is(.pricing__arrow,.hero-header__arrow) {
@@ -311,4 +311,18 @@ main > .pricing {
   .reviews-modal .reviews-modal__glass {padding-top:64px;}
   .gallery-lightbox .gallery-lightbox__card {padding-top:56px;padding-bottom:16px;}
   .gallery-lightbox .gallery-lightbox__content {max-height:100%;}
+}
+
+/* Keep the longest translated CTA labels within narrow mobile cards. */
+@media (max-width:374px) {
+  .hero .hero__mobile-cta,
+  .pricing .pricing__cta,
+  .level-test-section .level-test__card .application__action.pricing__cta,
+  .application .application__action.pricing__cta,
+  .level-test-modal .level-test__actions .application__action.pricing__cta {
+    font-size:12px;
+    padding-inline:12px;
+    gap:8px;
+  }
+  .pricing .pricing__cta {font-size:clamp(10px,3.2vw,12px);}
 }
