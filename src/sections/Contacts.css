@@ -76,9 +76,7 @@
 .contacts__link img {
   flex: 0 0 34px;
 }
-.contacts__link:is(:hover, :focus-visible) {
-  opacity: .7;
-}
+
 .contacts__map {
   position: absolute;
   top: 50%;
@@ -143,4 +141,63 @@
 @media (min-width: 901px) and (max-width: 1300px) {
   .contacts__content { margin-top: 52px; }
   .contacts__details { gap: 30px; }
+}
+
+/* Contact pills: reveal the background without moving the icon or text. */
+.contacts__details {
+  display: grid;
+  grid-auto-rows: 1fr;
+  width: min(510px, 100%);
+  gap: 18px;
+}
+.contacts__link {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 88px;
+  padding: 14px 24px;
+  border-radius: 50px;
+  transition: color 600ms cubic-bezier(.22,1,.36,1);
+}
+.contacts__link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #023536;
+  clip-path: inset(0 100% 0 0 round 50px);
+  transition: clip-path 600ms cubic-bezier(.22,1,.36,1);
+}
+.contacts__link img {
+  transition: filter 600ms cubic-bezier(.22,1,.36,1);
+}
+.contacts__link:is(:hover, :focus-visible) {
+  color: #EAF4F0;
+  opacity: 1;
+}
+.contacts__link:is(:hover, :focus-visible)::before {
+  clip-path: inset(0 0 0 0 round 50px);
+}
+.contacts__link:is(:hover, :focus-visible) img {
+  filter: brightness(0) saturate(100%) invert(96%) sepia(7%) saturate(258%) hue-rotate(100deg) brightness(101%) contrast(92%);
+}
+.contacts__link:focus-visible {
+  outline: none;
+}
+@media (min-width: 901px) {
+  .contacts__details {
+    left: calc(40px + clamp(0px, 3.75vw, 72px) - 24px);
+    width: min(510px, calc(50% - 116px));
+  }
+}
+@media (max-width: 1300px) {
+  .contacts__details { gap: 14px; }
+  .contacts__link { min-height: 76px; padding: 12px 20px; }
+}
+@media (max-width: 900px) {
+  .contacts__link { padding: 12px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contacts__link, .contacts__link::before, .contacts__link img { transition: none; }
 }
