@@ -203,8 +203,8 @@
   width: min(100%, 1008px);
   min-height: 552px;
   border-radius: 20px;
-  background: #023536;
-  color: #EAF4F0;
+  background: #EAF4F0;
+  color: #023536;
   padding: 80px;
   flex-shrink: 0;
 }
@@ -223,23 +223,27 @@
 
 .level-test__question-content h2 {
   margin: 0;
-  font-size: 32px;
+  color: var(--color, #023536);
+  font-family: Inter;
+  font-size: 26px;
+  font-style: normal;
   font-weight: 400;
-  line-height: 110%;
-  letter-spacing: 0.32px;
+  line-height: 140%;
+  letter-spacing: 0.26px;
   overflow-wrap: anywhere;
 }
 
 .level-test__options {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex: 1;
-  gap: 24px;
-  margin-top: 60px;
+  gap: 40px;
+  margin-top: 40px;
 }
 
 .level-test__options .application__option {
+  color: #023536;
   font-size: 20px;
   font-weight: 400;
   line-height: 140%;
@@ -598,7 +602,7 @@
   }
 
   .level-test__options {
-    margin-top: 32px;
+    margin-top: 40px;
   }
 
   .level-test__options .application__option {
@@ -815,4 +819,9 @@
       transform: translateY(0);
     }
   }
+}
+
+/* Dark radio indicators on the light question panel only. */
+.level-test__options .application__circle img {
+  filter: brightness(0) saturate(100%) invert(13%) sepia(36%) saturate(2212%) hue-rotate(149deg) brightness(94%) contrast(101%);
 }
