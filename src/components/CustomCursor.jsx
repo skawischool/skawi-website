@@ -17,13 +17,14 @@ export default function CustomCursor() {
    pressed = false;
   };
   const darkAt = (el, y) => {
+   // Resolve the Team gradient before inspecting descendant backgrounds.
+   const team = el.closest('.team');
+   if (team) {
+    const rect = team.getBoundingClientRect();
+    const split = matchMedia('(max-width: 700px)').matches ? .57 : .51896;
+    return y >= rect.top + rect.height * split;
+   }
    for (let node = el; node && node !== root; node = node.parentElement) {
-    // Team uses a two-tone gradient instead of a solid background.
-    if (node.matches('.team')) {
-     const rect = node.getBoundingClientRect();
-     const split = matchMedia('(max-width: 700px)').matches ? .57 : .51896;
-     return y >= rect.top + rect.height * split;
-    }
     const bg = getComputedStyle(node).backgroundColor;
     const rgb = bg.match(/[\d.]+/g)?.map(Number);
     if (rgb?.length >= 3 && (rgb.length === 3 || rgb[3] >= .75)) {
