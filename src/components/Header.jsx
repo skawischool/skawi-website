@@ -144,6 +144,15 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
     desktop.addEventListener('change',resize);
     return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape);desktop.removeEventListener('change',resize);};
   },[expanded]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const mobile = window.matchMedia('(max-width:767px)');
+    const previous = document.body.style.overflow;
+    const sync = () => { document.body.style.overflow = mobile.matches ? 'hidden' : previous; };
+    sync();
+    mobile.addEventListener('change', sync);
+    return () => { mobile.removeEventListener('change', sync); document.body.style.overflow = previous; };
+  }, [menuOpen]);
   const go=(e,href)=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     if(!document.querySelector(href)){e.preventDefault();return;}
@@ -179,7 +188,7 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
   }, []);
 
   return (
-    <header className="hero-header" ref={headerRef}>
+    <header className={menuOpen ? "hero-header is-menu-open" : "hero-header"} ref={headerRef}>
       <button
         className="hero-header__toggle"
         type="button"
@@ -201,6 +210,9 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
         </div>)}
         <div className="hero-header__direct">{navLink('#pricing',copy.nav[3])}</div>
         <div className="hero-header__direct">{navLink('#contacts',copy.nav[4])}</div>
+        <a className="hero-header__menu-cta" href="#pricing" onClick={e=>go(e,'#pricing')}>
+          <span>{copy.cta}</span><span className="hero-header__menu-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14 14 4M5 4h9v9" stroke="currentColor" strokeWidth="1.6"/></svg></span>
+        </a>
       </nav>
       <LanguageSwitcher active={language} onChange={onLanguageChange} />
       <a className="hero-header__cta" href="#pricing" ref={ctaRef} onClick={e=>go(e,"#pricing")}>
