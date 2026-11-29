@@ -216,8 +216,9 @@ main > .pricing {
 }
 @media (max-width:800px) {
   .about-us-scroll .about-us {padding-inline:var(--page-gutter);}
-  .benefits .benefits__heading,.benefits .benefits__left {left:var(--page-gutter);}
-  .benefits .benefits__right {right:var(--page-gutter);}
+  /* Keep the stacked benefits columns full bleed; only inset their text. */
+  .benefits .benefits__heading {left:var(--page-gutter);}
+  .benefits .benefits__left,.benefits .benefits__right {left:auto;right:auto;}
 }
 @media (max-width:767px) {
   .hero .hero-header__nav {padding-inline:var(--page-gutter);}
