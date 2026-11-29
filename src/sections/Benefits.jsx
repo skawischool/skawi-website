@@ -6,31 +6,31 @@ const copy = {
     heading: 'Навчання, створене для тебе', quote: '“Ми віримо в людей”', signature: 'Філософія SKAWI',
     intro: 'Кожен здатен опанувати польську мову. Важливо знайти свій шлях, отримати належну підтримку та мати можливість рухатися до власної мети.', motto: '“У тебе все вийде”',
     cards: [
-      ['Гнучкий графік', 'Обирай зручний час занять, який легко поєднати з роботою та особистим життям.'],
-      ['Сучасна програма', 'Актуальні теми, жива мова та максимум практики для реальних ситуацій.'],
-      ['Обирай свій формат', 'Онлайн, у школі або індивідуально — обирай формат занять, який відповідає твоєму ритму життя.'],
-      ['Зручне розташування', 'Навчайся у Лодзі за адресою ul. Łagiewnicka 54/56. Зручний доїзд громадським транспортом.'],
+      ['Гнучкий графік', 'Обирай зручний час занять, який легко\nпоєднати з роботою та особистим життям.'],
+      ['Сучасна програма', 'Актуальні теми, жива мова та максимум\nпрактики для реальних ситуацій.'],
+      ['Обирай свій формат', 'Онлайн, у школі або індивідуально —\nобирай формат занять, який відповідає твоєму ритму життя.'],
+      ['Зручне розташування', 'Навчайся у Лодзі за адресою ul. Łagiewnicka 54/56.\nЗручний доїзд громадським транспортом.'],
     ],
   },
   RU: {
     heading: 'Обучение, созданное для тебя', quote: '«Мы верим в людей»', signature: 'Философия SKAWI',
     intro: 'Каждый способен освоить польский язык. Важно найти свой путь, получить необходимую поддержку и иметь возможность двигаться к своей цели.', motto: '«У тебя всё получится»',
-    cards: [['Гибкий график', 'Выбирай удобное время занятий, которое легко совмещать с работой и личной жизнью.'], ['Современная программа', 'Актуальные темы, живой язык и максимум практики для реальных ситуаций.'], ['Выбирай свой формат', 'Онлайн, в школе или индивидуально — выбирай формат занятий, который соответствует твоему ритму жизни.'], ['Удобное расположение', 'Учись в Лодзи по адресу ul. Łagiewnicka 54/56. Удобно добираться общественным транспортом.']],
+    cards: [['Гибкий график', 'Выбирай удобное время занятий, которое\nлегко совмещать с работой и личной жизнью.'], ['Современная программа', 'Актуальные темы, живой язык и максимум\nпрактики для реальных ситуаций.'], ['Выбирай свой формат', 'Онлайн, в школе или индивидуально — выбирай\nформат занятий, который соответствует твоему ритму жизни.'], ['Удобное расположение', 'Учись в Лодзи по адресу ul. Łagiewnicka 54/56.\nУдобно добираться общественным транспортом.']],
   },
   EN: {
     heading: 'Learning designed for you', quote: '“We believe in people”', signature: 'SKAWI philosophy',
     intro: 'Everyone can learn Polish. What matters is finding your own path, getting the right support and being able to move towards your goal.', motto: '“You can do it”',
-    cards: [['Flexible schedule', 'Choose lesson times that fit easily around work and your personal life.'], ['Modern programme', 'Relevant topics, everyday language and plenty of practice for real situations.'], ['Choose your format', 'Online, at school or one-to-one — choose the format that fits your pace of life.'], ['Convenient location', 'Study in Łódź at ul. Łagiewnicka 54/56, easily accessible by public transport.']],
+    cards: [['Flexible schedule', 'Choose lesson times that fit easily\naround work and your personal life.'], ['Modern programme', 'Relevant topics, everyday language\nand plenty of practice for real situations.'], ['Choose your format', 'Online, at school or one-to-one —\nchoose the format that fits your pace of life.'], ['Convenient location', 'Study in Łódź at ul. Łagiewnicka 54/56,\neasily accessible by public transport.']],
   },
   PL: {
     heading: 'Nauka stworzona dla Ciebie', quote: '„Wierzymy w ludzi”', signature: 'Filozofia SKAWI',
     intro: 'Każdy może opanować język polski. Ważne jest, aby znaleźć własną drogę, otrzymać odpowiednie wsparcie i móc dążyć do swojego celu.', motto: '„Dasz sobie radę”',
-    cards: [['Elastyczny grafik', 'Wybierz godziny zajęć, które łatwo pogodzisz z pracą i życiem prywatnym.'], ['Nowoczesny program', 'Aktualne tematy, żywy język i dużo praktyki w rzeczywistych sytuacjach.'], ['Wybierz swój format', 'Online, w szkole lub indywidualnie — wybierz format dopasowany do Twojego rytmu życia.'], ['Dogodna lokalizacja', 'Ucz się w Łodzi przy ul. Łagiewnickiej 54/56. Wygodny dojazd komunikacją miejską.']],
+    cards: [['Elastyczny grafik', 'Wybierz godziny zajęć, które łatwo\npogodzisz z pracą i życiem prywatnym.'], ['Nowoczesny program', 'Aktualne tematy, żywy język i dużo\npraktyki w rzeczywistych sytuacjach.'], ['Wybierz swój format', 'Online, w szkole lub indywidualnie — wybierz\nformat dopasowany do Twojego rytmu życia.'], ['Dogodna lokalizacja', 'Ucz się w Łodzi przy ul. Łagiewnickiej 54/56.\nWygodny dojazd komunikacją miejską.']],
   },
   SP: {
     heading: 'Aprendizaje pensado para ti', quote: '«Creemos en las personas»', signature: 'Filosofía SKAWI',
     intro: 'Todos pueden aprender polaco. Lo importante es encontrar tu propio camino, recibir el apoyo adecuado y poder avanzar hacia tu objetivo.', motto: '«Tú puedes lograrlo»',
-    cards: [['Horario flexible', 'Elige un horario de clases que puedas compaginar con el trabajo y tu vida personal.'], ['Programa moderno', 'Temas actuales, lenguaje cotidiano y mucha práctica para situaciones reales.'], ['Elige tu formato', 'En línea, en la escuela o individualmente: elige el formato que se adapte a tu ritmo de vida.'], ['Ubicación conveniente', 'Estudia en Łódź, ul. Łagiewnicka 54/56, con fácil acceso en transporte público.']],
+    cards: [['Horario flexible', 'Elige un horario de clases que puedas\ncompaginar con el trabajo y tu vida personal.'], ['Programa moderno', 'Temas actuales, lenguaje cotidiano\ny mucha práctica para situaciones reales.'], ['Elige tu formato', 'En línea, en la escuela o individualmente:\nelige el formato que se adapte a tu ritmo de vida.'], ['Ubicación conveniente', 'Estudia en Łódź, ul. Łagiewnicka 54/56,\ncon fácil acceso en transporte público.']],
   },
 };
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
@@ -122,7 +122,7 @@ export default function Benefits({ language = 'UA' }) {
                     <div className="benefits__card-number">{number(i)}</div>
                     <div className="benefits__card-line" aria-hidden="true" />
                     <h3>{title}</h3>
-                    <p>{description}</p>
+                    <p>{description.split('\n')[0]}<br className="benefits__description-break" />{' '}{description.split('\n')[1]}</p>
                   </article>
                 ))}
               </div>

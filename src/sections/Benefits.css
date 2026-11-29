@@ -502,3 +502,20 @@
     font-size: clamp(13px, 2.2vh, 20px);
   }
 }
+
+/* Keep the glass geometry; use curated two-line copy on wide screens. */
+.benefits__card p {
+  font-weight: 400;
+  text-wrap: balance;
+}
+.benefits__description-break {
+  display: none;
+}
+@media (min-width: 1440px) {
+  .benefits__card p {
+    text-wrap: wrap;
+  }
+  .benefits__description-break {
+    display: initial;
+  }
+}
