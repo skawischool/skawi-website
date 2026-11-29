@@ -2,11 +2,11 @@ import { useLayoutEffect, useRef } from 'react';
 import './Awards.css';
 
 const copy = {
-  UA: ['Наші досягнення', '«За кожним досягненням — своя історія.»', 'Філософія SKAWI'],
-  RU: ['Наши достижения', '«За каждым достижением — своя история.»', 'Философия SKAWI'],
-  EN: ['Our achievements', '“Every achievement has a story behind it.”', 'SKAWI Philosophy'],
-  PL: ['Nasze osiągnięcia', '„Za każdym osiągnięciem kryje się historia.”', 'Filozofia SKAWI'],
-  SP: ['Nuestros logros', '«Detrás de cada logro hay una historia.»', 'Filosofía SKAWI'],
+  UA: ['Наші досягнення', '«За кожним досягненням — своя історія»', 'Філософія SKAWI'],
+  RU: ['Наши достижения', '«За каждым достижением — своя история»', 'Философия SKAWI'],
+  EN: ['Our achievements', '“Every achievement has a story behind it”', 'SKAWI Philosophy'],
+  PL: ['Nasze osiągnięcia', '„Za każdym osiągnięciem kryje się historia”', 'Filozofia SKAWI'],
+  SP: ['Nuestros logros', '«Detrás de cada logro hay una historia»', 'Filosofía SKAWI'],
 };
 const photos = [
   ['one',550,414], ['two',394,298], ['three',378,285],

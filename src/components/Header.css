@@ -553,3 +553,9 @@
   .services .services__eyebrow {top:96px;}
   .services .services__quote {top:127px;}
 }
+
+/* Keep all mobile menu labels in the approved light color, including touch feedback. */
+@media (max-width:767px) {
+  .hero-header__nav.is-open :is(.hero-header__group-trigger,.hero-header__direct > a,.hero-header__dropdown-item a) {color:#EAF4F0;}
+  .hero-header__nav.is-open :is(.hero-header__group-trigger,.hero-header__direct > a,.hero-header__dropdown-item a):is(:hover,:focus-visible,:active) {color:#EAF4F0;}
+}

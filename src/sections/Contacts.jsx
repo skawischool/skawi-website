@@ -1,11 +1,11 @@
 import './Contacts.css';
 
 const copy = {
-  UA: ['Контакти та локація', 'Школа мов SKAWI Premium', 'Є питання? Давайте обговоримо!', '«Ми поруч, щоб твоя мовна подорож почалася.»', 'м. Лодзь, вул. Лагевницька 50 (54/56)', 'Відкрити карту'],
-  PL: ['Kontakt i lokalizacja', 'Szkoła językowa SKAWI Premium', 'Masz pytania? Porozmawiajmy!', '„Jesteśmy obok, aby rozpoczęła się Twoja językowa podróż.”', 'Łódź, ul. Łagiewnicka 50 (54/56)', 'Otwórz mapę'],
-  EN: ['Contact and location', 'SKAWI Premium language school', 'Have questions? Let’s talk!', '“We are here to help you start your language journey.”', 'Łódź, Łagiewnicka Street 50 (54/56)', 'Open map'],
-  SP: ['Contacto y ubicación', 'Escuela de idiomas SKAWI Premium', '¿Tienes preguntas? ¡Hablemos!', '«Estamos a tu lado para que comience tu viaje lingüístico.»', 'Łódź, calle Łagiewnicka 50 (54/56)', 'Abrir mapa'],
-  RU: ['Контакты и расположение', 'Школа языков SKAWI Premium', 'Есть вопросы? Давайте обсудим!', '«Мы рядом, чтобы твоё языковое путешествие началось.»', 'г. Лодзь, ул. Лагевницкая 50 (54/56)', 'Открыть карту'],
+  UA: ['Контакти та локація', 'Школа мов SKAWI Premium', 'Є питання? Давайте обговоримо!', '«Ми поруч, щоб твоя мовна подорож почалася»', 'м. Лодзь, вул. Лагевницька 50 (54/56)', 'Відкрити карту'],
+  PL: ['Kontakt i lokalizacja', 'Szkoła językowa SKAWI Premium', 'Masz pytania? Porozmawiajmy!', '„Jesteśmy obok, aby rozpoczęła się Twoja językowa podróż”', 'Łódź, ul. Łagiewnicka 50 (54/56)', 'Otwórz mapę'],
+  EN: ['Contact and location', 'SKAWI Premium language school', 'Have questions? Let’s talk!', '“We are here to help you start your language journey”', 'Łódź, Łagiewnicka Street 50 (54/56)', 'Open map'],
+  SP: ['Contacto y ubicación', 'Escuela de idiomas SKAWI Premium', '¿Tienes preguntas? ¡Hablemos!', '«Estamos a tu lado para que comience tu viaje lingüístico»', 'Łódź, calle Łagiewnicka 50 (54/56)', 'Abrir mapa'],
+  RU: ['Контакты и расположение', 'Школа языков SKAWI Premium', 'Есть вопросы? Давайте обсудим!', '«Мы рядом, чтобы твоё языковое путешествие началось»', 'г. Лодзь, ул. Лагевницкая 50 (54/56)', 'Открыть карту'],
 };
 const base = import.meta.env.BASE_URL;
 const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Łagiewnicka 50, 91-463 Łódź, Poland');

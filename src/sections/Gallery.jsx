@@ -23,11 +23,11 @@ const slots = [
   { id: 'photo-12', x: 1414, y: 1498, w: 426, h: 192, photo: 'gallery-img-twelve.webp' },
 ];
 const translations = {
-  UA: { heading: 'галерея', quote: '“за кожним кадром - своя історія”', all: 'Усе', photos: 'Фото', videos: 'Відео', close: 'Закрити', next: 'Наступне', prev: 'Попереднє' },
-  PL: { heading: 'galeria', quote: '„za każdym kadrem kryje się historia”', all: 'Wszystkie', photos: 'Zdjęcia', videos: 'Wideo', close: 'Zamknij', next: 'Następne', prev: 'Poprzednie' },
-  EN: { heading: 'gallery', quote: '“every frame tells its own story”', all: 'All', photos: 'Photos', videos: 'Videos', close: 'Close', next: 'Next', prev: 'Previous' },
-  SP: { heading: 'galería', quote: '«cada imagen cuenta su propia historia»', all: 'Todo', photos: 'Fotos', videos: 'Vídeos', close: 'Cerrar', next: 'Siguiente', prev: 'Anterior' },
-  RU: { heading: 'галерея', quote: '«за каждым кадром — своя история»', all: 'Все', photos: 'Фото', videos: 'Видео', close: 'Закрыть', next: 'Следующее', prev: 'Предыдущее' },
+  UA: { heading: 'галерея', quote: '«За кожним кадром — своя історія»', all: 'Усе', photos: 'Фото', videos: 'Відео', close: 'Закрити', next: 'Наступне', prev: 'Попереднє' },
+  PL: { heading: 'galeria', quote: '„Za każdym kadrem kryje się historia”', all: 'Wszystkie', photos: 'Zdjęcia', videos: 'Wideo', close: 'Zamknij', next: 'Następne', prev: 'Poprzednie' },
+  EN: { heading: 'gallery', quote: '“Every frame tells its own story”', all: 'All', photos: 'Photos', videos: 'Videos', close: 'Close', next: 'Next', prev: 'Previous' },
+  SP: { heading: 'galería', quote: '«Cada imagen cuenta su propia historia»', all: 'Todo', photos: 'Fotos', videos: 'Vídeos', close: 'Cerrar', next: 'Siguiente', prev: 'Anterior' },
+  RU: { heading: 'галерея', quote: '«За каждым кадром — своя история»', all: 'Все', photos: 'Фото', videos: 'Видео', close: 'Закрыть', next: 'Следующее', prev: 'Предыдущее' },
 };
 
 const imagePath = (name) => import.meta.env.BASE_URL + 'images/' + name;

@@ -2,27 +2,27 @@ import { useEffect, useRef, useState } from 'react';
 import './Enrollment.css';
 
 const copy = {
- UA: ['Як почати навчання','«Від першого звернення до першого уроку.»',[
+ UA: ['Як почати навчання','«Від першого звернення до першого уроку»',[
  ['Консультація','Надішли заявку або зателефонуй','Познайомимося, дізнаємося про твою мету та визначимо рівень польської.'],
  ['Демонстрація','Оберемо твій\nплан навчання','Разом підберемо зручний графік, темп і програму відповідно до твоїх цілей.'],
  ['Оформлення','Погоджуємо\nплан навчання','Підписуємо договір і погоджуємо дату початку та організацію занять.'],
  ['Початок навчання','Розпочни\nнавчання з нами','Відвідай пробне заняття безкоштовно та познайомся з викладачем.']]],
- RU: ['Как начать обучение','«От первого обращения до первого урока.»',[
+ RU: ['Как начать обучение','«От первого обращения до первого урока»',[
  ['Консультация','Отправь заявку или позвони','Познакомимся, узнаем о твоей цели и определим уровень польского.'],
  ['Демонстрация','Выберем твой\nплан обучения','Подберём график, темп и программу под твои цели.'],
  ['Оформление','Согласуем\nплан обучения','Подпишем договор и согласуем дату начала и организацию занятий.'],
  ['Начало обучения','Начни\nобучение с нами','Посети бесплатное пробное занятие и познакомься с преподавателем.']]],
- EN: ['How to start learning','“From the first inquiry to the first lesson.”',[
+ EN: ['How to start learning','“From the first inquiry to the first lesson”',[
  ['Consultation','Send an inquiry or give us a call','We’ll get to know you, learn your goal and assess your Polish level.'],
  ['Demonstration','Choose your\nlearning plan','Together we’ll choose a schedule, pace and programme that fit your goals.'],
  ['Registration','Agree on your\nlearning plan','We’ll sign the agreement and arrange your start date and classes.'],
  ['Start learning','Start learning\nwith us','Attend a free trial lesson and meet your teacher.']]],
- PL: ['Jak zacząć naukę','„Od pierwszego kontaktu do pierwszej lekcji.”',[
+ PL: ['Jak zacząć naukę','„Od pierwszego kontaktu do pierwszej lekcji”',[
  ['Konsultacja','Wyślij zgłoszenie lub zadzwoń','Poznamy się, dowiemy się o Twoim celu i określimy poziom polskiego.'],
  ['Demonstracja','Wybierzemy Twój\nplan nauki','Wspólnie dobierzemy harmonogram, tempo i program do Twoich celów.'],
  ['Formalności','Uzgodnimy\nplan nauki','Podpiszemy umowę i ustalimy datę rozpoczęcia oraz organizację zajęć.'],
  ['Początek nauki','Rozpocznij\nnaukę z nami','Weź udział w bezpłatnej lekcji próbnej i poznaj nauczyciela.']]],
- SP: ['Cómo empezar a estudiar','«Desde el primer contacto hasta la primera clase.»',[
+ SP: ['Cómo empezar a estudiar','«Desde el primer contacto hasta la primera clase»',[
  ['Consulta','Envía una solicitud o llámanos','Conoceremos tus objetivos y evaluaremos tu nivel de polaco.'],
  ['Demostración','Elegiremos tu\nplan de estudios','Elegiremos juntos el horario, el ritmo y el programa según tus objetivos.'],
  ['Inscripción','Acordaremos tu\nplan de estudios','Firmaremos el contrato y acordaremos la fecha de inicio y las clases.'],

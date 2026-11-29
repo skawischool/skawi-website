@@ -5,7 +5,7 @@ const ukrainianServices = [
   {
     left: 'Знаєш, чого очікувати',
     right: 'Легше впоратися з іспитом',
-    title: 'Підготуйся до B1.',
+    title: 'Підготуйся до B1',
     description: 'Складай іспит упевнено.',
     benefits: [
       'Мінігрупи до 6 осіб — підготовка до B1',
@@ -44,10 +44,10 @@ const ukrainianServices = [
     title: 'Більше ніж навчання',
     description: 'Відкривай більше можливостей зі SKAWI.',
     benefits: [
-      'Клуб «Кайзерка» — безоплатна мовна практика.',
-      'Бібліотечка SKAWI — книжки різними мовами.',
-      'Нейробіка — розвиток уваги та мислення.',
-      'Дитячі заняття — вивчення мови через гру.',
+      'Клуб «Кайзерка» — безоплатна мовна практика',
+      'Бібліотечка SKAWI — книжки різними мовами',
+      'Нейробіка — розвиток уваги та мислення',
+      'Дитячі заняття — вивчення мови через гру',
     ],
   },
 ];
@@ -63,7 +63,7 @@ const serviceTranslations = {
       {
         "left": "Wiesz, czego się spodziewać",
         "right": "Łatwiej zdać egzamin",
-        "title": "Przygotuj się do B1.",
+        "title": "Przygotuj się do B1",
         "description": "Podejdź do egzaminu z pewnością siebie.",
         "benefits": [
           "Minigrupy do 6 osób — przygotowanie do B1",
@@ -102,10 +102,10 @@ const serviceTranslations = {
         "title": "Więcej niż nauka",
         "description": "Odkrywaj więcej możliwości ze SKAWI.",
         "benefits": [
-          "Klub „Kajzerka” — bezpłatna praktyka językowa.",
-          "Biblioteczka SKAWI — książki w różnych językach.",
-          "Neurobik — rozwój uwagi i myślenia.",
-          "Zajęcia dla dzieci — nauka języka przez zabawę."
+          "Klub „Kajzerka” — bezpłatna praktyka językowa",
+          "Biblioteczka SKAWI — książki w różnych językach",
+          "Neurobik — rozwój uwagi i myślenia",
+          "Zajęcia dla dzieci — nauka języka przez zabawę"
         ]
       }
     ]
@@ -118,7 +118,7 @@ const serviceTranslations = {
       {
         "left": "Know what to expect",
         "right": "Make the exam easier",
-        "title": "Get ready for B1.",
+        "title": "Get ready for B1",
         "description": "Take your exam with confidence.",
         "benefits": [
           "Small groups of up to 6 — B1 preparation",
@@ -157,10 +157,10 @@ const serviceTranslations = {
         "title": "More than learning",
         "description": "Discover more opportunities with SKAWI.",
         "benefits": [
-          "Kajzerka Club — free language practice.",
-          "SKAWI library — books in different languages.",
-          "Neurobics — develop focus and thinking skills.",
-          "Kids’ classes — language learning through play."
+          "Kajzerka Club — free language practice",
+          "SKAWI library — books in different languages",
+          "Neurobics — develop focus and thinking skills",
+          "Kids’ classes — language learning through play"
         ]
       }
     ]
@@ -173,7 +173,7 @@ const serviceTranslations = {
       {
         "left": "Sabes qué esperar",
         "right": "El examen resulta más fácil",
-        "title": "Prepárate para el B1.",
+        "title": "Prepárate para el B1",
         "description": "Haz el examen con confianza.",
         "benefits": [
           "Grupos de hasta 6 — preparación para el B1",
@@ -212,10 +212,10 @@ const serviceTranslations = {
         "title": "Más que aprender",
         "description": "Descubre más oportunidades con SKAWI.",
         "benefits": [
-          "Club «Kajzerka»: práctica lingüística gratuita.",
-          "Biblioteca SKAWI: libros en distintos idiomas.",
-          "Neuróbica: desarrollo de atención y pensamiento.",
-          "Clases infantiles: aprender idiomas jugando."
+          "Club «Kajzerka»: práctica lingüística gratuita",
+          "Biblioteca SKAWI: libros en distintos idiomas",
+          "Neuróbica: desarrollo de atención y pensamiento",
+          "Clases infantiles: aprender idiomas jugando"
         ]
       }
     ]
@@ -228,7 +228,7 @@ const serviceTranslations = {
       {
         "left": "Знаешь, чего ожидать",
         "right": "Легче справиться с экзаменом",
-        "title": "Подготовься к B1.",
+        "title": "Подготовься к B1",
         "description": "Сдавай экзамен уверенно.",
         "benefits": [
           "Мини-группы до 6 человек — подготовка к B1",
@@ -267,10 +267,10 @@ const serviceTranslations = {
         "title": "Больше чем обучение",
         "description": "Открывай новые возможности со SKAWI.",
         "benefits": [
-          "Клуб «Кайзерка» — бесплатная языковая практика.",
-          "Библиотека SKAWI — книги на разных языках.",
-          "Нейробика — развитие внимания и мышления.",
-          "Детские занятия — изучение языка через игру."
+          "Клуб «Кайзерка» — бесплатная языковая практика",
+          "Библиотека SKAWI — книги на разных языках",
+          "Нейробика — развитие внимания и мышления",
+          "Детские занятия — изучение языка через игру"
         ]
       }
     ]

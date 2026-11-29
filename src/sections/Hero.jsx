@@ -4,11 +4,11 @@ import Logo from '../components/Logo.jsx';
 import './Hero.css';
 
 const heroTitles = {
-  UA: ['Твоя Мова.', 'Твоя Свобода.'],
-  PL: ['Twój Język.', 'Twoja Wolność.'],
-  EN: ['Your Language.', 'Your Freedom.'],
-  SP: ['Tu Idioma.', 'Tu Libertad.'],
-  RU: ['Твой Язык.', 'Твоя Свобода.'],
+  UA: ['Твоя Мова', 'Твоя Свобода'],
+  PL: ['Twój Język', 'Twoja Wolność'],
+  EN: ['Your Language', 'Your Freedom'],
+  SP: ['Tu Idioma', 'Tu Libertad'],
+  RU: ['Твой Язык', 'Твоя Свобода'],
 };
 
 const mobileTitles = {
