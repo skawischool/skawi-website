@@ -530,3 +530,21 @@
 @media (max-width: 800px) {
   .benefits__card-line { width: min(204px, 30%); }
 }
+
+/* Narrow the glass, keeping its background registered to the full photo. */
+@media (min-width: 801px) {
+  .benefits__deck {
+    --deck-width: min(760px, 80.276%);
+    left: 50%;
+    right: auto;
+    width: var(--deck-width);
+    transform: translateX(-50%);
+  }
+  .benefits__card-photo {
+    width: 52.8125cqw;
+    left: calc(50% - 26.40625cqw);
+  }
+  .benefits__card {
+    --card-x: min(85px, 4.427083vw);
+  }
+}
