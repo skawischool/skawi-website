@@ -357,3 +357,24 @@ html.gallery-modal-locked {
   letter-spacing: var(--type-label-spacing);
   text-transform: uppercase;
 }
+
+/* Match the centered mobile section introductions used by Services and Team. */
+@media (max-width:767px) {
+  .gallery-section .gallery__topline {
+    height:auto;
+    padding-top:40px;
+    padding-bottom:32px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    gap:16px;
+    text-align:center;
+    font:400 12px/1.1 Inter;
+    letter-spacing:.7px;
+  }
+  .gallery-section .gallery__topline span:last-child {
+    max-width:100%;
+    text-align:center;
+    line-height:1.1;
+  }
+}
