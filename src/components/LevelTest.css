@@ -860,3 +860,37 @@
 .level-test-section .level-test__topline {
   color: #A2E1CD;
 }
+
+/* Mobile test selection: centered section introduction and standard CTA proportions. */
+@media (max-width:767px) {
+  .level-test-section {
+    min-height:0;display:flex;flex-direction:column;align-items:center;
+    padding:40px var(--page-gutter,20px) 60px;gap:40px;
+  }
+  .level-test-section .level-test__topline {
+    position:static;width:100%;flex-direction:column;flex-wrap:nowrap;
+    align-items:center;justify-content:center;gap:16px;
+    font:400 12px/1.1 Inter;letter-spacing:.7px;text-align:center;
+  }
+  .level-test-section .level-test__quote {
+    flex-direction:column;flex-wrap:nowrap;align-items:center;
+    justify-content:center;gap:6px;text-align:center;max-width:100%;
+  }
+  .level-test-section .level-test__quote i {display:none;}
+  .level-test-section .level-test__quote em {
+    font:italic 400 11px/1.1 Inter;letter-spacing:.6px;white-space:normal;
+  }
+  .level-test-section .level-test__cards {margin:0 auto;gap:24px;}
+  .level-test-section .level-test__card {min-height:400px;padding:24px;}
+  .level-test-section .level-test__line {flex:none;margin-top:40px;}
+  .level-test-section .level-test__meta {margin-top:32px;margin-bottom:24px;}
+  .level-test-section .level-test__card .application__action.pricing__cta {
+    flex:0 0 auto;width:100%;height:54px;min-height:54px;max-height:54px;
+    padding:8px 16px;margin-top:auto;
+    font:600 16px/1.1 Inter;gap:12px;
+    justify-content:space-between;align-items:center;
+    border-radius:50px;
+  }
+  .level-test-section .level-test__card .pricing__arrow {flex:0 0 36px;}
+  .level-test-section .level-test__card .pricing__cta-label {min-width:0;}
+}
