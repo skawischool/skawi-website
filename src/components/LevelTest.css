@@ -1,0 +1,648 @@
+/* Test section — Figma 554:700. */
+.level-test-section,
+.level-test-modal {
+  font-family: Inter;
+  color: #023536;
+}
+
+.level-test-section {
+  position: relative;
+  margin-top: var(--section-gap, 120px);
+  min-height: 1002px;
+  padding: 60px 40px;
+  background: #023536;
+  color: #EAF4F0;
+  display: grid;
+  align-items: center;
+}
+
+.level-test__topline {
+  position: absolute;
+  top: 60px;
+  left: 40px;
+  right: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 110%;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.level-test__quote {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  text-align: right;
+}
+
+.level-test__quote i {
+  width: 16px;
+  height: 1px;
+  flex: 0 0 16px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.level-test__quote em {
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.level-test__cards {
+  width: min(100%, 1356px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.level-test__card {
+  min-width: 0;
+  min-height: 466px;
+  border-radius: 20px;
+  background: #EAF4F0;
+  color: #023536;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.level-test__card h3 {
+  margin: 0;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 110%;
+}
+
+.level-test__level-name {
+  margin: 20px 0 0;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 140%;
+}
+
+.level-test__line {
+  height: 1px;
+  background: rgba(2, 53, 54, 0.3);
+  margin-top: 60px;
+}
+
+.level-test__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 59px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 120%;
+}
+
+.level-test__card .application__action.pricing__cta {
+  width: 100%;
+  height: 54px;
+  min-height: 54px;
+  margin-top: auto;
+  padding: 8px 16px;
+  font-size: 18px;
+}
+
+/* Fullscreen test — Figma 565:991 and 565:1128. */
+.level-test-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: #F6FFFC;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  padding: 200px 40px 90px;
+  gap: 60px;
+  animation: level-test-enter 0.55s cubic-bezier(.22,1,.36,1) both;
+}
+
+.level-test-modal.is-closing {
+  animation: level-test-exit 0.65s ease both;
+}
+
+@keyframes level-test-enter {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes level-test-exit {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+.level-test__close {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #023536;
+  color: #EAF4F0;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.level-test__progress {
+  position: absolute;
+  top: 145px;
+  left: 40px;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  font-size: 24px;
+  line-height: 110%;
+  font-weight: 400;
+}
+
+.level-test__segments {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+}
+
+.level-test__segments span {
+  flex: 1;
+  height: 1px;
+  background: rgba(2, 53, 54, 0.2);
+}
+
+.level-test__segments .is-filled {
+  background: #023536;
+}
+
+.level-test__question-panel {
+  width: min(100%, 1008px);
+  min-height: 552px;
+  border-radius: 20px;
+  background: #023536;
+  color: #EAF4F0;
+  padding: 80px;
+  flex-shrink: 0;
+}
+
+.level-test__question-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 392px;
+  animation: level-test-content 0.35s ease both;
+}
+
+@keyframes level-test-content {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.level-test__question-content h2 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 110%;
+  letter-spacing: 0.32px;
+  overflow-wrap: anywhere;
+}
+
+.level-test__options {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.level-test__options .application__option {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 140%;
+  gap: 12px;
+  white-space: normal;
+}
+
+.level-test__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.level-test__actions .application__action.pricing__cta {
+  width: 210px;
+  min-height: 66px;
+  height: auto;
+  padding: 14px 18px;
+  font-size: 18px;
+}
+
+.level-test__actions .application__action--return.pricing__cta {
+  width: min(366px, 100%);
+}
+
+.level-test__actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.level-test__feedback {
+  width: min(100%, 720px);
+  text-align: center;
+}
+
+.level-test__feedback:empty {
+  display: none;
+}
+
+.level-test__feedback p {
+  margin: 0 0 12px;
+  color: #9C3030;
+  font-size: 16px;
+}
+
+.level-test__feedback > div {
+  display: flex;
+  justify-content: center;
+}
+
+.level-test__feedback:has(> div:empty):not(:has(p)) {
+  display: none;
+}
+
+/* Result — Figma 565:1221. */
+.level-test-modal--result {
+  padding-top: 150px;
+}
+
+.level-test__result-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 718px));
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  flex-shrink: 0;
+}
+
+.level-test__score,
+.level-test__contact,
+.level-test__success {
+  background: #023536;
+  color: #EAF4F0;
+  border-radius: 20px;
+}
+
+.level-test__score {
+  min-height: 439px;
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.level-test__score-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: 0.32px;
+}
+
+.level-test__score-head h2 {
+  font: inherit;
+  margin: 0;
+}
+
+.level-test__score-head span,
+.level-test__score-progress {
+  color: #A2E1CD;
+}
+
+.level-test__score-track {
+  height: 1px;
+  background: rgba(162, 225, 205, 0.3);
+}
+
+.level-test__score-track span {
+  display: block;
+  height: 1px;
+  background: #A2E1CD;
+}
+
+.level-test__score-progress p {
+  margin: 40px 0 0;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.level-test__score h3 {
+  margin: 0;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 110%;
+}
+
+.level-test__contact {
+  min-height: 584px;
+  padding: 60px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+}
+
+.level-test__contact p {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 140%;
+}
+
+.level-test__contact label {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 140%;
+}
+
+.level-test__contact input {
+  height: 64px;
+  width: 100%;
+  border: 1px solid rgba(234, 244, 240, 0.7);
+  border-radius: 10px;
+  padding: 20px 24px;
+  color: #EAF4F0;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.level-test__contact input::placeholder {
+  color: #EAF4F0;
+  opacity: 0.6;
+}
+
+.level-test__contact input:focus-visible {
+  outline: 1px solid #A2E1CD;
+}
+
+.level-test__contact input:-webkit-autofill {
+  -webkit-text-fill-color: #EAF4F0;
+  box-shadow: 0 0 0 100px #023536 inset;
+}
+
+.level-test__contact small {
+  font-size: 12px;
+  line-height: 140%;
+  opacity: 0.8;
+}
+
+/* Confirmation — Figma 565:1208. */
+.level-test-modal--success {
+  padding-top: 120px;
+  gap: 110px;
+}
+
+.level-test__success-top {
+  left: 100px;
+  right: 100px;
+}
+
+.level-test__success {
+  width: min(718px, 100%);
+  min-height: 626px;
+  flex-shrink: 0;
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  text-align: center;
+}
+
+.level-test__success h2 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 110%;
+}
+
+.level-test__success p {
+  margin: 0;
+  max-width: 584px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 140%;
+}
+
+.level-test__success h3 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 110%;
+}
+
+/* Responsive layout: retain the design without clipping longer questions. */
+@media (max-width: 1550px) {
+  .level-test-section {
+    min-height: max(700px, 100svh);
+  }
+
+  .level-test__card {
+    padding: 32px;
+  }
+
+  .level-test__level-name {
+    font-size: clamp(22px, 2vw, 30px);
+  }
+
+  .level-test-modal {
+    gap: 32px;
+    padding-top: 190px;
+    padding-bottom: 40px;
+  }
+
+  .level-test__question-panel {
+    min-height: 460px;
+    padding: 48px 60px;
+  }
+
+  .level-test__question-content {
+    min-height: 364px;
+  }
+
+  .level-test__contact {
+    padding: 48px;
+  }
+
+  .level-test-modal--success {
+    padding-top: 120px;
+  }
+}
+
+@media (max-width: 950px) {
+  .level-test-section {
+    padding: 120px 24px 60px;
+  }
+
+  .level-test__topline {
+    top: 40px;
+    left: 24px;
+    right: 24px;
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+
+  .level-test__quote {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .level-test__cards {
+    grid-template-columns: 1fr;
+    max-width: 436px;
+  }
+
+  .level-test__card {
+    min-height: 400px;
+  }
+
+  .level-test-modal {
+    padding: 200px 24px 40px;
+    justify-content: flex-start;
+  }
+
+  .level-test__close {
+    top: 90px;
+  }
+
+  .level-test__progress {
+    top: 160px;
+    left: 24px;
+    right: 24px;
+    gap: 14px;
+    font-size: 20px;
+  }
+
+  .level-test__segments {
+    gap: 4px;
+  }
+
+  .level-test__question-panel {
+    min-height: 380px;
+    padding: 32px 24px;
+  }
+
+  .level-test__question-content {
+    min-height: 316px;
+  }
+
+  .level-test__question-content h2 {
+    font-size: 24px;
+  }
+
+  .level-test__options {
+    margin-top: 32px;
+  }
+
+  .level-test__result-grid {
+    grid-template-columns: minmax(0, 718px);
+    justify-content: center;
+  }
+
+  .level-test__score,
+  .level-test__contact {
+    min-height: 0;
+    padding: 40px 24px;
+  }
+
+  .level-test-modal--success {
+    padding-top: 120px;
+  }
+
+  .level-test__success {
+    min-height: 420px;
+    padding: 40px 24px;
+    gap: 40px;
+  }
+
+  .level-test__success h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .level-test__card {
+    padding: 24px;
+  }
+
+  .level-test__card h3 {
+    font-size: 38px;
+  }
+
+  .level-test__meta {
+    font-size: 14px;
+  }
+
+  .level-test__actions {
+    gap: 12px;
+  }
+
+  .level-test__actions .application__action.pricing__cta {
+    width: auto;
+    min-width: 130px;
+    flex: 1;
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .level-test__score-head {
+    font-size: 24px;
+  }
+
+  .level-test__score h3 {
+    font-size: 24px;
+  }
+
+  .level-test__success h2 {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level-test-modal,
+  .level-test-modal.is-closing,
+  .level-test__question-content {
+    animation: none;
+  }
+}

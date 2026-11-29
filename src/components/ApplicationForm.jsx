@@ -8,7 +8,7 @@ const sitekey=import.meta.env.VITE_TURNSTILE_SITE_KEY || '0x4AAAAAAGXVBWsBjAhCKq
 const base=import.meta.env.BASE_URL;
 const tariffs=['Комплексний — 1390 zł','Екзаменаційний — 1500 zł','Персональний — 75–85 zł/год'];
 let scriptPromise;
-function loadTurnstile(){
+export function loadTurnstile(){
  if(window.turnstile) return Promise.resolve(window.turnstile);
  if(!scriptPromise) scriptPromise=new Promise((resolve,reject)=>{
   const script=document.createElement('script');
@@ -20,7 +20,7 @@ function loadTurnstile(){
  });
  return scriptPromise;
 }
-function Action({label,back=false,wide='',onClick,disabled=false}){
+export function Action({label,back=false,wide='',onClick,disabled=false}){
  const ref=useRef(null),text=useRef(null),arrow=useRef(null);
  useLayoutEffect(()=>{
   const el=ref.current;
@@ -31,7 +31,7 @@ function Action({label,back=false,wide='',onClick,disabled=false}){
  const icon=<span ref={arrow} className="pricing__arrow application__arrow" aria-hidden="true"><img src={base+'icons/'+(back?'application-back.svg':light?'application-next-hover.svg':'application-next.svg')} width="36" height="36" alt=""/><img className="pricing__arrow-hover" src={base+'icons/'+(back?'application-back-hover.svg':light?'application-next.svg':'application-next-hover.svg')} width="36" height="36" alt=""/></span>;
  return <button type="button" ref={ref} disabled={disabled} className={'pricing__cta application__action '+(back?'application__action--back ':'')+wide} onClick={onClick}>{back&&icon}<span ref={text} className="pricing__cta-label">{label}</span>{!back&&icon}</button>;
 }
-function Option({label,checked,onChange,multiple,name}){
+export function Option({label,checked,onChange,multiple,name}){
  return <label className="application__option"><input type={multiple?'checkbox':'radio'} name={name} checked={checked} onChange={onChange}/><span className="application__circle" aria-hidden="true"><img src={base+'icons/application-option.svg'} alt="" width="12" height="12"/><img className="application__circle-active" src={base+'icons/application-option-active.svg'} alt="" width="12" height="12"/></span><span>{label}</span></label>;
 }
 export default function ApplicationForm({tariff,language,closing,onClose}){

@@ -11,6 +11,7 @@ import Awards from './sections/Awards.jsx';
 import Reviews from './sections/Reviews.jsx';
 import Enrollment from './sections/Enrollment.jsx';
 import Pricing from './sections/Pricing.jsx';
+import LevelTest, { TestSection } from './components/LevelTest.jsx';
 import ApplicationForm from './components/ApplicationForm.jsx';
 import Preloader from './components/Preloader.jsx';
 import './components/Preloader.css';
@@ -21,6 +22,7 @@ export default function App() {
   const markHeroVideoReady = useCallback(() => setHeroVideoReady(true), []);
   const [language, setLanguage] = useState('UA');
   const [application, setApplication] = useState(null);
+  const [test, setTest] = useState(null);
   const [applicationClosing, setApplicationClosing] = useState(false);
   const applicationTrigger = useRef(null);
   const applicationTimer = useRef(null);
@@ -48,6 +50,13 @@ export default function App() {
     setApplicationClosing(false);
     setApplication(tariff);
   }, []);
+  const openTest = useCallback((id) => {
+    if (transitionActiveRef.current) return;
+    applicationTrigger.current = document.activeElement;
+    lenisRef.current?.stop();
+    setApplicationClosing(false);
+    setTest(id);
+  }, []);
   const closeApplication = useCallback((success = false) => {
     if (applicationTimer.current || transitionActiveRef.current) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -56,6 +65,7 @@ export default function App() {
       applicationTimer.current = window.setTimeout(() => {
         applicationTimer.current = null;
         setApplication(null);
+      setTest(null);
         setApplicationClosing(false);
         lenisRef.current?.start();
         requestAnimationFrame(() => applicationTrigger.current?.focus({preventScroll:true}));
@@ -70,6 +80,7 @@ export default function App() {
     schedule(() => setSectionTransitionPhase('logo-in'), reduced ? 150 : 500);
     schedule(() => {
       setApplication(null);
+      setTest(null);
       setApplicationClosing(false);
       // Removing the portal restores body overflow. Scroll after React commits it.
       requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -120,7 +131,7 @@ export default function App() {
   }, []);
 
   const navigateWithSplash = useCallback((href) => {
-    if (!['#services', '#about', '#team', '#gallery', '#benefits', '#awards', '#reviews', '#enrollment', '#pricing', '#contacts'].includes(href) || transitionActiveRef.current) return;
+    if (!['#services', '#about', '#team', '#gallery', '#benefits', '#awards', '#reviews', '#enrollment', '#pricing', '#test', '#contacts'].includes(href) || transitionActiveRef.current) return;
     const section = document.querySelector(href);
     if (!section) return;
 
@@ -229,7 +240,7 @@ export default function App() {
           <img src={`${import.meta.env.BASE_URL}images/logo.webp`} alt="" width="220" height="220" />
         </div>
       </div>
-      <main inert={application !== null}>
+      <main inert={application !== null || test !== null}>
         <Hero onVideoReady={markHeroVideoReady} revealing={heroRevealing} language={language} onLanguageChange={setLanguage} onSectionNavigate={navigateWithSplash} />
         <Services language={language} />
         <AboutUs language={language} />
@@ -240,7 +251,9 @@ export default function App() {
         <Reviews language={language} onModalChange={onGalleryModalChange} />
         <Enrollment language={language} />
         <Pricing language={language} onApply={openApplication} />
+        <TestSection language={language} onStart={openTest} />
       </main>
+      {test !== null && <LevelTest testId={test} language={language} closing={applicationClosing} onClose={closeApplication} />}
       {application !== null && <ApplicationForm tariff={application} language={language} closing={applicationClosing} onClose={closeApplication} />}
     </>
   );
