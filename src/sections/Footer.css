@@ -53,5 +53,5 @@
 @media(prefers-reduced-motion:reduce){.footer-legal-modal[open],.footer-legal-modal.is-closing{animation:none;}}
 
 @media (min-width: 801px) {
- .footer__wordmark { position: relative; top: 20px; }
+ .footer__wordmark { position: relative; top: 76px; }
 }
