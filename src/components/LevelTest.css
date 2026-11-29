@@ -239,7 +239,7 @@
   justify-content: flex-start;
   flex: 1;
   gap: 40px;
-  margin-top: 40px;
+  margin-top: 60px;
 }
 
 .level-test__options .application__option {
@@ -602,7 +602,7 @@
   }
 
   .level-test__options {
-    margin-top: 40px;
+    margin-top: 60px;
   }
 
   .level-test__options .application__option {
