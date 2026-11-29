@@ -428,7 +428,7 @@
 /* Confirmation — Figma 565:1208. */
 .level-test-modal--success {
   padding-top: 120px;
-  gap: 110px;
+  gap: 60px;
 }
 
 .level-test__success-top {
@@ -506,6 +506,7 @@
 
   .level-test-modal--success {
     padding-top: 120px;
+    gap: 60px;
   }
 }
 
@@ -588,6 +589,7 @@
 
   .level-test-modal--success {
     padding-top: 120px;
+    gap: 60px;
   }
 
   .level-test__success {

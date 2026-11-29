@@ -1025,7 +1025,7 @@
   .application--success .application__shell {
     grid-template-rows: 626px 66px;
     align-content: center;
-    gap: 40px
+    gap: 60px
   }
   .application--success .application__top {
     position: absolute;
@@ -1164,5 +1164,12 @@
 @media (max-width: 480px) {
   .application__content--3 p {
     font-size: 16px;
+  }
+}
+
+/* Confirmation: keep the return action 60px below the panel on smaller screens. */
+@media (max-width: 1249px) {
+  .application--success .application__shell {
+    row-gap: 60px;
   }
 }
