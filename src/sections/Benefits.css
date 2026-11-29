@@ -530,3 +530,11 @@
 @media (max-width: 800px) {
   .benefits__card-line { width: min(204px, 30%); }
 }
+
+/* Align the section heading with the inset card content on desktop. */
+@media (min-width: 801px) {
+  .benefits__heading { left: calc(9.862% + min(120px, 6.25vw)); }
+}
+@media (max-width: 800px) {
+  .benefits__heading { left: calc(6% + clamp(16px, 4.914vw, 40px)); }
+}
