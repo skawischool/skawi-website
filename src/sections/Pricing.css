@@ -548,11 +548,11 @@
     max-width:100%;text-align:center;text-wrap:balance;
   }
   .pricing .pricing__card {
-    min-height:600px;height:auto;
+    min-height:660px;height:auto;
     padding:24px;
   }
   .pricing .pricing__head {
-    flex-wrap:wrap;align-items:baseline;gap:8px 12px;
+    flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:8px;
   }
   .pricing .pricing__head h3 {
     font:500 22px/1.1 Inter;
@@ -561,7 +561,7 @@
   }
   .pricing .pricing__head span {
     font:400 12px/1.4 Inter;
-    white-space:nowrap;margin-left:auto;
+    white-space:normal;margin-left:0;text-align:left;
   }
   .pricing .pricing__description {font:300 14px/1.4 Inter;}
   .pricing .pricing__price {font:500 36px/1.1 Inter;}
