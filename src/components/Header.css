@@ -608,8 +608,8 @@
   }
   .skawi-floating-menu .skawi-floating-menu__toggle {top:20px;right:20px;}
   /* Reserve a separate top strip for section navigation and keep titles below it. */
-  .services .services__eyebrow {top:76px;}
-  .services .services__quote {top:107px;}
+  .services .services__eyebrow {top:96px;}
+  .services .services__quote {top:127px;}
   .team .team__topline,.awards .awards__topline {top:76px;}
   .gallery-section .gallery__topline {padding-top:76px;min-height:180px;}
   .reviews,.enrollment,.pricing,.contacts,.level-test-section,.footer {padding-top:76px;}
