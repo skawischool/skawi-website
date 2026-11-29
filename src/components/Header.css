@@ -547,3 +547,33 @@
 @media(max-width:767px) and (prefers-reduced-motion:reduce) {
   .hero-header__toggle > .hero-header__close-icon,.hero-header__toggle > .hero-header__close-icon :is(rect,path),.hero-header__toggle > span {transition:none;rotate:none;scale:none;}
 }
+
+/* A separate portal keeps the mobile navigation outside the hero's clipping and stacking context. */
+.skawi-floating-menu {display:none;}
+@media(max-width:767px) {
+  .skawi-floating-menu {display:block;position:fixed;inset:0;z-index:100;pointer-events:none;}
+  .skawi-floating-menu .skawi-floating-menu__nav {
+    position:absolute;inset:0;width:100%;height:100%;max-height:none;padding-inline:var(--page-gutter,20px);
+    --menu-reveal-x:calc(100% - 42px);--menu-reveal-y:42px;
+    z-index:0;
+  }
+  .skawi-floating-menu .skawi-floating-menu__nav.is-open {pointer-events:auto;}
+  .skawi-floating-menu .skawi-floating-menu__toggle {
+    position:absolute;top:20px;right:20px;width:44px;height:44px;min-width:44px;margin:0;padding:12px;
+    border:0;border-radius:50%;background:#023536;z-index:1;
+    opacity:0;visibility:hidden;transform:translateY(-12px) scale(.9);pointer-events:none;
+    transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s,background-color .3s ease;
+  }
+  .skawi-floating-menu.is-available .skawi-floating-menu__toggle {
+    opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s;
+  }
+  .skawi-floating-menu .skawi-floating-menu__toggle > span {background:#EAF4F0;flex:none;}
+  .skawi-floating-menu.is-open .skawi-floating-menu__toggle {background:rgba(246,255,252,.4);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);}
+  html:has(.gallery-modal-locked) .skawi-floating-menu,html.gallery-modal-locked .skawi-floating-menu,
+  body:has([aria-modal="true"],dialog[open]) .skawi-floating-menu {visibility:hidden;pointer-events:none;}
+  body:has([aria-modal="true"],dialog[open]) .skawi-floating-menu .skawi-floating-menu__toggle {visibility:hidden;pointer-events:none;}
+  html.gallery-modal-locked .skawi-floating-menu .skawi-floating-menu__toggle {visibility:hidden;pointer-events:none;}
+}
+@media(max-width:767px) and (prefers-reduced-motion:reduce) {
+  .skawi-floating-menu .skawi-floating-menu__toggle {transition:none;}
+}

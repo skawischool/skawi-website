@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 import './Header.css';
 
@@ -130,29 +131,50 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
   const copy = headerTranslations[language] ?? headerTranslations.UA;
   const [menuOpen, setMenuOpen] = useState(false);
   const [expanded,setExpanded]=useState(null);
+  const [pastHero,setPastHero]=useState(false);
+  const [floatingOpen,setFloatingOpen]=useState(false);
+  const floatingRef=useRef(null);
+  const floatingButtonRef=useRef(null);
   const headerRef=useRef(null);
   const groupRefs=useRef([]);
   const ctaRef = useRef(null);
-  const closeMenus=()=>{setExpanded(null);setMenuOpen(false);};
+  const closeMenus=()=>{setExpanded(null);setMenuOpen(false);setFloatingOpen(false);};
   useEffect(()=>{
-    const outside=e=>{if(!headerRef.current?.contains(e.target)){setExpanded(null);setMenuOpen(false);}};
-    const escape=e=>{if(e.key==='Escape'){if(expanded!==null){setExpanded(null);groupRefs.current[expanded]?.focus();}else setMenuOpen(false);}};
+    const outside=e=>{if(!headerRef.current?.contains(e.target) && !floatingRef.current?.contains(e.target)){setExpanded(null);setMenuOpen(false);}};
+    const escape=e=>{if(e.key==='Escape'){if(expanded!==null){setExpanded(null);(floatingOpen ? floatingRef.current?.querySelectorAll('.hero-header__group-trigger')[expanded] : groupRefs.current[expanded])?.focus();}else {setMenuOpen(false);setFloatingOpen(false);if(floatingOpen) floatingButtonRef.current?.focus({preventScroll:true});}}};
     const desktop=window.matchMedia('(min-width:1321px)');
-    const resize=()=>{setExpanded(null);setMenuOpen(false);};
+    const resize=()=>{setExpanded(null);setMenuOpen(false);setFloatingOpen(false);};
     document.addEventListener('pointerdown',outside);
     document.addEventListener('keydown',escape);
     desktop.addEventListener('change',resize);
     return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape);desktop.removeEventListener('change',resize);};
-  },[expanded]);
+  },[expanded,floatingOpen]);
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !floatingOpen) return;
     const mobile = window.matchMedia('(max-width:767px)');
     const previous = document.body.style.overflow;
     const sync = () => { document.body.style.overflow = mobile.matches ? 'hidden' : previous; };
     sync();
     mobile.addEventListener('change', sync);
     return () => { mobile.removeEventListener('change', sync); document.body.style.overflow = previous; };
-  }, [menuOpen]);
+  }, [menuOpen,floatingOpen]);
+  useEffect(() => {
+    const hero = headerRef.current?.closest('.hero');
+    if (!hero) return;
+    const mobile = window.matchMedia('(max-width:767px)');
+    const sync = () => {
+      const past = mobile.matches && hero.getBoundingClientRect().bottom <= 0;
+      setPastHero(past);
+      if (!past) setFloatingOpen(false);
+    };
+    sync();
+    window.addEventListener('scroll',sync,{passive:true});
+    window.addEventListener('resize',sync,{passive:true});
+    mobile.addEventListener('change',sync);
+    const observer = new ResizeObserver(sync);
+    observer.observe(hero);
+    return () => {window.removeEventListener('scroll',sync);window.removeEventListener('resize',sync);mobile.removeEventListener('change',sync);observer.disconnect();};
+  }, []);
   const go=(e,href)=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     if(!document.querySelector(href)){e.preventDefault();return;}
@@ -209,6 +231,7 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
   }, []);
 
   return (
+    <>
     <header className={menuOpen ? "hero-header is-menu-open" : "hero-header"} ref={headerRef}>
       <button
         className="hero-header__toggle"
@@ -242,5 +265,25 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
         </span>
       </a>
     </header>
+    {createPortal(
+      <div ref={floatingRef} className={'skawi-floating-menu'+(pastHero?' is-available':'')+(floatingOpen?' is-open':'')}>
+        <nav id="skawi-floating-navigation" className={'hero-header__nav skawi-floating-menu__nav'+(floatingOpen?' is-open':'')} aria-label="Основная навигация" inert={!floatingOpen} data-lenis-prevent>
+        {groups.map((links,i)=><div className="hero-header__group" key={i}>
+          <button type="button" className="hero-header__group-trigger" aria-expanded={expanded===i} aria-controls={'skawi-floating-subnav-'+i} onClick={()=>setExpanded(v=>v===i?null:i)}>
+            {copy.nav[i]}<svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="m1 1 5 5 5-5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+          <div id={'skawi-floating-subnav-'+i} className={'hero-header__dropdown'+(expanded===i?' is-expanded':'')} inert={expanded!==i}>
+            <div className="hero-header__dropdown-inner">{links.map((href,j)=><div className="hero-header__dropdown-item" key={href} style={{'--item':j}}>{navLink(href,copy.sub[i*3+j],true)}</div>)}</div>
+          </div>
+        </div>)}
+        <div className="hero-header__direct">{navLink('#pricing',copy.nav[3])}</div>
+        <div className="hero-header__direct">{navLink('#contacts',copy.nav[4])}</div>
+        </nav>
+        <button ref={floatingButtonRef} className="hero-header__toggle skawi-floating-menu__toggle" type="button" aria-label={floatingOpen?copy.close:copy.open} aria-expanded={floatingOpen} aria-controls="skawi-floating-navigation" tabIndex={pastHero?0:-1} onClick={()=>{setExpanded(null);setMenuOpen(false);setFloatingOpen(v=>!v);}}>
+          <span/><span/><span/>
+          <svg className="hero-header__close-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="14" fill="#023536"/><path d="M15.7279 14.3137L20.6777 9.36396L19.2635 7.94975L14.3137 12.8995L9.36397 7.94976L7.94976 9.36396L12.8995 14.3137L7.94976 19.2635L9.36397 20.6777L14.3137 15.7279L19.2635 20.6777L20.6777 19.2635L15.7279 14.3137Z" fill="#F6FFFC"/></svg>
+        </button>
+      </div>, document.body)}
+    </>
   );
 }
