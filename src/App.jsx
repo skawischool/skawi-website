@@ -263,7 +263,7 @@ export default function App() {
         <TestSection language={language} onStart={openTest} />
         <Contacts language={language} />
       </main>
-      <Footer language={language} inert={application !== null || test !== null} />
+      <Footer language={language} onModalChange={onGalleryModalChange} inert={application !== null || test !== null} />
       {test !== null && <LevelTest testId={test} language={language} closing={applicationClosing} onClose={closeApplication} />}
       {application !== null && <ApplicationForm tariff={application} language={language} closing={applicationClosing} onClose={closeApplication} />}
     </>
