@@ -548,3 +548,7 @@
     --card-x: min(85px, 4.427083vw);
   }
 }
+
+@media (min-width: 801px) {
+  .benefits__heading { left: max(calc(50% - 380px), 9.862%); }
+}
