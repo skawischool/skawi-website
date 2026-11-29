@@ -560,12 +560,12 @@
     max-width:100%;
   }
   .pricing .pricing__head span {
-    font:400 14px/1.4 Inter;
+    font:400 12px/1.4 Inter;
     white-space:nowrap;margin-left:auto;
   }
-  .pricing .pricing__description {font:400 16px/1.4 Inter;}
+  .pricing .pricing__description {font:300 14px/1.4 Inter;}
   .pricing .pricing__price {font:500 36px/1.1 Inter;}
-  .pricing .pricing__features {font:400 16px/1.4 Inter;}
+  .pricing .pricing__features {font:300 14px/1.4 Inter;}
   .pricing .pricing__cta {
     font:600 16px/1.1 Inter;
     min-height:54px;height:auto;padding:8px 16px;
