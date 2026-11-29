@@ -131,7 +131,7 @@
 .team__quotation figcaption {
   margin-top: 10px;
   text-align: right;
-  font: 400 14px/1.2 Inter;
+  font: 300 14px/1.2 Inter;
 }
 
 .team__controls {
@@ -384,7 +384,7 @@
 .team__quotation figcaption {
   font-family: Inter;
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 120%;
   font-style: normal;
   letter-spacing: 0.6px;
