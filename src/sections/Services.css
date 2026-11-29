@@ -605,7 +605,7 @@
   .services .services__title {font-size:clamp(28px,7vw,40px);white-space:normal;}
   .services .services__description {margin-top:18px;}
   .services .services__benefits {margin-top:42px;gap:16px;}
-  .services .services__benefits li {font-size:14px;line-height:1.4;white-space:normal;}
+  .services .services__benefits li {font-family:Inter;font-size:16px;font-weight:300;line-height:1.4;color:#EAF4F0;white-space:normal;}
   .services .services__pagination {
     left:50%;right:auto;bottom:26px;
     width:min(60vw,225px);transform:translateX(-50%);
