@@ -166,7 +166,7 @@
   .hero__mobile-copy {display:inline;}
   .hero__heading {left:50%;top:50%;bottom:auto;width:max-content;max-width:calc(100% - 40px);transform:translate(-50%,-50%);text-align:left;color:#023536;font-family:Inter;}
   .hero__pretitle {margin:0 0 8px;font-size:36px;font-style:italic;font-weight:400;line-height:116%;letter-spacing:normal;}
-  .hero__heading h1 {font-size:64px;font-style:normal;font-weight:500;line-height:116%;letter-spacing:normal;white-space:normal;overflow-wrap:normal;}
+  .hero__heading h1 {font-size:64px;font-style:normal;font-weight:500;line-height:100%;letter-spacing:normal;white-space:normal;overflow-wrap:normal;}
   .hero__mobile-cta {position:absolute;display:flex;left:50%;bottom:14.6%;width:min(309px,calc(100% - 40px));height:54px;margin:0;transform:translate(-50%,20px);font-size:18px;opacity:0;transition:opacity .75s ease,transform .9s cubic-bezier(.22,1,.36,1),background-color .4s ease,color .4s ease;}
   .hero--revealing .hero__mobile-cta {opacity:1;transform:translate(-50%,0);transition-delay:.98s,.98s,0s,0s;}
   .hero__mobile-cta .hero-header__cta-label {min-width:0;white-space:normal;}
