@@ -65,17 +65,19 @@
 }
 
 .enrollment__face--accent {
-  display: none;
+  position: absolute;
+  inset: 0;
+  background: #023536;
+  color: #F6FFFC;
+  clip-path: var(--accent-mask);
+  transition: clip-path .85s cubic-bezier(.65,0,.25,1);
+  pointer-events: none;
+  user-select: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .enrollment__card:hover .enrollment__surface {
-    background-color: #023536;
-    color: #F6FFFC;
-  }
-
-  .enrollment__card:hover .enrollment__line {
-    background-color: rgba(246, 255, 252, 0.5);
+@media (hover:hover) and (pointer:fine) {
+  .enrollment__card:hover .enrollment__face--accent {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -91,8 +93,6 @@
   display: flex;
   flex-direction: column;
   background: #EAF4F0;
-  color: #023536;
-  transition: background-color 0.55s ease, color 0.55s ease;
 }
 
 .enrollment__card--pending .enrollment__surface {
@@ -135,6 +135,11 @@
   animation-delay: calc(var(--step) * 100ms + 500ms);
 }
 
+.enrollment__card--revealed .enrollment__face--accent {
+  animation: enrollment-accent-ready .01s linear both;
+  animation-delay: calc(var(--step) * 100ms + 1150ms);
+}
+
 @keyframes enrollment-line-open {
   0% {
     clip-path: inset(49.8% 50% 49.8% 50%);
@@ -154,6 +159,19 @@
   to {
     opacity: 1;
   }
+}
+
+@keyframes enrollment-accent-ready {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+.enrollment__face--accent .enrollment__line {
+  background: rgba(246,255,252,.5);
 }
 
 .enrollment__card:nth-child(3) {
@@ -208,7 +226,6 @@
   background: rgba(2,53,54,.2);
   margin-top: 62px;
   transform-origin: left center;
-  transition: background-color 0.55s ease;
 }
 
 .enrollment__content {
@@ -310,9 +327,15 @@
   .enrollment__card--revealed .enrollment__surface::before {
     display: none;
   }
-  .enrollment__surface,
-  .enrollment__line {
+  .enrollment__face--accent {
     transition: none;
+    clip-path: inset(0 100% 0 0);
+  }
+  .enrollment__card:nth-child(3) .enrollment__face--accent {
+    clip-path: inset(0 0 100% 0);
+  }
+  .enrollment__card:hover .enrollment__face--accent {
+    clip-path: inset(0);
   }
 }
 
