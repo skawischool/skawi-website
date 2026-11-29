@@ -230,3 +230,8 @@ main > .pricing {
   .awards .awards__topline {left:auto;right:auto;margin-inline:var(--page-gutter);}
   .awards .awards__viewport {padding-inline:var(--page-gutter);}
 }
+
+/* Mobile spacing between sections. Desktop and tablet retain their existing spacing. */
+@media (max-width: 767px) {
+  :root { --section-gap: 60px; }
+}
