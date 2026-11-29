@@ -6,7 +6,7 @@ const teachers = [
     image: 'Teacher-Photo-Nazar.webp',
     name: 'Назар',
     role: 'Бакалавр польської філології  ·  4 роки досвіду викладання',
-    description: 'Допомагає впевнено говорити польською.\nЖива мова, практична лексика та заняття\nу комфортному для тебе темпі.',
+    description: 'Допомагає впевнено говорити польською в щоденних ситуаціях. Жива мова, практична лексика та навчання у твоєму темпі.',
     quote: '«Дві мови відкривають усі двері на твоєму шляху».',
     author: '— Френк Сміт',
   },
@@ -14,7 +14,7 @@ const teachers = [
     image: 'Teacher-Photo-Victoria.webp',
     name: 'Вікторія',
     role: 'Засновниця SKAWI  ·  магістр  ·  9 років досвіду викладання',
-    description: 'Поєднує викладання з освітньою психологією.\nДопомагає засвоювати складне й застосовувати\nзнання для впевненого спілкування.',
+    description: 'Поєднує викладання з освітньою психологією, допомагає зрозуміти складне та застосовувати знання у спілкуванні.',
     quote: '«Освіта — це природний процес, що розвивається в самій людині».',
     author: '— Марія Монтессорі',
   },
@@ -22,7 +22,7 @@ const teachers = [
     image: 'Teacher-Photo-Ruslana.webp',
     name: 'Руслана',
     role: 'Магістр польської філології  ·  5 років досвіду викладання',
-    description: 'Створює комфортну атмосферу для навчання,\nрозвиває впевненість учнів і відкриває\nнові можливості у вивченні польської.',
+    description: 'Створює комфортну атмосферу навчання, допомагає учням повірити у власні сили й відкривати нові можливості польської мови.',
     quote: '«Освіта — найпотужніша зброя, якою можна змінити світ».',
     author: '— Нельсон Мандела',
   },
@@ -38,36 +38,36 @@ const translations = {
     heading: 'nasz zespół',
     slogan: '„KAŻDY MA WŁASNE PODEJŚCIE, ALE ŁĄCZY NAS WSPÓLNY CEL”',
     teachers: [
-      { name: 'Nazar', role: 'Licencjat z filologii polskiej  ·  4 lata doświadczenia w nauczaniu', description: 'Pomaga swobodnie mówić po polsku na co dzień.\nŻywy język, praktyczne słownictwo\ni nauka w komfortowym tempie.', quote: '„Dwa języki otwierają przed tobą wszystkie drzwi”.', author: '— Frank Smith' },
-      { name: 'Wiktoria', role: 'Założycielka SKAWI  ·  magister  ·  9 lat doświadczenia w nauczaniu', description: 'Łączy nauczanie z psychologią edukacji.\nUłatwia zrozumienie trudnych zagadnień\ni swobodne wykorzystanie wiedzy w rozmowie.', quote: '„Edukacja jest naturalnym procesem, który rozwija się w człowieku”.', author: '— Maria Montessori' },
-      { name: 'Rusłana', role: 'Magister filologii polskiej  ·  5 lat doświadczenia w nauczaniu', description: 'Tworzy przyjazną atmosferę nauki,\nwzmacnia pewność siebie uczniów i pomaga\nodkrywać nowe możliwości w nauce polskiego.', quote: '„Edukacja to najpotężniejsza broń, za pomocą której można zmienić świat”.', author: '— Nelson Mandela' },
+      { name: 'Nazar', role: 'Licencjat z filologii polskiej  ·  4 lata doświadczenia w nauczaniu', description: 'Pomaga swobodnie mówić po polsku na co dzień. Stawia na żywy język, praktyczne słownictwo i naukę w komfortowym tempie.', quote: '„Dwa języki otwierają przed tobą wszystkie drzwi”.', author: '— Frank Smith' },
+      { name: 'Wiktoria', role: 'Założycielka SKAWI  ·  magister  ·  9 lat doświadczenia w nauczaniu', description: 'Łączy nauczanie z psychologią edukacji, ułatwia zrozumienie trudnych zagadnień i wykorzystanie wiedzy w rozmowie.', quote: '„Edukacja jest naturalnym procesem, który rozwija się w człowieku”.', author: '— Maria Montessori' },
+      { name: 'Rusłana', role: 'Magister filologii polskiej  ·  5 lat doświadczenia w nauczaniu', description: 'Tworzy przyjazną atmosferę nauki, wzmacnia pewność siebie uczniów i pomaga odkrywać możliwości, jakie daje język polski.', quote: '„Edukacja to najpotężniejsza broń, za pomocą której można zmienić świat”.', author: '— Nelson Mandela' },
     ],
   },
   EN: {
     heading: 'our team',
     slogan: '“DIFFERENT APPROACHES, ONE SHARED PURPOSE”',
     teachers: [
-      { name: 'Nazar', role: 'BA in Polish Philology  ·  4 years of teaching experience', description: 'Helps students speak Polish confidently daily.\nReal conversations, practical vocabulary\nand learning at a comfortable pace.', quote: '“Two languages open every door along your way.”', author: '— Frank Smith' },
-      { name: 'Victoria', role: 'SKAWI founder  ·  Master’s degree  ·  9 years of teaching experience', description: 'Combines teaching with educational psychology.\nMakes complex topics easier to understand\nand builds confident communication skills.', quote: '“Education is a natural process carried out by the individual.”', author: '— Maria Montessori' },
-      { name: 'Ruslana', role: 'MA in Polish Philology  ·  5 years of teaching experience', description: 'Creates a welcoming learning environment,\nbuilds students’ confidence and helps them\ndiscover new possibilities through Polish.', quote: '“Education is the most powerful weapon you can use to change the world.”', author: '— Nelson Mandela' },
+      { name: 'Nazar', role: 'BA in Polish Philology  ·  4 years of teaching experience', description: 'Helps students speak Polish confidently in daily life through real conversations, practical vocabulary and lessons at their own pace.', quote: '“Two languages open every door along your way.”', author: '— Frank Smith' },
+      { name: 'Victoria', role: 'SKAWI founder  ·  Master’s degree  ·  9 years of teaching experience', description: 'Combines teaching with educational psychology to make complex topics easier and build confidence in everyday communication.', quote: '“Education is a natural process carried out by the individual.”', author: '— Maria Montessori' },
+      { name: 'Ruslana', role: 'MA in Polish Philology  ·  5 years of teaching experience', description: 'Creates a welcoming learning environment, builds students’ confidence and helps them discover new possibilities through Polish.', quote: '“Education is the most powerful weapon you can use to change the world.”', author: '— Nelson Mandela' },
     ],
   },
   SP: {
     heading: 'nuestro equipo',
     slogan: '«CADA UNO TIENE SU ENFOQUE, PERO COMPARTIMOS UN PROPÓSITO»',
     teachers: [
-      { name: 'Nazar', role: 'Grado en Filología Polaca  ·  4 años de experiencia docente', description: 'Ayuda a hablar polaco con confianza a diario.\nConversaciones reales, vocabulario práctico\ny aprendizaje a tu ritmo.', quote: '«Dos idiomas te abren todas las puertas del camino».', author: '— Frank Smith' },
-      { name: 'Victoria', role: 'Fundadora de SKAWI  ·  máster  ·  9 años de experiencia docente', description: 'Une la enseñanza con la psicología educativa.\nFacilita la comprensión de temas complejos\ny ayuda a comunicarse con confianza.', quote: '«La educación es un proceso natural que se desarrolla en cada persona».', author: '— María Montessori' },
-      { name: 'Ruslana', role: 'Máster en Filología Polaca  ·  5 años de experiencia docente', description: 'Crea un ambiente cómodo para aprender,\nrefuerza la confianza de sus alumnos y les ayuda\na descubrir nuevas posibilidades con el polaco.', quote: '«La educación es el arma más poderosa para cambiar el mundo».', author: '— Nelson Mandela' },
+      { name: 'Nazar', role: 'Grado en Filología Polaca  ·  4 años de experiencia docente', description: 'Ayuda a hablar polaco con confianza en el día a día mediante conversaciones reales, vocabulario práctico y clases a tu ritmo.', quote: '«Dos idiomas te abren todas las puertas del camino».', author: '— Frank Smith' },
+      { name: 'Victoria', role: 'Fundadora de SKAWI  ·  máster  ·  9 años de experiencia docente', description: 'Combina la enseñanza con la psicología educativa para facilitar la comprensión y aplicar lo aprendido al comunicarse.', quote: '«La educación es un proceso natural que se desarrolla en cada persona».', author: '— María Montessori' },
+      { name: 'Ruslana', role: 'Máster en Filología Polaca  ·  5 años de experiencia docente', description: 'Crea un ambiente de aprendizaje acogedor, refuerza la confianza de sus alumnos y les ayuda a descubrir nuevas posibilidades con el polaco.', quote: '«La educación es el arma más poderosa para cambiar el mundo».', author: '— Nelson Mandela' },
     ],
   },
   RU: {
     heading: 'наша команда',
     slogan: '«У КАЖДОГО СВОЙ ПОДХОД, НО ОБЩЕЕ ДЕЛО»',
     teachers: [
-      { name: 'Назар', role: 'Бакалавр польской филологии  ·  4 года опыта преподавания', description: 'Помогает уверенно говорить по-польски в быту.\nЖивой язык, практическая лексика\nи обучение в комфортном темпе.', quote: '«Два языка открывают все двери на твоём пути».', author: '— Фрэнк Смит' },
-      { name: 'Виктория', role: 'Основательница SKAWI  ·  магистр  ·  9 лет опыта преподавания', description: 'Совмещает преподавание с педагогической\nпсихологией. Помогает осваивать сложное\nи превращать знания в уверенное общение.', quote: '«Образование — естественный процесс, развивающийся в самом человеке».', author: '— Мария Монтессори' },
-      { name: 'Руслана', role: 'Магистр польской филологии  ·  5 лет опыта преподавания', description: 'Создаёт комфортную атмосферу обучения,\nразвивает уверенность учеников и помогает\nоткрывать новые возможности в польском.', quote: '«Образование — самое мощное оружие, которым можно изменить мир».', author: '— Нельсон Мандела' },
+      { name: 'Назар', role: 'Бакалавр польской филологии  ·  4 года опыта преподавания', description: 'Помогает уверенно говорить по-польски в обычных ситуациях. Живой язык, практическая лексика и занятия в твоём темпе.', quote: '«Два языка открывают все двери на твоём пути».', author: '— Фрэнк Смит' },
+      { name: 'Виктория', role: 'Основательница SKAWI  ·  магистр  ·  9 лет опыта преподавания', description: 'Совмещает преподавание с педагогической психологией, помогает понимать сложное и уверенно применять знания в общении.', quote: '«Образование — естественный процесс, развивающийся в самом человеке».', author: '— Мария Монтессори' },
+      { name: 'Руслана', role: 'Магистр польской филологии  ·  5 лет опыта преподавания', description: 'Создаёт комфортную атмосферу обучения, помогает ученикам поверить в свои силы и открыть новые возможности польского языка.', quote: '«Образование — самое мощное оружие, которым можно изменить мир».', author: '— Нельсон Мандела' },
     ],
   },
 };
@@ -185,7 +185,7 @@ export default function Team({ language = 'UA' }) {
                   <div className="team__details">
                     <h2>{localized.name}</h2>
                     <p className="team__role">{localized.role}</p>
-                    <p className="team__description">{localized.description.split('\n').map((line, index) => <span className="team__description-line" key={index}>{line}{index < 2 ? ' ' : ''}</span>)}</p>
+                    <p className="team__description">{localized.description}</p>
                   </div>
                   <figure className="team__quotation">
                     <blockquote>{localized.quote}</blockquote>
