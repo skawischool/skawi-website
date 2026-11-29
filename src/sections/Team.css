@@ -523,7 +523,7 @@
 @media(max-width:767px) {
   .team .team__details h2 {font:500 34px/1.1 Inter,sans-serif;}
   .team .team__role {font:400 12px/1.4 Inter,sans-serif;color:#A2E1CD;margin-top:12px;}
-  .team .team__description {font:400 16px/1.4 Inter,sans-serif;margin-top:24px;text-wrap:pretty;}
+  .team .team__description {font:300 16px/1.4 Inter,sans-serif;margin-top:24px;text-wrap:pretty;}
   .team .team__quotation {margin-top:32px;color:#A2E1CD;opacity:1;flex-shrink:0;}
   .team .team__quotation blockquote {font:italic 300 12px/1.4 Inter,sans-serif;}
   .team .team__quotation figcaption {font:italic 300 11px/1.3 Inter,sans-serif;margin-top:12px;}
