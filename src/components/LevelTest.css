@@ -64,6 +64,9 @@
 }
 
 .level-test__card {
+  box-shadow:
+    0 8px 24px rgba(2, 53, 54, 0.06),
+    0 2px 6px rgba(2, 53, 54, 0.03);
   min-width: 0;
   min-height: 466px;
   border-radius: 20px;
