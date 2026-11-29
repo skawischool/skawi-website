@@ -5,12 +5,34 @@ import './CustomCursor.css';
 export default function CustomCursor() {
  const ref = useRef(null);
  useEffect(() => {
-  const cursor = ref.current;
+  const mainCursor = ref.current;
+  let cursor = mainCursor;
+  let legalCursor = null;
+  let legalDialog = null;
+  const releaseLegalCursor = () => {
+   legalCursor?.remove();
+   legalCursor = null;
+   legalDialog = null;
+   cursor = mainCursor;
+  };
+  const selectCursor = (dialog) => {
+   if (dialog === legalDialog) return;
+   cursor.classList.remove('is-visible');
+   releaseLegalCursor();
+   if (!dialog) return;
+   legalDialog = dialog;
+   legalCursor = mainCursor.cloneNode(true);
+   legalCursor.className = 'skawi-custom-cursor skawi-custom-cursor--legal';
+   legalCursor.removeAttribute('style');
+   dialog.appendChild(legalCursor);
+   cursor = legalCursor;
+  };
   const root = document.documentElement;
   const media = matchMedia('(hover: hover) and (pointer: fine)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const forced = matchMedia('(forced-colors: active)');
   let pressed = false;
+  let lastX = 0, lastY = 0;
   const hide = () => {
    root.classList.remove('skawi-cursor-active');
    cursor.classList.remove('is-visible','is-hover','is-text','is-pressed','is-dark');
@@ -36,9 +58,14 @@ export default function CustomCursor() {
   const move = (e) => {
    if (!media.matches || reduced.matches || forced.matches || e.pointerType !== 'mouse') {hide();return;}
    const el = e.target;
-   if (!(el instanceof Element) || el.closest('input, textarea, select, [contenteditable], video[controls], dialog[open], iframe') || e.clientX >= root.clientWidth || e.clientY >= root.clientHeight) {hide();return;}
-   cursor.style.setProperty('--cursor-x', e.clientX+'px');
-   cursor.style.setProperty('--cursor-y', e.clientY+'px');
+   if (!(el instanceof Element) || el.closest('input, textarea, select, [contenteditable], video[controls], dialog[open]:not(.footer-legal-modal), iframe') || e.clientX >= root.clientWidth || e.clientY >= root.clientHeight) {hide();return;}
+   const dialog = el.closest('.footer-legal-modal[open]');
+   selectCursor(dialog);
+   const rect = dialog?.getBoundingClientRect();
+   if (rect && (e.clientX < rect.left || e.clientX >= rect.right || e.clientY < rect.top || e.clientY >= rect.bottom)) {hide();return;}
+   cursor.style.setProperty('--cursor-x', (e.clientX - (rect?.left ?? 0))+'px');
+   cursor.style.setProperty('--cursor-y', (e.clientY - (rect?.top ?? 0))+'px');
+   lastX = e.clientX; lastY = e.clientY;
    cursor.classList.toggle('is-hover', !!el.closest('a[href], button:not(:disabled), [role="button"], label, summary'));
    // Check actual text rectangles, not the entire section or card.
    let overText = false;
@@ -62,7 +89,11 @@ export default function CustomCursor() {
   const up = () => {pressed=false;cursor.classList.remove('is-pressed');};
   const leave = e => {if(!e.relatedTarget)hide();};
   const reset = () => hide();
-  const scroll = () => {if(!cursor.classList.contains('is-visible'))return; const x=parseFloat(cursor.style.getPropertyValue('--cursor-x')),y=parseFloat(cursor.style.getPropertyValue('--cursor-y'));const el=document.elementFromPoint(x,y);if(el)move({target:el,clientX:x,clientY:y,pointerType:'mouse'});else hide();};
+  const scroll = () => {if(!cursor.classList.contains('is-visible'))return; const x=lastX,y=lastY;const el=document.elementFromPoint(x,y);if(el)move({target:el,clientX:x,clientY:y,pointerType:'mouse'});else hide();};
+  const observer = new MutationObserver(() => {
+   if (legalDialog && (!legalDialog.isConnected || !legalDialog.open)) {hide();releaseLegalCursor();}
+  });
+  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
   window.addEventListener('pointermove',move,{passive:true});
   window.addEventListener('pointerdown',down,{passive:true});
   window.addEventListener('pointerup',up,{passive:true});
@@ -74,6 +105,8 @@ export default function CustomCursor() {
   [media,reduced,forced].forEach(m=>m.addEventListener('change',reset));
   return ()=>{
    hide();
+   observer.disconnect();
+   releaseLegalCursor();
    window.removeEventListener('pointermove',move);
    window.removeEventListener('pointerdown',down);
    window.removeEventListener('pointerup',up);
