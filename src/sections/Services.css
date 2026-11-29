@@ -576,3 +576,43 @@
   right: auto;
   transform: translateX(-50%);
 }
+
+/* Mobile services: centered introductory copy and vertically centered slide. */
+@media (max-width:767px) {
+  .services-scroll {height:calc(max(650px,100svh) + 270vh);}
+  .services {height:100svh;min-height:650px;}
+  .services .services__nav {display:none;}
+  .services .services__eyebrow,
+  .services .services__quote {
+    left:var(--page-gutter,20px);
+    right:var(--page-gutter,20px);
+    text-align:center;
+    white-space:normal;
+  }
+  .services .services__eyebrow {top:var(--section-top-inset,60px);}
+  .services .services__quote {top:calc(var(--section-top-inset,60px) + 31px);}
+  .services .services__quote span {display:block;margin:6px 0 0;}
+  .services .services__deck {
+    top:50%;left:50%;
+    width:calc(100% - 2 * var(--page-gutter,20px));
+    height:calc(100% - 310px);
+    transform:translate(-50%,-50%);
+  }
+  .services .services__card-inner {
+    top:50%;left:50%;width:100%;
+    transform:translate(-50%,-50%);
+  }
+  .services .services__title {font-size:clamp(28px,7vw,40px);white-space:normal;}
+  .services .services__description {margin-top:18px;}
+  .services .services__benefits {margin-top:42px;gap:16px;}
+  .services .services__benefits li {font-size:14px;line-height:1.4;white-space:normal;}
+  .services .services__pagination {
+    left:50%;right:auto;bottom:26px;
+    width:min(60vw,225px);transform:translateX(-50%);
+  }
+  .services .services__progress {width:53%;}
+}
+@media (max-width:767px) and (max-height:700px) {
+  .services .services__deck {height:calc(100% - 250px);}
+  .services .services__benefits {margin-top:28px;gap:12px;}
+}
