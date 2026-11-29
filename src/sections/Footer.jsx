@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL;
 const links = [
  ['instagram', 'Instagram', 'https://www.instagram.com/skawi.pl_school?cplk=MTlkbW1kd3QycGdscA=='],
  ['facebook', 'Facebook', 'https://www.facebook.com/share/1ChZqasTbN/'],
- ['telegram', 'Telegram', null],
+ ['telegram', 'Telegram', 'https://t.me/Mykhailovska_Viktroia'],
  ['mail', null, 'mailto:skawischool@gmail.com'],
 ];
 const legalLabels = {
