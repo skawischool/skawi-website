@@ -321,7 +321,7 @@
     width: 100%;
   }
   .services__title {
-    font-size: clamp(46px, 3.7vw, 57px);
+    font-size: clamp(36px, 3.7vw, 48px);
     white-space: normal;
   }
   .services__nav--left {
@@ -525,10 +525,11 @@
 }
 
 .services__title {
-  font-family: var(--type-family);
-  font-size: var(--type-heading);
-  font-weight: var(--type-medium);
-  line-height: var(--type-heading-leading);
+  font-family: Inter;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 110%;
+  letter-spacing: 0.48px;
 }
 
 .services__description {
@@ -554,7 +555,7 @@
 
 @media (min-width: 1101px) and (max-width: 1550px) {
   .services__title {
-    font-size: clamp(46px, 3.7vw, 57px);
+    font-size: clamp(36px, 3.7vw, 48px);
   }
 }
 @media (max-width: 650px) {
