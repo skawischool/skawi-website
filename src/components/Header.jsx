@@ -132,6 +132,8 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
   const [menuOpen, setMenuOpen] = useState(false);
   const [expanded,setExpanded]=useState(null);
   const [pastHero,setPastHero]=useState(false);
+  const [scrollUp,setScrollUp]=useState(true);
+  const [darkBehind,setDarkBehind]=useState(false);
   const [floatingOpen,setFloatingOpen]=useState(false);
   const floatingRef=useRef(null);
   const floatingButtonRef=useRef(null);
@@ -162,18 +164,51 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
     const hero = headerRef.current?.closest('.hero');
     if (!hero) return;
     const mobile = window.matchMedia('(max-width:767px)');
+    let lastY = Math.max(0, window.scrollY);
+    let directionAnchor = lastY;
+    let direction = 0;
+    let frame = 0;
+    const backgroundIsDark = () => {
+      const x = document.documentElement.clientWidth - 42;
+      const y = 42;
+      for (const hit of document.elementsFromPoint(x,y)) {
+        if (hit.closest('.skawi-floating-menu,.skawi-custom-cursor')) continue;
+        for (let el=hit; el; el=el.parentElement) {
+          if (el.matches('.team')) {
+            const rect=el.getBoundingClientRect();
+            const split=window.matchMedia('(max-width:700px)').matches?.57:.51896;
+            return y >= rect.top + rect.height * split;
+          }
+          const style=getComputedStyle(el);
+          const rgb=style.backgroundColor.match(/[\d.]+/g)?.map(Number);
+          if (rgb?.length>=3 && (rgb.length===3 || rgb[3]>=.75)) {
+            return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]<110;
+          }
+        }
+      }
+      return false;
+    };
     const sync = () => {
-      const past = mobile.matches && hero.getBoundingClientRect().bottom <= 0;
+      frame=0;
+      const y=Math.max(0,window.scrollY);
+      const delta=y-lastY;
+      const nextDirection=Math.sign(delta);
+      if(nextDirection && nextDirection!==direction) {direction=nextDirection;directionAnchor=lastY;}
+      if(Math.abs(y-directionAnchor)>=12) setScrollUp(direction<0);
+      lastY=y;
+      const past=mobile.matches && hero.getBoundingClientRect().bottom<=0;
       setPastHero(past);
       if (!past) setFloatingOpen(false);
+      if (past) setDarkBehind(backgroundIsDark());
     };
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(sync);};
     sync();
-    window.addEventListener('scroll',sync,{passive:true});
+    window.addEventListener('scroll',schedule,{passive:true});
     window.addEventListener('resize',sync,{passive:true});
     mobile.addEventListener('change',sync);
     const observer = new ResizeObserver(sync);
     observer.observe(hero);
-    return () => {window.removeEventListener('scroll',sync);window.removeEventListener('resize',sync);mobile.removeEventListener('change',sync);observer.disconnect();};
+    return () => {window.removeEventListener('scroll',schedule);window.removeEventListener('resize',sync);mobile.removeEventListener('change',sync);observer.disconnect();cancelAnimationFrame(frame);};
   }, []);
   const go=(e,href)=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -266,7 +301,7 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
       </a>
     </header>
     {createPortal(
-      <div ref={floatingRef} className={'skawi-floating-menu'+(pastHero?' is-available':'')+(floatingOpen?' is-open':'')}>
+      <div ref={floatingRef} className={'skawi-floating-menu'+(pastHero&&(scrollUp||floatingOpen)?' is-available':'')+(floatingOpen?' is-open':'')+(darkBehind?' is-dark-behind':'')}>
         <nav id="skawi-floating-navigation" className={'hero-header__nav skawi-floating-menu__nav'+(floatingOpen?' is-open':'')} aria-label="Основная навигация" inert={!floatingOpen} data-lenis-prevent>
         {groups.map((links,i)=><div className="hero-header__group" key={i}>
           <button type="button" className="hero-header__group-trigger" aria-expanded={expanded===i} aria-controls={'skawi-floating-subnav-'+i} onClick={()=>setExpanded(v=>v===i?null:i)}>
@@ -279,7 +314,7 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
         <div className="hero-header__direct">{navLink('#pricing',copy.nav[3])}</div>
         <div className="hero-header__direct">{navLink('#contacts',copy.nav[4])}</div>
         </nav>
-        <button ref={floatingButtonRef} className="hero-header__toggle skawi-floating-menu__toggle" type="button" aria-label={floatingOpen?copy.close:copy.open} aria-expanded={floatingOpen} aria-controls="skawi-floating-navigation" tabIndex={pastHero?0:-1} onClick={()=>{setExpanded(null);setMenuOpen(false);setFloatingOpen(v=>!v);}}>
+        <button ref={floatingButtonRef} className="hero-header__toggle skawi-floating-menu__toggle" type="button" aria-label={floatingOpen?copy.close:copy.open} aria-expanded={floatingOpen} aria-controls="skawi-floating-navigation" tabIndex={pastHero&&(scrollUp||floatingOpen)?0:-1} onClick={()=>{setExpanded(null);setMenuOpen(false);setFloatingOpen(v=>!v);}}>
           <span/><span/><span/>
           <svg className="hero-header__close-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="14" fill="#023536"/><path d="M15.7279 14.3137L20.6777 9.36396L19.2635 7.94975L14.3137 12.8995L9.36397 7.94976L7.94976 9.36396L12.8995 14.3137L7.94976 19.2635L9.36397 20.6777L14.3137 15.7279L19.2635 20.6777L20.6777 19.2635L15.7279 14.3137Z" fill="#F6FFFC"/></svg>
         </button>
