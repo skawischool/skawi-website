@@ -171,6 +171,12 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
       const a = header.getBoundingClientRect(), b = hero.getBoundingClientRect();
       header.style.setProperty('--mobile-menu-width', b.width + 'px');
       header.style.setProperty('--mobile-menu-left', (a.left-b.left+header.clientLeft) + 'px');
+      const toggle = header.querySelector('.hero-header__toggle');
+      if (toggle) {
+        const t = toggle.getBoundingClientRect();
+        header.style.setProperty('--menu-reveal-x', (t.left + t.width / 2 - b.left) + 'px');
+        header.style.setProperty('--menu-reveal-y', (t.top + t.height / 2 - a.top + 14) + 'px');
+      }
     };
     sync();
     const observer = new ResizeObserver(sync);
@@ -213,6 +219,7 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
         onClick={() => {setMenuOpen(open=>!open);setExpanded(null);}}
       >
         <span /><span /><span />
+        <svg className="hero-header__close-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="14" fill="#023536"/><path d="M15.7279 14.3137L20.6777 9.36396L19.2635 7.94975L14.3137 12.8995L9.36397 7.94976L7.94976 9.36396L12.8995 14.3137L7.94976 19.2635L9.36397 20.6777L14.3137 15.7279L19.2635 20.6777L20.6777 19.2635L15.7279 14.3137Z" fill="#F6FFFC"/></svg>
       </button>
       <nav id="skawi-navigation" className={menuOpen ? 'hero-header__nav is-open' : 'hero-header__nav'} aria-label="Основная навигация">
         {groups.map((links,i)=><div className="hero-header__group" key={i} onMouseEnter={()=>{if(window.matchMedia('(min-width:1321px) and (hover:hover) and (pointer:fine)').matches)setExpanded(i);}} onMouseLeave={()=>{if(window.matchMedia('(min-width:1321px) and (hover:hover) and (pointer:fine)').matches)setExpanded(v=>v===i?null:v);}}>
