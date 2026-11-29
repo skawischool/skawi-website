@@ -148,3 +148,50 @@ main > .pricing {
     height: 0;
   }
 }
+
+/* Shared modal close interaction; animate the icon independently of modal entrance/exit. */
+:is(.application__close, .level-test__close, .gallery-lightbox__close, .reviews-modal__close, .footer-legal-modal__close) > :is(svg, img) {
+  rotate: 0deg;
+  scale: 1;
+  transform-origin: center;
+  transition: rotate 300ms cubic-bezier(.22,1,.36,1), scale 300ms cubic-bezier(.22,1,.36,1), filter 300ms ease;
+}
+:is(.application__close, .level-test__close, .gallery-lightbox__close, .reviews-modal__close, .footer-legal-modal__close) > svg :is(rect, circle, path) {
+  transition: fill 300ms ease, stroke 300ms ease;
+}
+/* Neutralize legacy hover effects on the outer button, retaining entrance and exit. */
+.gallery-lightbox.is-visible:not(.is-closing) .gallery-lightbox__close:hover,
+.reviews-modal.is-visible:not(.is-closing) .reviews-modal__close:hover {
+  filter: none;
+  transform: scale(1) rotate(0);
+}
+@media (hover: hover) {
+  :is(.application__close, .level-test__close, .gallery-lightbox__close, .reviews-modal__close, .footer-legal-modal__close):not(:disabled):hover > :is(svg, img) {
+    rotate: 90deg;
+  }
+}
+:is(.application__close, .level-test__close, .gallery-lightbox__close, .reviews-modal__close, .footer-legal-modal__close):not(:disabled):focus-visible > :is(svg, img) {
+  rotate: 90deg;
+}
+:is(.application__close, .level-test__close, .gallery-lightbox__close, .reviews-modal__close, .footer-legal-modal__close):not(:disabled):is(:hover, :focus-visible, :active) > svg :is(rect, circle) {
+  fill: #EAF4F0;
+  stroke: #023536;
+  stroke-width: 1px;
+}
+:is(.level-test__close, .gallery-lightbox__close, .reviews-modal__close, .footer-legal-modal__close):is(:hover, :focus-visible, :active) > svg path {
+  fill: #023536;
+}
+.application__close:not(:disabled):is(:hover, :focus-visible, :active) > svg path {
+  stroke: #023536;
+}
+:is(.application__close, .level-test__close, .gallery-lightbox__close, .reviews-modal__close, .footer-legal-modal__close):not(:disabled):active > :is(svg, img) {
+  scale: .85;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.application__close, .level-test__close, .gallery-lightbox__close, .reviews-modal__close, .footer-legal-modal__close) > :is(svg, img),
+  :is(.application__close, .level-test__close, .gallery-lightbox__close, .reviews-modal__close, .footer-legal-modal__close) > svg :is(rect, circle, path) {
+    transition: none !important;
+    rotate: none !important;
+    scale: none !important;
+  }
+}
