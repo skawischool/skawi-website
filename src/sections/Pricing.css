@@ -548,7 +548,7 @@
     max-width:100%;text-align:center;text-wrap:balance;
   }
   .pricing .pricing__card {
-    min-height:660px;height:auto;
+    min-height:540px;height:auto;
     padding:24px;
   }
   .pricing .pricing__head {
