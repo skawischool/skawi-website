@@ -124,13 +124,13 @@
 
 .team__quotation blockquote {
   margin: 0;
-  font: 400 18px/1.22 "Prata", Georgia, serif;
+  font: italic 400 20px/1.4 Inter;
 }
 
 .team__quotation figcaption {
   margin-top: 10px;
   text-align: right;
-  font: 400 18px/1.3 "Prata", Georgia, serif;
+  font: 400 14px/1.2 Inter;
 }
 
 .team__controls {
@@ -373,19 +373,21 @@
 }
 
 .team__quotation blockquote {
-  font-family: Prata;
+  font-family: Inter;
   font-size: 20px;
   font-weight: 400;
-  line-height: 1.3;
+  font-style: italic;
+  line-height: 140%;
 }
 
 .team__quotation figcaption {
-  font-family: Prata;
+  font-family: Inter;
   font-size: 14px;
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 120%;
   font-style: normal;
-  letter-spacing: normal;
+  letter-spacing: 0.6px;
+  margin-top: 20px;
 }
 
 .team__pagination {
