@@ -9,9 +9,9 @@ const ukrainianServices = [
     description: 'Складай іспит упевнено.',
     benefits: [
       'Підготовка до B1 у мінігрупах до 6 осіб.',
-      'Розбір формату і типових завдань іспиту.',
-      'Підтримка від першого заняття до іспиту.',
-      'Наші учні успішно складають B1/B2.',
+      'Розбір формату та завдань мовного іспиту.',
+      'Підтримка на кожному етапі підготовки.',
+      'Успішне складання іспитів нашими учнями.',
     ],
   },
   {
@@ -21,9 +21,9 @@ const ukrainianServices = [
     description: 'Розумієш польську, але складно говорити?',
     benefits: [
       'Комплексне навчання для життя в Польщі.',
-      'Підготовка до співбесід і переговорів.',
-      'Практика щоденного спілкування.',
-      'Польська для роботи та командної взаємодії.',
+      'Підготовка до співбесід та переговорів.',
+      'Практика спілкування в щоденних ситуаціях.',
+      'Польська для роботи та взаємодії в команді.',
     ],
   },
   {
@@ -33,9 +33,9 @@ const ukrainianServices = [
     description: 'Адаптуйся до нового життя разом зі SKAWI.',
     benefits: [
       'Знайомство з мовою та культурою Польщі.',
-      'Програми під індивідуальні потреби.',
-      'Підготовка до іспитів із підтримкою.',
-      'Допомога в мовній адаптації.',
+      'Навчальні програми відповідно до твоїх цілей.',
+      'Підготовка до іспитів із підтримкою викладача.',
+      'Допомога в адаптації до мовного середовища.',
     ],
   },
   {
@@ -44,9 +44,9 @@ const ukrainianServices = [
     title: 'Більше ніж навчання',
     description: 'Відкривай більше можливостей зі SKAWI.',
     benefits: [
-      'Клуб «Кайзерка» — розмовна практика без доплати для учнів.',
+      'Клуб «Кайзерка» — безоплатна мовна практика.',
       'Бібліотечка SKAWI — книжки різними мовами.',
-      'Нейробіка — розвиток уваги, реакції та мислення.',
+      'Нейробіка — розвиток уваги та мислення.',
       'Дитячі заняття — вивчення мови через гру.',
     ],
   },
@@ -66,10 +66,10 @@ const serviceTranslations = {
         "title": "Przygotuj się do B1.",
         "description": "Podejdź do egzaminu z pewnością siebie.",
         "benefits": [
-          "Przygotowanie do B1 w małych grupach do 6 osób.",
-          "Omówienie formatu i typowych zadań egzaminacyjnych.",
-          "Wsparcie od pierwszych zajęć aż do egzaminu.",
-          "Nasi uczniowie z powodzeniem zdają B1/B2."
+          "Przygotowanie do B1 w grupach do 6 osób.",
+          "Omówienie formatu i zadań egzaminacyjnych.",
+          "Wsparcie na każdym etapie przygotowań.",
+          "Nasi uczniowie z powodzeniem zdają egzaminy."
         ]
       },
       {
@@ -79,8 +79,8 @@ const serviceTranslations = {
         "description": "Rozumiesz polski, ale trudno Ci mówić?",
         "benefits": [
           "Kompleksowa nauka do życia w Polsce.",
-          "Przygotowanie do rozmów kwalifikacyjnych i negocjacji.",
-          "Ćwiczenie codziennej komunikacji.",
+          "Przygotowanie do rozmów o pracę i negocjacji.",
+          "Ćwiczenie rozmów w codziennych sytuacjach.",
           "Polski do pracy i współpracy w zespole."
         ]
       },
@@ -91,9 +91,9 @@ const serviceTranslations = {
         "description": "Odnajdź się w nowym życiu ze SKAWI.",
         "benefits": [
           "Poznawanie języka i kultury Polski.",
-          "Programy dopasowane do indywidualnych potrzeb.",
-          "Przygotowanie do egzaminów ze wsparciem.",
-          "Pomoc w adaptacji językowej."
+          "Programy nauki dopasowane do Twoich celów.",
+          "Przygotowanie do egzaminów z pomocą lektora.",
+          "Pomoc w adaptacji do środowiska językowego."
         ]
       },
       {
@@ -102,9 +102,9 @@ const serviceTranslations = {
         "title": "Więcej niż nauka",
         "description": "Odkrywaj więcej możliwości ze SKAWI.",
         "benefits": [
-          "Klub „Kajzerka” — bezpłatne konwersacje dla uczniów.",
+          "Klub „Kajzerka” — bezpłatna praktyka językowa.",
           "Biblioteczka SKAWI — książki w różnych językach.",
-          "Neurobik — rozwój uwagi, refleksu i myślenia.",
+          "Neurobik — rozwój uwagi i myślenia.",
           "Zajęcia dla dzieci — nauka języka przez zabawę."
         ]
       }
@@ -121,10 +121,10 @@ const serviceTranslations = {
         "title": "Get ready for B1.",
         "description": "Take your exam with confidence.",
         "benefits": [
-          "B1 preparation in small groups of up to 6 people.",
-          "A clear look at the exam format and typical tasks.",
-          "Support from your first lesson through exam day.",
-          "Our students successfully pass B1/B2 exams."
+          "B1 preparation in groups of up to 6 people.",
+          "Review of language exam formats and tasks.",
+          "Support at every stage of your preparation.",
+          "Our students successfully pass their exams."
         ]
       },
       {
@@ -133,9 +133,9 @@ const serviceTranslations = {
         "title": "Polish for life and work",
         "description": "Understand Polish but find speaking difficult?",
         "benefits": [
-          "Practical Polish for everyday life in Poland.",
+          "Comprehensive learning for life in Poland.",
           "Preparation for interviews and negotiations.",
-          "Everyday conversation practice.",
+          "Speaking practice in everyday situations.",
           "Polish for work and team communication."
         ]
       },
@@ -146,9 +146,9 @@ const serviceTranslations = {
         "description": "Settle into your new life with SKAWI.",
         "benefits": [
           "Explore the Polish language and culture.",
-          "Programs tailored to individual needs.",
-          "Supported preparation for language exams.",
-          "Help adapting through language."
+          "Learning programmes tailored to your goals.",
+          "Exam preparation with teacher support.",
+          "Help adapting to a new language environment."
         ]
       },
       {
@@ -157,10 +157,10 @@ const serviceTranslations = {
         "title": "More than learning",
         "description": "Discover more opportunities with SKAWI.",
         "benefits": [
-          "Kajzerka Club — free speaking practice for students.",
+          "Kajzerka Club — free language practice.",
           "SKAWI library — books in different languages.",
-          "Neurobics — build focus, reflexes and thinking skills.",
-          "Kids' classes — learning languages through play."
+          "Neurobics — develop focus and thinking skills.",
+          "Kids’ classes — language learning through play."
         ]
       }
     ]
@@ -176,10 +176,10 @@ const serviceTranslations = {
         "title": "Prepárate para el B1.",
         "description": "Haz el examen con confianza.",
         "benefits": [
-          "Preparación para el B1 en grupos de hasta 6 personas.",
-          "Explicación del formato y las tareas habituales del examen.",
-          "Apoyo desde la primera clase hasta el examen.",
-          "Nuestros alumnos aprueban los exámenes B1/B2."
+          "Preparación para el B1 en grupos de hasta 6.",
+          "Repaso del formato y las tareas del examen.",
+          "Apoyo en cada etapa de la preparación.",
+          "Nuestros alumnos superan los exámenes con éxito."
         ]
       },
       {
@@ -188,10 +188,10 @@ const serviceTranslations = {
         "title": "Polaco para la vida y el trabajo",
         "description": "¿Entiendes polaco, pero te cuesta hablar?",
         "benefits": [
-          "Aprendizaje práctico para vivir en Polonia.",
+          "Formación integral para vivir en Polonia.",
           "Preparación para entrevistas y negociaciones.",
-          "Práctica de la comunicación cotidiana.",
-          "Polaco para el trabajo y la colaboración en equipo."
+          "Práctica oral en situaciones cotidianas.",
+          "Polaco para el trabajo y la colaboración."
         ]
       },
       {
@@ -200,10 +200,10 @@ const serviceTranslations = {
         "title": "Idioma y adaptación",
         "description": "Adáptate a tu nueva vida con SKAWI.",
         "benefits": [
-          "Descubre el idioma y la cultura de Polonia.",
-          "Programas adaptados a tus necesidades.",
-          "Preparación para exámenes con acompañamiento.",
-          "Apoyo para adaptarte a través del idioma."
+          "Conoce el idioma y la cultura de Polonia.",
+          "Programas de estudio adaptados a tus metas.",
+          "Preparación de exámenes con apoyo docente.",
+          "Ayuda para adaptarte al entorno lingüístico."
         ]
       },
       {
@@ -212,9 +212,9 @@ const serviceTranslations = {
         "title": "Más que aprender",
         "description": "Descubre más oportunidades con SKAWI.",
         "benefits": [
-          "Club «Kajzerka»: conversación gratuita para alumnos.",
+          "Club «Kajzerka»: práctica lingüística gratuita.",
           "Biblioteca SKAWI: libros en distintos idiomas.",
-          "Neuróbica: mejora la atención, los reflejos y el pensamiento.",
+          "Neuróbica: desarrollo de atención y pensamiento.",
           "Clases infantiles: aprender idiomas jugando."
         ]
       }
@@ -232,9 +232,9 @@ const serviceTranslations = {
         "description": "Сдавай экзамен уверенно.",
         "benefits": [
           "Подготовка к B1 в мини-группах до 6 человек.",
-          "Разбор формата и типовых заданий экзамена.",
-          "Поддержка от первого занятия до экзамена.",
-          "Наши ученики успешно сдают B1/B2."
+          "Разбор формата и заданий языкового экзамена.",
+          "Поддержка на каждом этапе подготовки.",
+          "Успешная сдача экзаменов нашими учениками."
         ]
       },
       {
@@ -245,8 +245,8 @@ const serviceTranslations = {
         "benefits": [
           "Комплексное обучение для жизни в Польше.",
           "Подготовка к собеседованиям и переговорам.",
-          "Практика повседневного общения.",
-          "Польский для работы и командного взаимодействия."
+          "Практика общения в повседневных ситуациях.",
+          "Польский для работы и общения в команде."
         ]
       },
       {
@@ -256,9 +256,9 @@ const serviceTranslations = {
         "description": "Адаптируйся к новой жизни со SKAWI.",
         "benefits": [
           "Знакомство с языком и культурой Польши.",
-          "Программы под индивидуальные потребности.",
-          "Подготовка к экзаменам с поддержкой.",
-          "Помощь в языковой адаптации."
+          "Программы обучения с учётом твоих целей.",
+          "Подготовка к экзаменам с поддержкой учителя.",
+          "Помощь в адаптации к языковой среде."
         ]
       },
       {
@@ -267,10 +267,10 @@ const serviceTranslations = {
         "title": "Больше чем обучение",
         "description": "Открывай новые возможности со SKAWI.",
         "benefits": [
-          "Клуб «Кайзерка» — бесплатная разговорная практика для учеников.",
+          "Клуб «Кайзерка» — бесплатная языковая практика.",
           "Библиотека SKAWI — книги на разных языках.",
-          "Нейробика — развитие внимания, реакции и мышления.",
-          "Занятия для детей — изучение языка через игру."
+          "Нейробика — развитие внимания и мышления.",
+          "Детские занятия — изучение языка через игру."
         ]
       }
     ]
