@@ -22,6 +22,24 @@ const mobileCta = {UA:'ПОЧАТИ НАВЧАННЯ',PL:'ROZPOCZNIJ NAUKĘ',EN:
 
 export default function Hero({ revealing = false, language = 'UA', onLanguageChange, onSectionNavigate, onVideoReady }) {
   const videoRef = useRef(null);
+  const mobileCtaRef = useRef(null);
+  useEffect(() => {
+    const button = mobileCtaRef.current;
+    if (!button) return;
+    const label = button.querySelector('.hero-header__cta-label');
+    const arrow = button.querySelector('.hero-header__arrow');
+    const measure = () => {
+      const style = getComputedStyle(button);
+      const width = button.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      button.style.setProperty('--cta-label-travel', Math.max(0,width-label.offsetWidth)+'px');
+      button.style.setProperty('--cta-arrow-travel', -Math.max(0,width-arrow.offsetWidth)+'px');
+    };
+    measure();
+    if (!('ResizeObserver' in window)) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(button);observer.observe(label);
+    return () => observer.disconnect();
+  }, [language]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -122,7 +140,7 @@ export default function Hero({ revealing = false, language = 'UA', onLanguageCha
         <p className="hero__pretitle"><span className="hero__desktop-copy">{heroTitles[language][0]}</span><span className="hero__mobile-copy">{mobileTitles[language][0]}</span></p>
         <h1><span className="hero__desktop-copy">{heroTitles[language][1]}</span><span className="hero__mobile-copy">{mobileTitles[language][1]}<br />{mobileTitles[language][2]}</span></h1>
       </div>
-      <a className="hero-header__cta hero__mobile-cta" href="#pricing" onClick={e => {if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onSectionNavigate) {e.preventDefault();onSectionNavigate('#pricing');}}}>
+      <a ref={mobileCtaRef} className="hero-header__cta hero__mobile-cta" href="#pricing" onClick={e => {if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onSectionNavigate) {e.preventDefault();onSectionNavigate('#pricing');}}}>
         <span className="hero-header__cta-label">{mobileCta[language]}</span>
         <span className="hero-header__arrow" aria-hidden="true">
           <img className="hero-header__arrow-default" src={`${import.meta.env.BASE_URL}icons/cta-arrow.svg`} width="36" height="36" alt="" />

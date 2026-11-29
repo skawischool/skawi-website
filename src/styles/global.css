@@ -236,3 +236,79 @@ main > .pricing {
 @media (max-width: 767px) {
   :root { --section-gap: 60px; }
 }
+
+/* One mobile CTA system: desktop visual language, responsive width only.
+   Navigation/pagination controls and text links retain their own semantics. */
+@media (max-width:767px) {
+  .hero .hero__mobile-cta,
+  .pricing .pricing__cta,
+  .level-test-section .level-test__card .application__action.pricing__cta,
+  .application .application__action.pricing__cta,
+  .level-test-modal .level-test__actions .application__action.pricing__cta {
+    box-sizing:border-box;
+    font:600 18px/1.1 Inter;
+    min-height:54px;height:auto;max-height:none;
+    padding:8px 16px;border-radius:50px;
+    gap:12px;align-items:center;justify-content:space-between;
+    text-align:left;
+  }
+  .hero .hero__mobile-cta {width:min(309px,calc(100% - 2 * var(--page-gutter)));min-height:54px;}
+  .pricing .pricing__cta,.level-test-section .level-test__card .application__action.pricing__cta {
+    width:100%;flex:0 0 auto;
+  }
+  .application .application__bottom .application__actions,
+  .level-test-modal .level-test__actions {
+    display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;
+    justify-content:center;gap:12px;width:100%;min-width:0;
+  }
+  .application .application__action.pricing__cta,
+  .level-test-modal .level-test__actions .application__action.pricing__cta {
+    width:min(309px,100%);min-width:0;max-width:100%;flex:none;
+  }
+  :is(.application,.level-test-modal) .application__action--back {order:2;}
+  :is(.hero,.pricing,.application,.level-test-section,.level-test-modal) :is(.pricing__cta-label,.hero-header__cta-label) {
+    min-width:0;max-width:100%;white-space:normal;overflow-wrap:normal;
+    flex:0 1 auto;
+  }
+  :is(.hero,.pricing,.application,.level-test-section,.level-test-modal) :is(.pricing__arrow,.hero-header__arrow) {
+    flex:0 0 36px;width:36px;height:36px;
+  }
+  /* The close control has a separate row before headings. */
+  .application .application__top:has(.application__close) {
+    display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-right:0;
+  }
+  .application .application__top .application__close {
+    position:static;transform:none;align-self:flex-end;order:-1;flex:none;
+  }
+  .level-test-modal {
+    padding:20px var(--page-gutter) 32px;gap:28px;
+    justify-content:flex-start;overflow-x:hidden;
+  }
+  .level-test-modal .level-test__topline {
+    position:static;width:100%;flex:none;
+    font:400 12px/1.1 Inter;letter-spacing:.7px;
+  }
+  .level-test-modal .level-test__topline--closable {
+    display:flex;flex-direction:column;align-items:flex-start;gap:16px;
+  }
+  .level-test-modal .level-test__topline--closable .level-test__close {
+    align-self:flex-end;order:-1;flex:none;
+  }
+  .level-test-modal .level-test__topline--closable .level-test__quote {
+    margin:0;flex-wrap:wrap;justify-content:flex-start;
+    font:400 12px/1.1 Inter;
+  }
+  .level-test-modal .level-test__progress {
+    position:static;width:100%;flex:none;font:400 18px/1.1 Inter;
+  }
+  .level-test-modal .level-test__question-panel,
+  .level-test-modal .level-test__result-grid,
+  .level-test-modal .level-test__success {min-width:0;max-width:100%;}
+  .footer-legal-modal .footer-legal-modal__header {
+    flex-direction:column;align-items:flex-start;gap:16px;
+  }
+  .footer-legal-modal .footer-legal-modal__close {order:-1;align-self:flex-end;}
+  .reviews-modal .reviews-modal__glass {padding-top:64px;}
+  .gallery-lightbox .gallery-lightbox__card {padding-top:56px;padding-bottom:16px;}
+  .gallery-lightbox .gallery-lightbox__content {max-height:100%;}
+}
