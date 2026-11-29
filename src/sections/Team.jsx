@@ -7,8 +7,8 @@ const teachers = [
     name: 'Назар',
     role: 'Бакалавр польської філології  ·  4 роки досвіду викладання',
     description: 'Допомагає впевнено говорити польською в щоденних ситуаціях. Жива мова, практична лексика та навчання у твоєму темпі.',
-    quote: '«Дві мови відкривають усі двері на твоєму шляху».',
-    author: '— Френк Сміт',
+    quote: '«Хто не знає іноземних мов, той нічого не знає про свою власну».',
+    author: '— Йоганн Вольфганг фон Гете',
   },
   {
     image: 'Teacher-Photo-Victoria.webp',
@@ -38,7 +38,7 @@ const translations = {
     heading: 'nasz zespół',
     slogan: '„KAŻDY MA WŁASNE PODEJŚCIE, ALE ŁĄCZY NAS WSPÓLNY CEL”',
     teachers: [
-      { name: 'Nazar', role: 'Licencjat z filologii polskiej  ·  4 lata doświadczenia w nauczaniu', description: 'Pomaga swobodnie mówić po polsku na co dzień. Stawia na żywy język, praktyczne słownictwo i naukę w komfortowym tempie.', quote: '„Dwa języki otwierają przed tobą wszystkie drzwi”.', author: '— Frank Smith' },
+      { name: 'Nazar', role: 'Licencjat z filologii polskiej  ·  4 lata doświadczenia w nauczaniu', description: 'Pomaga swobodnie mówić po polsku na co dzień. Stawia na żywy język, praktyczne słownictwo i naukę w komfortowym tempie.', quote: '„Kto nie zna języków obcych, nie wie nic o własnym języku”.', author: '— Johann Wolfgang von Goethe' },
       { name: 'Wiktoria', role: 'Założycielka SKAWI  ·  magister  ·  9 lat doświadczenia w nauczaniu', description: 'Łączy nauczanie z psychologią edukacji, ułatwia zrozumienie trudnych zagadnień i wykorzystanie wiedzy w rozmowie.', quote: '„Edukacja jest naturalnym procesem, który rozwija się w człowieku”.', author: '— Maria Montessori' },
       { name: 'Rusłana', role: 'Magister filologii polskiej  ·  5 lat doświadczenia w nauczaniu', description: 'Tworzy przyjazną atmosferę nauki, wzmacnia pewność siebie uczniów i pomaga odkrywać możliwości, jakie daje język polski.', quote: '„Edukacja to najpotężniejsza broń, za pomocą której można zmienić świat”.', author: '— Nelson Mandela' },
     ],
@@ -47,7 +47,7 @@ const translations = {
     heading: 'our team',
     slogan: '“DIFFERENT APPROACHES, ONE SHARED PURPOSE”',
     teachers: [
-      { name: 'Nazar', role: 'BA in Polish Philology  ·  4 years of teaching experience', description: 'Helps students speak Polish confidently in daily life through real conversations, practical vocabulary and lessons at their own pace.', quote: '“Two languages open every door along your way.”', author: '— Frank Smith' },
+      { name: 'Nazar', role: 'BA in Polish Philology  ·  4 years of teaching experience', description: 'Helps students speak Polish confidently in daily life through real conversations, practical vocabulary and lessons at their own pace.', quote: '“He who knows no foreign languages knows nothing of his own.”', author: '— Johann Wolfgang von Goethe' },
       { name: 'Victoria', role: 'SKAWI founder  ·  Master’s degree  ·  9 years of teaching experience', description: 'Combines teaching with educational psychology to make complex topics easier and build confidence in everyday communication.', quote: '“Education is a natural process carried out by the individual.”', author: '— Maria Montessori' },
       { name: 'Ruslana', role: 'MA in Polish Philology  ·  5 years of teaching experience', description: 'Creates a welcoming learning environment, builds students’ confidence and helps them discover new possibilities through Polish.', quote: '“Education is the most powerful weapon you can use to change the world.”', author: '— Nelson Mandela' },
     ],
@@ -56,7 +56,7 @@ const translations = {
     heading: 'nuestro equipo',
     slogan: '«CADA UNO TIENE SU ENFOQUE, PERO COMPARTIMOS UN PROPÓSITO»',
     teachers: [
-      { name: 'Nazar', role: 'Grado en Filología Polaca  ·  4 años de experiencia docente', description: 'Ayuda a hablar polaco con confianza en el día a día mediante conversaciones reales, vocabulario práctico y clases a tu ritmo.', quote: '«Dos idiomas te abren todas las puertas del camino».', author: '— Frank Smith' },
+      { name: 'Nazar', role: 'Grado en Filología Polaca  ·  4 años de experiencia docente', description: 'Ayuda a hablar polaco con confianza en el día a día mediante conversaciones reales, vocabulario práctico y clases a tu ritmo.', quote: '«Quien no conoce lenguas extranjeras no sabe nada de la suya propia».', author: '— Johann Wolfgang von Goethe' },
       { name: 'Victoria', role: 'Fundadora de SKAWI  ·  máster  ·  9 años de experiencia docente', description: 'Combina la enseñanza con la psicología educativa para facilitar la comprensión y aplicar lo aprendido al comunicarse.', quote: '«La educación es un proceso natural que se desarrolla en cada persona».', author: '— María Montessori' },
       { name: 'Ruslana', role: 'Máster en Filología Polaca  ·  5 años de experiencia docente', description: 'Crea un ambiente de aprendizaje acogedor, refuerza la confianza de sus alumnos y les ayuda a descubrir nuevas posibilidades con el polaco.', quote: '«La educación es el arma más poderosa para cambiar el mundo».', author: '— Nelson Mandela' },
     ],
@@ -65,7 +65,7 @@ const translations = {
     heading: 'наша команда',
     slogan: '«У КАЖДОГО СВОЙ ПОДХОД, НО ОБЩЕЕ ДЕЛО»',
     teachers: [
-      { name: 'Назар', role: 'Бакалавр польской филологии  ·  4 года опыта преподавания', description: 'Помогает уверенно говорить по-польски в обычных ситуациях. Живой язык, практическая лексика и занятия в твоём темпе.', quote: '«Два языка открывают все двери на твоём пути».', author: '— Фрэнк Смит' },
+      { name: 'Назар', role: 'Бакалавр польской филологии  ·  4 года опыта преподавания', description: 'Помогает уверенно говорить по-польски в обычных ситуациях. Живой язык, практическая лексика и занятия в твоём темпе.', quote: '«Кто не знает иностранных языков, тот ничего не знает о своём собственном».', author: '— Иоганн Вольфганг фон Гёте' },
       { name: 'Виктория', role: 'Основательница SKAWI  ·  магистр  ·  9 лет опыта преподавания', description: 'Совмещает преподавание с педагогической психологией, помогает понимать сложное и уверенно применять знания в общении.', quote: '«Образование — естественный процесс, развивающийся в самом человеке».', author: '— Мария Монтессори' },
       { name: 'Руслана', role: 'Магистр польской филологии  ·  5 лет опыта преподавания', description: 'Создаёт комфортную атмосферу обучения, помогает ученикам поверить в свои силы и открыть новые возможности польского языка.', quote: '«Образование — самое мощное оружие, которым можно изменить мир».', author: '— Нельсон Мандела' },
     ],
