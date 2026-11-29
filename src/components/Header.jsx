@@ -170,7 +170,7 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
     const sync = () => {
       const a = header.getBoundingClientRect(), b = hero.getBoundingClientRect();
       header.style.setProperty('--mobile-menu-width', b.width + 'px');
-      header.style.setProperty('--mobile-menu-inset', Math.max(0,b.right-a.right) + 'px');
+      header.style.setProperty('--mobile-menu-left', (a.left-b.left+header.clientLeft) + 'px');
     };
     sync();
     const observer = new ResizeObserver(sync);
