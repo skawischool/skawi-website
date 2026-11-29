@@ -586,3 +586,38 @@
 @media(max-width:767px) and (prefers-reduced-motion:reduce) {
   .skawi-floating-menu .skawi-floating-menu__toggle > span {transition:none;}
 }
+
+/* Mobile navigation belongs to each section's own stage, not the page viewport. */
+.skawi-section-menu-trigger {display:none;}
+@media(max-width:767px) {
+  .skawi-section-menu-trigger {
+    position:absolute;top:20px;right:20px;z-index:40;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    width:44px;height:44px;padding:12px;border:0;border-radius:50%;
+    background:#023536;color:#EAF4F0;cursor:pointer;
+    transition:background-color .4s ease,color .4s ease,scale .3s ease;
+  }
+  .skawi-section-menu-trigger > span {display:block;width:20px;height:2px;background:currentColor;flex:none;}
+  .skawi-section-menu-trigger:active {scale:.85;}
+  :is(.services,.level-test-section,.footer) > .skawi-section-menu-trigger {background:#EAF4F0;color:#023536;}
+  .skawi-floating-menu .skawi-floating-menu__nav {
+    --menu-reveal-x:var(--section-reveal-x,calc(100% - 42px));
+    --menu-reveal-y:var(--section-reveal-y,42px);
+  }
+  .skawi-floating-menu .skawi-floating-menu__toggle {top:20px;right:20px;}
+  /* Reserve a separate top strip for section navigation and keep titles below it. */
+  .services .services__eyebrow {top:76px;}
+  .services .services__quote {top:107px;}
+  .team .team__topline,.awards .awards__topline {top:76px;}
+  .gallery-section .gallery__topline {padding-top:76px;min-height:180px;}
+  .reviews,.enrollment,.pricing,.contacts,.level-test-section,.footer {padding-top:76px;}
+  .level-test-section .level-test__topline {top:76px;left:20px;right:20px;}
+  .benefits .benefits__heading {top:max(76px,8.264%);}
+  .benefits .benefits__quote {top:max(76px,8.264%);}
+  .about-us > .skawi-section-menu-trigger {z-index:40;}
+  html.gallery-modal-locked .skawi-section-menu-trigger,
+  body:has([aria-modal="true"],dialog[open]) .skawi-section-menu-trigger {visibility:hidden;pointer-events:none;}
+}
+@media(max-width:767px) and (prefers-reduced-motion:reduce) {
+  .skawi-section-menu-trigger {transition:none;}
+}
