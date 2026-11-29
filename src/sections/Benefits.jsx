@@ -6,31 +6,31 @@ const copy = {
     heading: 'Навчання, створене для тебе', quote: '“Ми віримо в людей”', signature: 'Філософія SKAWI',
     intro: 'Кожен здатен опанувати польську мову. Важливо знайти свій шлях, отримати належну підтримку та мати можливість рухатися до власної мети.', motto: '“У тебе все вийде”',
     cards: [
-      ['Гнучкий графік', 'Обирай зручний час занять, який легко\nпоєднати з роботою та особистим життям.'],
-      ['Сучасна програма', 'Актуальні теми, жива мова та максимум\nпрактики для реальних ситуацій.'],
-      ['Обирай свій формат', 'Онлайн, у школі або індивідуально —\nобирай формат занять, який відповідає твоєму ритму життя.'],
-      ['Зручне розташування', 'Навчайся у Лодзі за адресою ul. Łagiewnicka 54/56.\nЗручний доїзд громадським транспортом.'],
+      ['Гнучкий графік', 'Обирай зручний час для вивчення польської мови,\nлегко поєднуючи заняття з роботою та особистим життям.'],
+      ['Сучасна програма', 'Вивчай живу польську мову через актуальні теми,\nпрактичні завдання та ситуації з повсякденного життя.'],
+      ['Обирай свій формат', 'Навчайся онлайн, у школі або індивідуально —\nу форматі, що відповідає твоїм цілям та ритму життя.'],
+      ['Зручне розташування', 'Навчайся у Лодзі за адресою ul. Łagiewnicka 54/56,\nкуди легко дістатися міським громадським транспортом.'],
     ],
   },
   RU: {
     heading: 'Обучение, созданное для тебя', quote: '«Мы верим в людей»', signature: 'Философия SKAWI',
     intro: 'Каждый способен освоить польский язык. Важно найти свой путь, получить необходимую поддержку и иметь возможность двигаться к своей цели.', motto: '«У тебя всё получится»',
-    cards: [['Гибкий график', 'Выбирай удобное время занятий, которое\nлегко совмещать с работой и личной жизнью.'], ['Современная программа', 'Актуальные темы, живой язык и максимум\nпрактики для реальных ситуаций.'], ['Выбирай свой формат', 'Онлайн, в школе или индивидуально — выбирай\nформат занятий, который соответствует твоему ритму жизни.'], ['Удобное расположение', 'Учись в Лодзи по адресу ul. Łagiewnicka 54/56.\nУдобно добираться общественным транспортом.']],
+    cards: [['Гибкий график', 'Выбирай удобное время для изучения польского языка,\nлегко совмещая занятия с работой и личной жизнью.'], ['Современная программа', 'Изучай живой польский язык через актуальные темы,\nпрактические задания и ситуации из повседневной жизни.'], ['Выбирай свой формат', 'Учись онлайн, в школе или индивидуально —\nв формате, который подходит твоим целям и ритму жизни.'], ['Удобное расположение', 'Учись в Лодзи по адресу ul. Łagiewnicka 54/56,\nкуда легко добраться на городском общественном транспорте.']],
   },
   EN: {
     heading: 'Learning designed for you', quote: '“We believe in people”', signature: 'SKAWI philosophy',
     intro: 'Everyone can learn Polish. What matters is finding your own path, getting the right support and being able to move towards your goal.', motto: '“You can do it”',
-    cards: [['Flexible schedule', 'Choose lesson times that fit easily\naround work and your personal life.'], ['Modern programme', 'Relevant topics, everyday language\nand plenty of practice for real situations.'], ['Choose your format', 'Online, at school or one-to-one —\nchoose the format that fits your pace of life.'], ['Convenient location', 'Study in Łódź at ul. Łagiewnicka 54/56,\neasily accessible by public transport.']],
+    cards: [['Flexible schedule', 'Choose a convenient time for learning Polish,\nwith lessons that fit around your work and personal life.'], ['Modern programme', 'Learn everyday Polish through relevant topics,\npractical exercises and situations from real life.'], ['Choose your format', 'Study online, at school or with one-to-one lessons —\nin a format that suits your goals and your pace of life.'], ['Convenient location', 'Join us in Łódź at ul. Łagiewnicka 54/56,\nwith easy access to the school by public transport.']],
   },
   PL: {
     heading: 'Nauka stworzona dla Ciebie', quote: '„Wierzymy w ludzi”', signature: 'Filozofia SKAWI',
     intro: 'Każdy może opanować język polski. Ważne jest, aby znaleźć własną drogę, otrzymać odpowiednie wsparcie i móc dążyć do swojego celu.', motto: '„Dasz sobie radę”',
-    cards: [['Elastyczny grafik', 'Wybierz godziny zajęć, które łatwo\npogodzisz z pracą i życiem prywatnym.'], ['Nowoczesny program', 'Aktualne tematy, żywy język i dużo\npraktyki w rzeczywistych sytuacjach.'], ['Wybierz swój format', 'Online, w szkole lub indywidualnie — wybierz\nformat dopasowany do Twojego rytmu życia.'], ['Dogodna lokalizacja', 'Ucz się w Łodzi przy ul. Łagiewnickiej 54/56.\nWygodny dojazd komunikacją miejską.']],
+    cards: [['Elastyczny grafik', 'Wybierz dogodny dla siebie czas na naukę polskiego,\nłącząc zajęcia z pracą i swoim życiem prywatnym.'], ['Nowoczesny program', 'Ucz się żywego języka polskiego poprzez aktualne tematy,\npraktyczne zadania i sytuacje z codziennego życia.'], ['Wybierz swój format', 'Ucz się online, w szkole lub na zajęciach indywidualnych —\nw formie dopasowanej do Twoich celów i rytmu życia.'], ['Dogodna lokalizacja', 'Ucz się w Łodzi przy ul. Łagiewnickiej 54/56,\nz łatwym dojazdem do szkoły komunikacją miejską.']],
   },
   SP: {
     heading: 'Aprendizaje pensado para ti', quote: '«Creemos en las personas»', signature: 'Filosofía SKAWI',
     intro: 'Todos pueden aprender polaco. Lo importante es encontrar tu propio camino, recibir el apoyo adecuado y poder avanzar hacia tu objetivo.', motto: '«Tú puedes lograrlo»',
-    cards: [['Horario flexible', 'Elige un horario de clases que puedas\ncompaginar con el trabajo y tu vida personal.'], ['Programa moderno', 'Temas actuales, lenguaje cotidiano\ny mucha práctica para situaciones reales.'], ['Elige tu formato', 'En línea, en la escuela o individualmente:\nelige el formato que se adapte a tu ritmo de vida.'], ['Ubicación conveniente', 'Estudia en Łódź, ul. Łagiewnicka 54/56,\ncon fácil acceso en transporte público.']],
+    cards: [['Horario flexible', 'Elige el horario que mejor te venga para aprender polaco,\ncombinando las clases con tu trabajo y tu vida personal.'], ['Programa moderno', 'Aprende el polaco de uso cotidiano con temas actuales,\nejercicios prácticos y situaciones de la vida real.'], ['Elige tu formato', 'Estudia en línea, en la escuela o con clases individuales,\nen un formato adaptado a tus objetivos y ritmo de vida.'], ['Ubicación conveniente', 'Aprende polaco en Łódź, en ul. Łagiewnicka 54/56,\ncon un acceso cómodo a la escuela en transporte público.']],
   },
 };
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
