@@ -12,6 +12,7 @@ import Reviews from './sections/Reviews.jsx';
 import Enrollment from './sections/Enrollment.jsx';
 import Pricing from './sections/Pricing.jsx';
 import Contacts from './sections/Contacts.jsx';
+import CustomCursor from './components/CustomCursor.jsx';
 import Footer from './sections/Footer.jsx';
 import LevelTest, { TestSection } from './components/LevelTest.jsx';
 import ApplicationForm from './components/ApplicationForm.jsx';
@@ -241,6 +242,7 @@ export default function App() {
   return (
     <>
       <Preloader onReveal={showHero} videoReady={heroVideoReady} />
+      <CustomCursor />
       <div
         className={`skawi-section-transition skawi-section-transition--${sectionTransitionPhase}`}
         aria-hidden="true"
