@@ -188,3 +188,39 @@
   font-style: italic;
   letter-spacing: var(--type-author-spacing);
 }
+
+/* Match the centered introductions of the other mobile sections. */
+@media (max-width:767px) {
+  .awards .awards__topline {
+    top:40px;
+    left:var(--page-gutter,20px);
+    right:var(--page-gutter,20px);
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    gap:16px;
+    text-align:center;
+    font:400 12px/1.1 Inter;
+    letter-spacing:.7px;
+  }
+  .awards .awards__heading {white-space:normal;}
+  .awards .awards__quote {
+    width:100%;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    text-align:center;
+    font:400 12px/1.1 Inter;
+    letter-spacing:.7px;
+  }
+  .awards .awards__signature {
+    justify-content:center;
+    font:italic 400 11px/1.1 Inter;
+    letter-spacing:.6px;
+    white-space:normal;
+  }
+  .awards .awards__signature i {display:none;}
+}
+@media (max-width:767px) and (prefers-reduced-motion:reduce) {
+  .awards .awards__topline {top:auto;left:auto;right:auto;margin-inline:var(--page-gutter,20px);}
+}
