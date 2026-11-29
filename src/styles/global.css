@@ -195,3 +195,38 @@ main > .pricing {
     scale: none !important;
   }
 }
+
+/* Shared outer page gutters; preserve full-bleed media and internal card padding. */
+:root { --page-gutter: 40px; }
+@media (min-width:768px) and (max-width:1100px) {
+  :root { --page-gutter: 30px; }
+}
+@media (max-width:767px) {
+  :root { --page-gutter: 20px; }
+}
+@media (max-width:1100px) {
+  .hero .hero__top {width:calc(100% - 2 * var(--page-gutter));}
+  .services .services__eyebrow,.services .services__nav--left {left:var(--page-gutter);}
+  .services .services__quote,.services .services__nav--right,.services .services__pagination {right:var(--page-gutter);}
+  .services .services__deck {width:min(1107px,calc(100% - 2 * var(--page-gutter)));}
+  .team .team__topline,.team .team__controls {left:var(--page-gutter);right:var(--page-gutter);}
+  .gallery-section,.enrollment,.pricing,.contacts,.footer {padding-inline:var(--page-gutter);}
+  .awards .awards__topline {left:var(--page-gutter);right:var(--page-gutter);}
+  .reviews .reviews__topline {margin-inline:var(--page-gutter);}
+}
+@media (max-width:800px) {
+  .about-us-scroll .about-us {padding-inline:var(--page-gutter);}
+  .benefits .benefits__heading,.benefits .benefits__left {left:var(--page-gutter);}
+  .benefits .benefits__right {right:var(--page-gutter);}
+}
+@media (max-width:767px) {
+  .hero .hero-header__nav {padding-inline:var(--page-gutter);}
+  .hero .hero__heading {max-width:calc(100% - 2 * var(--page-gutter));}
+  .hero .hero__mobile-cta {width:min(309px,calc(100% - 2 * var(--page-gutter)));}
+  .services .services__quote {left:var(--page-gutter);}
+  .team .team__quotation {left:var(--page-gutter);width:calc(100% - 2 * var(--page-gutter));}
+}
+@media (max-width:1100px) and (prefers-reduced-motion:reduce) {
+  .awards .awards__topline {left:auto;right:auto;margin-inline:var(--page-gutter);}
+  .awards .awards__viewport {padding-inline:var(--page-gutter);}
+}
