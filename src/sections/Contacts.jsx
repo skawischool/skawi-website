@@ -28,7 +28,7 @@ export default function Contacts({ language = 'UA' }) {
       <p className="contacts__quote">{quote}</p>
     </div>
     <div className="contacts__content">
-      <h2 id="contacts-heading">{title}</h2>
+      <h2 id="contacts-heading"><span className="contacts__title-desktop">{title}</span><span className="contacts__title-mobile">{language === "EN" ? "Language school" : title.replace(" SKAWI Premium", "")}<br />SKAWI Premium</span></h2>
       <p className="contacts__intro">{intro}</p>
       <address className="contacts__details">
         <ContactLink icon="location" href={mapUrl} external>{address}<br />Łagiewnicka 50, 91-463 Łódź</ContactLink>
