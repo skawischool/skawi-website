@@ -499,3 +499,22 @@
   .team {height:max(100svh,850px);}
   .team-scroll {height:calc(max(100svh,850px) + 180svh);}
 }
+
+/* Fit the approved full-size portrait and pagination within the mobile viewport. */
+@media(max-width:767px) {
+  .team {height:max(100svh,700px);--team-mobile-photo-top:112px;}
+  .team-scroll {height:calc(max(100svh,700px) + 180svh);}
+  .team .team__topline {top:40px;gap:12px;}
+  .team .team__details {margin-top:18px;}
+  .team .team__description {margin-top:18px;}
+  .team .team__quotation {margin-top:18px;}
+  .team .team__controls {bottom:26px;}
+}
+@media(max-width:767px) and (max-height:700px) {
+  .team .team__topline {top:26px;}
+  .team {--team-mobile-photo-top:96px;}
+  .team .team__details {margin-top:14px;}
+  .team .team__description {margin-top:14px;}
+  .team .team__quotation {margin-top:12px;}
+  .team .team__controls {position:absolute;bottom:20px;}
+}
