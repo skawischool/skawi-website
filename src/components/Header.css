@@ -511,11 +511,11 @@
   .hero-header__nav.is-open > :nth-child(5) {transition-delay:.64s;}
   .hero-header__nav .hero-header__group-trigger,.hero-header__nav .hero-header__direct > :is(a,span) {
     display:flex;align-items:center;min-height:96px;padding:30px 0;width:100%;box-sizing:border-box;
-    font:400 20px/1.3 Inter,sans-serif;color:#EAF4F0;
+    font:400 20px/1.3 Inter;color:#EAF4F0;
   }
   .hero-header__nav .hero-header__group-trigger svg {color:#A2E1CD;width:16px;height:10px;}
   .hero-header__nav .hero-header__dropdown-inner {background:transparent;box-shadow:none;}
-  .hero-header__nav .hero-header__dropdown-item a {font:400 16px/1.4 Inter,sans-serif;padding:15px 0;}
+  .hero-header__nav .hero-header__dropdown-item a {font:400 16px/1.4 Inter;padding:15px 0;}
   .hero-header__nav > .hero-header__direct:nth-child(5) {margin-bottom:32px;}
 }
 @media(max-width:767px) and (prefers-reduced-motion:reduce) {
