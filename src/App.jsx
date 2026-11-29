@@ -11,6 +11,7 @@ import Awards from './sections/Awards.jsx';
 import Reviews from './sections/Reviews.jsx';
 import Enrollment from './sections/Enrollment.jsx';
 import Pricing from './sections/Pricing.jsx';
+import Contacts from './sections/Contacts.jsx';
 import LevelTest, { TestSection } from './components/LevelTest.jsx';
 import ApplicationForm from './components/ApplicationForm.jsx';
 import Preloader from './components/Preloader.jsx';
@@ -259,6 +260,7 @@ export default function App() {
         <Enrollment language={language} />
         <Pricing language={language} onApply={openApplication} />
         <TestSection language={language} onStart={openTest} />
+        <Contacts language={language} />
       </main>
       {test !== null && <LevelTest testId={test} language={language} closing={applicationClosing} onClose={closeApplication} />}
       {application !== null && <ApplicationForm tariff={application} language={language} closing={applicationClosing} onClose={closeApplication} />}
