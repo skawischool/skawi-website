@@ -828,3 +828,31 @@
 .level-test__options .application__circle img {
   filter: brightness(0) saturate(100%) invert(13%) sepia(36%) saturate(2212%) hue-rotate(149deg) brightness(94%) contrast(101%);
 }
+
+/* Card feedback uses independent translate to preserve scroll transforms. */
+.level-test__card {
+  transition: translate 600ms cubic-bezier(.22, 1, .36, 1), box-shadow 600ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .level-test__card:hover {
+    translate: 0 -6px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.21), 0 8px 18px rgba(0, 0, 0, 0.10);
+  }
+}
+
+.level-test__card:has(:focus-visible) {
+  translate: 0 -6px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.21), 0 8px 18px rgba(0, 0, 0, 0.10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level-test__card {
+    transition: none;
+  }
+
+  .level-test__card:hover,
+  .level-test__card:has(:focus-visible) {
+    translate: none;
+  }
+}

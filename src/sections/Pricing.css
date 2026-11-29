@@ -472,3 +472,31 @@
     font-size: 36px;
   }
 }
+
+/* Card feedback uses independent translate to preserve scroll transforms. */
+.pricing__card {
+  transition: translate 600ms cubic-bezier(.22, 1, .36, 1), box-shadow 600ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pricing__card:hover {
+    translate: 0 -6px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.13), 0 6px 16px rgba(0, 0, 0, 0.07);
+  }
+}
+
+.pricing__card:has(:focus-visible) {
+  translate: 0 -6px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.13), 0 6px 16px rgba(0, 0, 0, 0.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing__card {
+    transition: none;
+  }
+
+  .pricing__card:hover,
+  .pricing__card:has(:focus-visible) {
+    translate: none;
+  }
+}
