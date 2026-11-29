@@ -168,6 +168,27 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
     mobile.addEventListener('change',resize);
     return ()=>mobile.removeEventListener('change',resize);
   }, []);
+  useEffect(() => {
+    if (!sectionHosts.length) return;
+    const mobile=window.matchMedia('(max-width:767px)');
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries) {
+        const button=entry.target.querySelector(':scope > .skawi-section-menu-trigger');
+        if(button) button.classList.toggle('is-in-view',entry.isIntersecting && mobile.matches);
+      }
+    },{threshold:0,rootMargin:'0px 0px -18% 0px'});
+    const sync=()=>{
+      observer.disconnect();
+      for(const host of sectionHosts) {
+        const button=host.querySelector(':scope > .skawi-section-menu-trigger');
+        if(!mobile.matches) button?.classList.remove('is-in-view');
+        else observer.observe(host);
+      }
+    };
+    sync();
+    mobile.addEventListener('change',sync);
+    return ()=>{observer.disconnect();mobile.removeEventListener('change',sync);};
+  },[sectionHosts]);
   const openSectionMenu = (event) => {
     const trigger=event.currentTarget;
     const rect=trigger.getBoundingClientRect();

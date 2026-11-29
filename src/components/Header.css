@@ -593,13 +593,15 @@
   .skawi-section-menu-trigger {
     position:absolute;top:20px;right:20px;z-index:40;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-    width:44px;height:44px;padding:12px;border:0;border-radius:50%;
-    background:#023536;color:#EAF4F0;cursor:pointer;
-    transition:background-color .4s ease,color .4s ease,scale .3s ease;
+    width:44px;height:44px;padding:12px;border:0;border-radius:0;
+    background:transparent;color:#023536;cursor:pointer;
+    opacity:0;visibility:hidden;transform:translateY(-15px);pointer-events:none;
+    transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1),visibility 0s .6s,color .4s ease,scale .3s ease;
   }
   .skawi-section-menu-trigger > span {display:block;width:20px;height:2px;background:currentColor;flex:none;}
   .skawi-section-menu-trigger:active {scale:.85;}
-  :is(.services,.level-test-section,.footer) > .skawi-section-menu-trigger {background:#EAF4F0;color:#023536;}
+  .skawi-section-menu-trigger.is-in-view {opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;transition-delay:0s;}
+  :is(.services,.level-test-section,.footer) > .skawi-section-menu-trigger {background:transparent;color:#EAF4F0;}
   .skawi-floating-menu .skawi-floating-menu__nav {
     --menu-reveal-x:var(--section-reveal-x,calc(100% - 42px));
     --menu-reveal-y:var(--section-reveal-y,42px);
