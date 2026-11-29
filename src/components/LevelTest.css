@@ -856,3 +856,7 @@
     translate: none;
   }
 }
+
+.level-test-section .level-test__topline {
+  color: #A2E1CD;
+}
