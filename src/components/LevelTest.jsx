@@ -13,7 +13,7 @@ const letters = ['A', 'B', 'C', 'D'];
 const pad = n => String(n).padStart(2, '0');
 
 function Topline({ c, title, children }) {
-  return <div className="level-test__topline">
+  return <div className={"level-test__topline" + (children ? " level-test__topline--closable" : "")}>
     <span>{title}</span>
     <div className="level-test__quote">
       <span>{c.quote}</span>
@@ -201,13 +201,13 @@ export default function LevelTest({ testId, language, closing, onClose }) {
     <div ref={root} role="dialog" aria-modal="true" aria-label={c.title} data-lenis-prevent className={'level-test-modal level-test-modal--' + stage + (closing && stage !== 'success' ? ' is-closing' : '')}>
       {stage === 'success' ? <div className="level-test__topline level-test__success-top"><span>{c.sent}</span><span>{c.done}</span></div> :
         <Topline c={c} title={stage === 'result' ? c.completed : c.title}>
-          <button className="level-test__close" type="button" disabled={busy || closing} onClick={close} aria-label={c.close}>×</button>
+          <button className="level-test__close" type="button" disabled={busy || closing} onClick={close} aria-label={c.close}><img src={`${import.meta.env.BASE_URL}icons/test-close.svg`} width="28" height="28" alt="" /></button>
         </Topline>}
       {stage === 'question' && <>
         <div className="level-test__progress" aria-label={pad(index + 1) + ' / ' + list.length}>
           <span>{pad(index + 1)}</span>
           <div className="level-test__segments" aria-hidden="true">
-            {list.map((_, i) => <span key={i} className={i <= index ? 'is-filled' : ''} />)}
+            <span className="is-filled" style={{ width: `${(index + 1) / list.length * 100}%` }} />
           </div>
           <span>{list.length}</span>
         </div>
