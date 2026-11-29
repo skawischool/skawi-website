@@ -367,9 +367,9 @@
 
 .team__description {
   font-family: Inter;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 110%;
 }
 
 .team__quotation blockquote {
