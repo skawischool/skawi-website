@@ -55,3 +55,18 @@
 @media (min-width: 801px) {
  .footer__wordmark { position: relative; top: 76px; }
 }
+
+/* Compact social icons and centered legal copy on mobile. */
+@media (max-width:767px) {
+  .footer .footer__social a,.footer .footer__social span,.footer .footer__social img {
+    width:26px;height:26px;
+  }
+  .footer .footer__bottom {
+    align-items:center;text-align:center;
+  }
+  .footer .footer__legal {
+    width:100%;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:12px;
+  }
+  .footer .footer__legal button {text-align:center;}
+}
