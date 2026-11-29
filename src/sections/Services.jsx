@@ -8,10 +8,10 @@ const ukrainianServices = [
     title: 'Підготуйся до B1.',
     description: 'Складай іспит упевнено.',
     benefits: [
-      'Підготовка до B1 у мінігрупах до 6 осіб.',
-      'Розбір формату та завдань мовного іспиту.',
-      'Підтримка на кожному етапі підготовки.',
-      'Успішне складання іспитів нашими учнями.',
+      'Мінігрупи до 6 осіб — підготовка до B1',
+      'Формат іспиту — розбір типових завдань',
+      'Підтримка — від першого заняття до іспиту',
+      'Успіхи учнів — складені іспити B1/B2',
     ],
   },
   {
@@ -20,10 +20,10 @@ const ukrainianServices = [
     title: 'Польська для життя та роботи',
     description: 'Розумієш польську, але складно говорити?',
     benefits: [
-      'Комплексне навчання для життя в Польщі.',
-      'Підготовка до співбесід та переговорів.',
-      'Практика спілкування в щоденних ситуаціях.',
-      'Польська для роботи та взаємодії в команді.',
+      'Комплексний курс — польська для життя',
+      'Кар’єра — підготовка до співбесід і переговорів',
+      'Жива мова — практика щоденного спілкування',
+      'Робоче середовище — взаємодія в команді',
     ],
   },
   {
@@ -32,10 +32,10 @@ const ukrainianServices = [
     title: 'Мова та адаптація',
     description: 'Адаптуйся до нового життя разом зі SKAWI.',
     benefits: [
-      'Знайомство з мовою та культурою Польщі.',
-      'Навчальні програми відповідно до твоїх цілей.',
-      'Підготовка до іспитів із підтримкою викладача.',
-      'Допомога в адаптації до мовного середовища.',
+      'Мова та культура — знайомство з Польщею',
+      'Індивідуальний підхід — навчання під твої цілі',
+      'Мовні іспити — підготовка та підтримка',
+      'Мовна адаптація — впевненість у спілкуванні',
     ],
   },
   {
@@ -66,10 +66,10 @@ const serviceTranslations = {
         "title": "Przygotuj się do B1.",
         "description": "Podejdź do egzaminu z pewnością siebie.",
         "benefits": [
-          "Przygotowanie do B1 w grupach do 6 osób.",
-          "Omówienie formatu i zadań egzaminacyjnych.",
-          "Wsparcie na każdym etapie przygotowań.",
-          "Nasi uczniowie z powodzeniem zdają egzaminy."
+          "Minigrupy do 6 osób — przygotowanie do B1",
+          "Format egzaminu — omówienie typowych zadań",
+          "Wsparcie — od pierwszych zajęć do egzaminu",
+          "Sukcesy uczniów — zdane egzaminy B1/B2"
         ]
       },
       {
@@ -78,10 +78,10 @@ const serviceTranslations = {
         "title": "Polski do życia i pracy",
         "description": "Rozumiesz polski, ale trudno Ci mówić?",
         "benefits": [
-          "Kompleksowa nauka do życia w Polsce.",
-          "Przygotowanie do rozmów o pracę i negocjacji.",
-          "Ćwiczenie rozmów w codziennych sytuacjach.",
-          "Polski do pracy i współpracy w zespole."
+          "Kompleksowy kurs — polski do życia",
+          "Kariera — przygotowanie do rozmów o pracę i negocjacji",
+          "Żywy język — praktyka codziennej komunikacji",
+          "Środowisko pracy — współpraca w zespole"
         ]
       },
       {
@@ -90,10 +90,10 @@ const serviceTranslations = {
         "title": "Język i adaptacja",
         "description": "Odnajdź się w nowym życiu ze SKAWI.",
         "benefits": [
-          "Poznawanie języka i kultury Polski.",
-          "Programy nauki dopasowane do Twoich celów.",
-          "Przygotowanie do egzaminów z pomocą lektora.",
-          "Pomoc w adaptacji do środowiska językowego."
+          "Język i kultura — poznawanie Polski",
+          "Indywidualne podejście — nauka pod Twoje cele",
+          "Egzaminy językowe — przygotowanie i wsparcie",
+          "Adaptacja językowa — pewność w komunikacji"
         ]
       },
       {
@@ -121,10 +121,10 @@ const serviceTranslations = {
         "title": "Get ready for B1.",
         "description": "Take your exam with confidence.",
         "benefits": [
-          "B1 preparation in groups of up to 6 people.",
-          "Review of language exam formats and tasks.",
-          "Support at every stage of your preparation.",
-          "Our students successfully pass their exams."
+          "Small groups of up to 6 — B1 preparation",
+          "Exam format — review of typical tasks",
+          "Support — from your first lesson to exam day",
+          "Student success — passed B1/B2 exams"
         ]
       },
       {
@@ -133,10 +133,10 @@ const serviceTranslations = {
         "title": "Polish for life and work",
         "description": "Understand Polish but find speaking difficult?",
         "benefits": [
-          "Comprehensive learning for life in Poland.",
-          "Preparation for interviews and negotiations.",
-          "Speaking practice in everyday situations.",
-          "Polish for work and team communication."
+          "Comprehensive course — Polish for life",
+          "Career — preparation for interviews and negotiations",
+          "Living language — everyday communication practice",
+          "Workplace — communication within your team"
         ]
       },
       {
@@ -145,10 +145,10 @@ const serviceTranslations = {
         "title": "Language and adaptation",
         "description": "Settle into your new life with SKAWI.",
         "benefits": [
-          "Explore the Polish language and culture.",
-          "Learning programmes tailored to your goals.",
-          "Exam preparation with teacher support.",
-          "Help adapting to a new language environment."
+          "Language and culture — discovering Poland",
+          "Individual approach — learning tailored to your goals",
+          "Language exams — preparation and support",
+          "Language adaptation — confidence in communication"
         ]
       },
       {
@@ -176,10 +176,10 @@ const serviceTranslations = {
         "title": "Prepárate para el B1.",
         "description": "Haz el examen con confianza.",
         "benefits": [
-          "Preparación para el B1 en grupos de hasta 6.",
-          "Repaso del formato y las tareas del examen.",
-          "Apoyo en cada etapa de la preparación.",
-          "Nuestros alumnos superan los exámenes con éxito."
+          "Grupos de hasta 6 — preparación para el B1",
+          "Formato del examen — repaso de tareas típicas",
+          "Apoyo — desde la primera clase hasta el examen",
+          "Logros de alumnos — exámenes B1/B2 aprobados"
         ]
       },
       {
@@ -188,10 +188,10 @@ const serviceTranslations = {
         "title": "Polaco para la vida y el trabajo",
         "description": "¿Entiendes polaco, pero te cuesta hablar?",
         "benefits": [
-          "Formación integral para vivir en Polonia.",
-          "Preparación para entrevistas y negociaciones.",
-          "Práctica oral en situaciones cotidianas.",
-          "Polaco para el trabajo y la colaboración."
+          "Curso integral — polaco para la vida",
+          "Carrera — preparación para entrevistas y negociaciones",
+          "Idioma vivo — práctica de la comunicación diaria",
+          "Entorno laboral — colaboración en equipo"
         ]
       },
       {
@@ -200,10 +200,10 @@ const serviceTranslations = {
         "title": "Idioma y adaptación",
         "description": "Adáptate a tu nueva vida con SKAWI.",
         "benefits": [
-          "Conoce el idioma y la cultura de Polonia.",
-          "Programas de estudio adaptados a tus metas.",
-          "Preparación de exámenes con apoyo docente.",
-          "Ayuda para adaptarte al entorno lingüístico."
+          "Idioma y cultura — descubrir Polonia",
+          "Enfoque individual — aprendizaje según tus metas",
+          "Exámenes de idiomas — preparación y apoyo",
+          "Adaptación lingüística — confianza al comunicarte"
         ]
       },
       {
@@ -231,10 +231,10 @@ const serviceTranslations = {
         "title": "Подготовься к B1.",
         "description": "Сдавай экзамен уверенно.",
         "benefits": [
-          "Подготовка к B1 в мини-группах до 6 человек.",
-          "Разбор формата и заданий языкового экзамена.",
-          "Поддержка на каждом этапе подготовки.",
-          "Успешная сдача экзаменов нашими учениками."
+          "Мини-группы до 6 человек — подготовка к B1",
+          "Формат экзамена — разбор типовых заданий",
+          "Поддержка — от первого занятия до экзамена",
+          "Успехи учеников — сданные экзамены B1/B2"
         ]
       },
       {
@@ -243,10 +243,10 @@ const serviceTranslations = {
         "title": "Польский для жизни и работы",
         "description": "Понимаешь польский, но сложно говорить?",
         "benefits": [
-          "Комплексное обучение для жизни в Польше.",
-          "Подготовка к собеседованиям и переговорам.",
-          "Практика общения в повседневных ситуациях.",
-          "Польский для работы и общения в команде."
+          "Комплексный курс — польский для жизни",
+          "Карьера — подготовка к собеседованиям и переговорам",
+          "Живой язык — практика повседневного общения",
+          "Рабочая среда — взаимодействие в команде"
         ]
       },
       {
@@ -255,10 +255,10 @@ const serviceTranslations = {
         "title": "Язык и адаптация",
         "description": "Адаптируйся к новой жизни со SKAWI.",
         "benefits": [
-          "Знакомство с языком и культурой Польши.",
-          "Программы обучения с учётом твоих целей.",
-          "Подготовка к экзаменам с поддержкой учителя.",
-          "Помощь в адаптации к языковой среде."
+          "Язык и культура — знакомство с Польшей",
+          "Индивидуальный подход — обучение под твои цели",
+          "Языковые экзамены — подготовка и поддержка",
+          "Языковая адаптация — уверенность в общении"
         ]
       },
       {
