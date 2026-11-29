@@ -583,8 +583,8 @@
     margin:0 0 var(--card-gap);
   }
   .benefits .benefits__card p {
-    font:300 14px/1.4 Inter;
-    min-height:5.6em;
+    font:400 14px/1.4 Inter;
+    min-height:4.2em;
     width:100%;
     max-width:none;
     text-wrap:pretty;
@@ -612,4 +612,14 @@
   .benefits .benefits__upper {grid-template-rows:minmax(0,65fr) minmax(0,35fr);}
   .benefits .benefits__card {--card-gap:10px;--card-y:16px;}
   .benefits .benefits__intro {top:39%;font-size:13px;}
+}
+
+.benefits__description-mobile {display:none;}
+@media (min-width:375px) and (max-width:767px) {
+  .benefits__description-original {display:none;}
+  .benefits__description-mobile {display:block;}
+  .benefits__description-mobile > span {display:block;}
+}
+@media (max-width:374px) {
+  .benefits .benefits__card p {text-wrap:balance;}
 }

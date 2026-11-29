@@ -33,6 +33,118 @@ const copy = {
     cards: [['Horario flexible', 'Elige un horario cómodo para aprender polaco,\ncompatible con tu trabajo y tu vida personal.'], ['Programa moderno', 'Aprende polaco cotidiano con temas actuales,\nejercicios prácticos y situaciones de la vida real.'], ['Elige tu formato', 'Estudia en línea, en la escuela o individualmente,\na tu ritmo y según tus objetivos.'], ['Ubicación conveniente', 'Aprende polaco en Łódź, en ul. Łagiewnicka 54/56,\ncon fácil acceso en transporte público.']],
   },
 };
+const mobileDescriptionLines = {
+  "UA": [
+    [
+      "Обирай зручний час для вивчення",
+      "польської, поєднуючи заняття з",
+      "роботою та особистим життям."
+    ],
+    [
+      "Вивчай живу польську через",
+      "актуальні теми, практичні завдання",
+      "та повсякденні ситуації."
+    ],
+    [
+      "Навчайся онлайн, у школі або",
+      "індивідуально — відповідно до",
+      "твоїх цілей та ритму життя."
+    ],
+    [
+      "Навчайся у Лодзі на ul. Łagiewnicka",
+      "54/56 — сюди легко дістатися",
+      "громадським транспортом."
+    ]
+  ],
+  "RU": [
+    [
+      "Выбирай удобное время для изучения",
+      "польского, совмещая занятия",
+      "с работой и личной жизнью."
+    ],
+    [
+      "Изучай живой польский через",
+      "актуальные темы, практические",
+      "задания и повседневные ситуации."
+    ],
+    [
+      "Учись онлайн, в школе или",
+      "индивидуально — в формате под",
+      "твои цели и ритм жизни."
+    ],
+    [
+      "Учись в Лодзи по адресу",
+      "ul. Łagiewnicka 54/56 — сюда легко",
+      "добраться общественным транспортом."
+    ]
+  ],
+  "EN": [
+    [
+      "Choose a convenient time to learn",
+      "Polish, with lessons that fit your",
+      "work and personal life."
+    ],
+    [
+      "Learn everyday Polish through",
+      "relevant topics, practical exercises",
+      "and situations from real life."
+    ],
+    [
+      "Study online, at school or in",
+      "one-to-one lessons — in a format",
+      "that suits your goals and lifestyle."
+    ],
+    [
+      "Join us in Łódź at ul. Łagiewnicka",
+      "54/56, with easy access to the",
+      "school by public transport."
+    ]
+  ],
+  "PL": [
+    [
+      "Wybierz dogodny dla siebie czas",
+      "na naukę polskiego, łącząc zajęcia",
+      "z pracą i swoim życiem prywatnym."
+    ],
+    [
+      "Ucz się żywego polskiego poprzez",
+      "aktualne tematy, praktyczne zadania",
+      "i codzienne sytuacje."
+    ],
+    [
+      "Ucz się online, w szkole lub",
+      "indywidualnie — w formie dopasowanej",
+      "do Twoich celów i rytmu życia."
+    ],
+    [
+      "Ucz się w Łodzi przy ul. Łagiewnickiej",
+      "54/56, z łatwym dojazdem do szkoły",
+      "komunikacją miejską."
+    ]
+  ],
+  "SP": [
+    [
+      "Elige un horario cómodo para",
+      "aprender polaco, compatible con",
+      "tu trabajo y tu vida personal."
+    ],
+    [
+      "Aprende polaco cotidiano con temas",
+      "actuales, ejercicios prácticos",
+      "y situaciones de la vida real."
+    ],
+    [
+      "Estudia en línea, en la escuela",
+      "o individualmente, a tu ritmo",
+      "y según tus objetivos."
+    ],
+    [
+      "Aprende polaco en Łódź, en",
+      "ul. Łagiewnicka 54/56, con fácil",
+      "acceso en transporte público."
+    ]
+  ]
+};
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const ease = t => t * t * (3 - 2 * t);
 const number = i => String(i + 1).padStart(2, '0');
@@ -122,7 +234,7 @@ export default function Benefits({ language = 'UA' }) {
                     <div className="benefits__card-number">{number(i)}</div>
                     <div className="benefits__card-line" aria-hidden="true" />
                     <h3>{title}</h3>
-                    <p>{description.split('\n')[0]}<br className="benefits__description-break" />{' '}{description.split('\n')[1]}</p>
+                    <p><span className="benefits__description-original">{description.split('\n')[0]}<br className="benefits__description-break" />{' '}{description.split('\n')[1]}</span><span className="benefits__description-mobile">{(mobileDescriptionLines[language] ?? mobileDescriptionLines.UA)[i].map((line,j)=><span key={j}>{line}{j<2?' ':''}</span>)}</span></p>
                   </article>
                 ))}
               </div>
