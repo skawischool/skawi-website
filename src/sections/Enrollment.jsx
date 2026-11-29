@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './Enrollment.css';
 
 const copy = {
@@ -31,6 +31,22 @@ const copy = {
 export default function Enrollment({language='UA'}){
  const [title,quote,steps]=copy[language]??copy.UA;
  const root=useRef(null);
+ const [activeTouch,setActiveTouch]=useState(null);
+ const touchStart=useRef(null);
+ const startTouch=(event,i)=>{
+  if(event.pointerType!=='touch' && event.pointerType!=='pen'){touchStart.current=null;return;}
+  touchStart.current={id:event.pointerId,i,x:event.clientX,y:event.clientY};
+ };
+ const moveTouch=event=>{
+  const start=touchStart.current;
+  if(start && start.id===event.pointerId && Math.hypot(event.clientX-start.x,event.clientY-start.y)>10)touchStart.current=null;
+ };
+ const endTouch=(event,i)=>{
+  const start=touchStart.current;
+  touchStart.current=null;
+  if(!start || start.id!==event.pointerId || start.i!==i || Math.hypot(event.clientX-start.x,event.clientY-start.y)>10)return;
+  setActiveTouch(previous=>previous===i?null:i);
+ };
  useEffect(()=>{
   const section=root.current;
   if(!section||!('IntersectionObserver' in window))return;
@@ -58,7 +74,7 @@ export default function Enrollment({language='UA'}){
  return <section className="enrollment" id="enrollment" ref={root} aria-labelledby="enrollment-heading">
   <div className="enrollment__topline"><h2 id="enrollment-heading">{title}</h2><span>{quote}</span></div>
   <ol className="enrollment__grid">
-   {steps.map(([name,heading,description],i)=><li className="enrollment__card" key={i} style={{'--step':i}}>
+   {steps.map(([name,heading,description],i)=><li className="enrollment__card" key={i} style={{'--step':i}} data-touch-active={activeTouch===i ? "true" : undefined} onPointerDown={event=>startTouch(event,i)} onPointerMove={moveTouch} onPointerCancel={()=>{touchStart.current=null;}} onPointerUp={event=>endTouch(event,i)}>
     <div className="enrollment__surface"><div className="enrollment__face"><div className="enrollment__card-head"><span>{String(i+1).padStart(2,'0')}</span><h3>{name}</h3></div>
     <div className="enrollment__line" aria-hidden="true"/>
     <div className="enrollment__content"><p className="enrollment__lead">{heading}</p><p className="enrollment__description">{description}</p></div></div>

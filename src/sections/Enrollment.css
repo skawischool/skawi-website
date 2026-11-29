@@ -448,3 +448,17 @@
     text-wrap:balance;
   }
 }
+
+/* Touch activation reuses the desktop accent wipe without interfering with scroll. */
+.enrollment__card[data-touch-active="true"] .enrollment__face--accent {
+  clip-path: inset(0);
+}
+@media (any-pointer:coarse) {
+  .enrollment__card {touch-action:pan-y;}
+}
+@media (hover:none), (pointer:coarse) {
+  .enrollment__card {--accent-mask:inset(0 0 100% 0);}
+}
+@media (prefers-reduced-motion:reduce) {
+  .enrollment__card[data-touch-active="true"] .enrollment__face--accent {clip-path:inset(0);transition:none;}
+}
