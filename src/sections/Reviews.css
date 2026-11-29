@@ -353,3 +353,24 @@
 .reviews__topline {
   color: #A2E1CD;
 }
+
+/* Match the centered introductions of the other mobile sections. */
+@media (max-width:767px) {
+  .reviews {padding-top:40px;}
+  .reviews .reviews__topline {
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    gap:16px;
+    margin-inline:var(--page-gutter,20px);
+    text-align:center;
+    font:400 12px/1.1 Inter;
+    letter-spacing:.7px;
+  }
+  .reviews .reviews__topline h2,
+  .reviews .reviews__topline span {
+    text-align:center;
+    max-width:100%;
+    text-wrap:balance;
+  }
+}
