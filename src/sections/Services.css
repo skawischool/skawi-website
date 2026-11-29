@@ -202,13 +202,14 @@
   list-style: none;
   margin: 52px 0 0;
   padding: 0;
-  width: 476px;
+  width: 100%;
   max-width: 100%;
 }
 
 .services__benefits li {
   position: relative;
-  padding-left: 18px;
+  padding-left: 0;
+  text-align: center;
   color: #eaf4f0;
   font-family: "Inter";
   font-size: 20px;
@@ -218,16 +219,7 @@
   white-space: nowrap;
 }
 
-.services__benefits li::before {
-  content: '';
-  position: absolute;
-  top: 8px;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #a2e1cd;
-}
+
 
 .services__pagination {
   position: absolute;
@@ -436,11 +428,7 @@
     line-height: 1.35;
     white-space: normal;
   }
-  .services__benefits li::before {
-    top: 5px;
-    width: 6px;
-    height: 6px;
-  }
+  
   .services__nav {
     top: auto;
     bottom: 95px;
