@@ -56,7 +56,9 @@
   padding: 40px;
   background: #EAF4F0;
   color: #023536;
-  box-shadow: 0 12px 40px rgba(0,55,53,.08);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
   --plan-hover: #023536;
@@ -66,7 +68,6 @@
 .pricing__card--dark {
   background: #023536;
   color: #EAF4F0;
-  box-shadow: none;
   z-index: 2;
   --plan-hover: #EAF4F0;
   --plan-hover-text: #023536;

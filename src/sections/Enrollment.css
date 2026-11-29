@@ -83,6 +83,7 @@
 
 .enrollment__card {
   background: transparent;
+  filter: drop-shadow(0 8px 12px rgba(2, 53, 54, 0.06)) drop-shadow(0 2px 3px rgba(2, 53, 54, 0.03));
 }
 
 .enrollment__surface {
