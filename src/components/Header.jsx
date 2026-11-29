@@ -163,6 +163,21 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
     ? <span className="hero-header__unavailable" aria-disabled="true" title={copy.soon}>{label}<small>{copy.soon}</small></span>
     : <a href={href} onClick={e=>go(e,href)}>{label}{child&&<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" stroke="currentColor" strokeWidth="1.2"/></svg>}</a>;
 
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    const hero = header?.closest('.hero');
+    if (!header || !hero) return;
+    const sync = () => {
+      const a = header.getBoundingClientRect(), b = hero.getBoundingClientRect();
+      header.style.setProperty('--mobile-menu-width', b.width + 'px');
+      header.style.setProperty('--mobile-menu-inset', Math.max(0,b.right-a.right) + 'px');
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(hero);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
   const labelRef = useRef(null);
   const arrowRef = useRef(null);
 
@@ -210,9 +225,6 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
         </div>)}
         <div className="hero-header__direct">{navLink('#pricing',copy.nav[3])}</div>
         <div className="hero-header__direct">{navLink('#contacts',copy.nav[4])}</div>
-        <a className="hero-header__menu-cta" href="#pricing" onClick={e=>go(e,'#pricing')}>
-          <span>{copy.cta}</span><span className="hero-header__menu-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14 14 4M5 4h9v9" stroke="currentColor" strokeWidth="1.6"/></svg></span>
-        </a>
       </nav>
       <LanguageSwitcher active={language} onChange={onLanguageChange} />
       <a className="hero-header__cta" href="#pricing" ref={ctaRef} onClick={e=>go(e,"#pricing")}>
