@@ -203,7 +203,7 @@ export default function Header({ language = 'UA', onLanguageChange, onSectionNav
         <div className="hero-header__direct">{navLink('#contacts',copy.nav[4])}</div>
       </nav>
       <LanguageSwitcher active={language} onChange={onLanguageChange} />
-      <a className="hero-header__cta" href="#enrollment" ref={ctaRef} onClick={e=>go(e,"#enrollment")}>
+      <a className="hero-header__cta" href="#pricing" ref={ctaRef} onClick={e=>go(e,"#pricing")}>
         <span className="hero-header__cta-label" ref={labelRef}>{copy.cta}</span>
         <span className="hero-header__arrow" aria-hidden="true" ref={arrowRef}>
           <img className="hero-header__arrow-default" src={`${import.meta.env.BASE_URL}icons/cta-arrow.svg`} width="36" height="36" alt="" />
