@@ -4,7 +4,7 @@
   isolation: isolate;
   box-sizing: border-box;
   min-height: 1002px;
-  padding: 40px 40px 60px;
+  padding: 40px 40px 90px;
   background: #F6FFFC;
   color: #023536;
   font-family: Inter;
@@ -583,7 +583,7 @@
 .pricing .pricing__price-block {margin-top:55px;display:flex;flex-direction:column;gap:8px;}
 .pricing .pricing__price-label {margin:0;font:400 14px/1.4 Inter;}
 .pricing .pricing__price {margin:0;}
-.pricing .pricing__note {position:relative;margin:150px auto 0;max-width:1400px;text-align:center;color:#EAF4F0;font:400 16px/1.5 Inter;text-wrap:pretty;}
+.pricing .pricing__note {position:relative;margin:120px auto 0;max-width:1400px;text-align:center;color:#EAF4F0;font:400 16px/1.5 Inter;text-wrap:pretty;}
 .pricing .pricing__note p {margin:0;font:inherit;font-weight:400;}
 @media (max-width:950px) {
   .pricing .pricing__grid {margin-top:30px;}
