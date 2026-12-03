@@ -21,7 +21,7 @@ const headerTranslations = {
       "Як почати навчання",
       "Тест на рівень мови",
       "Наші переваги",
-      "Наші нагороди",
+      "Наші досягнення",
       "Відгуки"
     ],
     "cta": "ПОЧАТИ НАВЧАННЯ",
@@ -45,7 +45,7 @@ const headerTranslations = {
       "Jak zacząć naukę",
       "Test poziomujący",
       "Nasze zalety",
-      "Nasze nagrody",
+      "Nasze osiągnięcia",
       "Opinie"
     ],
     "cta": "ROZPOCZNIJ NAUKĘ",
@@ -69,7 +69,7 @@ const headerTranslations = {
       "How to start learning",
       "Language level test",
       "Our benefits",
-      "Our awards",
+      "Our achievements",
       "Reviews"
     ],
     "cta": "START LEARNING",
@@ -93,7 +93,7 @@ const headerTranslations = {
       "Cómo empezar",
       "Prueba de nivel",
       "Nuestras ventajas",
-      "Nuestros premios",
+      "Nuestros logros",
       "Opiniones"
     ],
     "cta": "EMPEZAR A APRENDER",
@@ -117,7 +117,7 @@ const headerTranslations = {
       "Как начать обучение",
       "Тест на уровень языка",
       "Наши преимущества",
-      "Наши награды",
+      "Наши достижения",
       "Отзывы"
     ],
     "cta": "НАЧАТЬ ОБУЧЕНИЕ",
