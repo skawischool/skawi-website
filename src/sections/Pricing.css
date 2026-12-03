@@ -593,3 +593,15 @@
   .pricing .pricing__price-label {font-size:12px;}
   .pricing .pricing__note {margin-top:40px;font:400 13px/1.5 Inter;}
 }
+
+/* The existing stacked layout needs the same readable translated labels. */
+@media (min-width:768px) and (max-width:1550px) {
+  .pricing .pricing__head {flex-wrap:wrap;}
+  .pricing .pricing__head h3 {white-space:normal;overflow-wrap:break-word;}
+  .pricing .pricing__price {font-size:clamp(36px,3.6vw,48px);}
+  .pricing .pricing__note {margin-top:80px;}
+}
+@media (max-width:767px) {
+  .pricing .pricing__price {font-size:clamp(28px,8.5vw,36px);}
+  .pricing .pricing__head h3 {white-space:normal;overflow-wrap:break-word;}
+}

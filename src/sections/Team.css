@@ -535,3 +535,26 @@
   .team .team__quotation {margin-top:22px;}
   .team .team__quotation figcaption {margin-top:8px;}
 }
+
+/* Preserve the two-tone portrait composition on short laptop/tablet screens. */
+@media (min-width:768px) and (max-height:850px) {
+  .team {--team-photo-width:clamp(220px,32vw,340px);--team-copy-width:clamp(280px,38vw,442px);--team-copy-gap:clamp(32px,5vw,80px);}
+  .team .team__topline {top:clamp(24px,4.5vh,40px);}
+  .team .team__photo {top:15%;height:68%;}
+  .team .team__details {top:17%; }
+  .team .team__details h2 {font-size:clamp(28px,3vw,42px);}
+  .team .team__role {margin-top:12px;white-space:normal;}
+  .team .team__description {margin-top:18px;font-size:clamp(15px,1.4vw,18px);line-height:1.35;min-height:0;}
+  .team .team__quotation {top:59%;}
+  .team .team__quotation blockquote {font-size:clamp(14px,1.3vw,18px);min-height:0;}
+  .team .team__quotation figcaption {margin-top:10px;font-size:13px;}
+  .team .team__controls {bottom:4%;}
+}
+@media (min-width:768px) and (max-height:650px) {
+  .team {height:max(100svh,700px);}
+  .team-scroll {height:calc(max(100svh,700px) + 180svh);}
+}
+@media (max-width:374px) {
+  .team {height:max(100svh,780px);}
+  .team-scroll {height:calc(max(100svh,780px) + 180svh);}
+}

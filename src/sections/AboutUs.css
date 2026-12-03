@@ -312,3 +312,15 @@
     font-size: 16px;
   }
 }
+
+/* Use natural text flow inside the glass on compact screens. */
+@media (min-width:801px) and (max-height:850px), (min-width:481px) and (max-width:800px) {
+  .about-us .about-us__panel {width:min(910px,calc(100% - 2 * var(--page-gutter)));flex:0 1 910px;height:auto;min-height:0;max-height:calc(100% - 32px);padding:clamp(24px,5vh,48px) 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3vh,28px);overflow:auto;}
+  .about-us .about-us__eyebrow,.about-us .about-us__title,.about-us .about-us__signature,.about-us .about-us__body {position:static;transform:none;margin:0;max-width:100%;min-height:0;}
+  .about-us .about-us__title {font-size:clamp(28px,4.5vh,36px);width:min(560px,100%);text-wrap:balance;}
+  .about-us .about-us__body {font-size:clamp(16px,2.5vh,20px);line-height:1.5;width:min(626px,100%);}
+}
+@media (max-width:480px) and (max-height:650px) {
+  .about-us .about-us__panel {max-height:calc(100% - 24px);padding:24px 16px;overflow:auto;}
+  .about-us .about-us__body {margin-top:18px;line-height:1.45;}
+}

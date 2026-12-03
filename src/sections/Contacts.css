@@ -266,3 +266,13 @@
   .contacts .contacts__content h2 {font-size:clamp(24px,6.6vw,28px);}
 }
 
+
+/* Long official school name must not collide with absolutely positioned links. */
+@media (min-width:901px) and (max-width:1550px) {
+  .contacts {min-height:820px;}
+  .contacts .contacts__content {width:calc(50% - 24px);}
+  .contacts .contacts__content h2 {font-size:clamp(30px,3vw,42px);}
+  .contacts .contacts__details {position:static;transform:none;margin:clamp(42px,5vw,76px) 0 0;max-width:100%;width:min(510px,100%);}
+  .contacts .contacts__link {min-height:76px;padding:12px 20px;}
+  .contacts .contacts__quote {max-width:48%;white-space:normal;text-wrap:balance;}
+}

@@ -616,3 +616,26 @@
   .services .services__deck {height:calc(100% - 250px);}
   .services .services__benefits {margin-top:28px;gap:12px;}
 }
+
+/* Keep long localized service text within the central area. */
+@media (min-width:1101px) and (max-width:1550px) {
+  .services .services__nav-item {white-space:normal;line-height:1.25;font-size:14px;}
+  .services .services__benefits li {white-space:normal;line-height:1.35;}
+  .services .services__title {font-size:clamp(30px,min(3.2vw,5.5vh),48px);}
+  .services .services__description {font-size:clamp(16px,1.4vw,18px);}
+}
+@media (min-width:1101px) and (max-width:1550px) and (max-height:780px) {
+  .services .services__deck {height:calc(100% - 160px);}
+  .services .services__card-inner {top:50%;}
+  .services .services__benefits {margin-top:28px;gap:12px;}
+  .services .services__quote,.services .services__eyebrow {top:30px;}
+  .services .services__pagination {bottom:4%;}
+}
+@media (min-width:768px) and (max-width:1100px) {
+  .services-scroll {height:calc(max(780px,100svh) + 270vh);}
+  .services .services__deck {top:90px;height:calc(100% - 340px);transform:translateX(-50%);}
+  .services .services__card-inner {top:50%;}
+  .services .services__title,.services .services__benefits li,.services .services__nav-item {white-space:normal;}
+  .services .services__benefits {margin-top:28px;gap:12px;}
+  .services .services__nav {bottom:100px;}
+}

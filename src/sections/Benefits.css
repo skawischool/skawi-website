@@ -623,3 +623,34 @@
 @media (max-width:374px) {
   .benefits .benefits__card p {text-wrap:balance;}
 }
+
+/* Compact desktop and tablet: reserve actual space for the heading rather
+   than letting a percentage-positioned glass panel cover its second line. */
+@media (min-width:801px) and (max-width:1550px), (min-width:801px) and (max-height:850px) {
+  .benefits .benefits__left {display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(16px,2.4vh,24px);padding:clamp(24px,5vh,48px) 9.862% clamp(20px,5vh,44px);}
+  .benefits .benefits__heading {position:relative;inset:auto;font-size:clamp(24px,min(2.7vw,4.6vh),40px);line-height:1.12;text-wrap:balance;}
+  .benefits .benefits__deck {position:relative;inset:auto;width:100%;height:auto;min-height:0;transform:none;}
+  .benefits .benefits__card {--card-x:clamp(20px,4vw,58px);--card-y:clamp(20px,5vh,44px);--card-gap:clamp(12px,2.4vh,22px);}
+  .benefits .benefits__card h3 {font-size:clamp(20px,min(2.1vw,3.8vh),30px);line-height:1.15;}
+  .benefits .benefits__card p {font-size:clamp(14px,min(1.45vw,2.6vh),20px);line-height:1.4;}
+  .benefits .benefits__card-line {right:var(--card-x);width:35%;}
+  .benefits .benefits__quote {top:clamp(24px,5vh,48px);left:6%;right:6%;white-space:normal;flex-wrap:wrap;justify-content:flex-end;text-align:right;font-size:clamp(12px,1.05vw,16px);}
+  .benefits .benefits__intro {left:15%;width:70%;top:50%;transform:translateY(-35%);font-size:clamp(15px,1.4vw,18px);}
+  .benefits .benefits__motto {max-width:48%;text-align:right;font-size:clamp(22px,2.2vw,32px);}
+}
+@media (min-width:768px) and (max-width:800px) {
+  .benefits .benefits__heading {font-size:30px;text-align:center;top:24px;}
+  .benefits .benefits__deck {top:90px;height:calc(100% - 112px);}
+  .benefits .benefits__quote {left:6%;right:6%;white-space:normal;justify-content:center;text-align:center;}
+  .benefits .benefits__intro {text-align:center;top:40%;}
+}
+@media (min-width:801px) and (max-height:600px) {
+  .benefits {height:max(100svh,640px);}
+  .benefits-scroll {height:calc(max(100svh,640px) + 290svh);}
+}
+@media (max-width:767px) and (max-height:700px) {
+  .benefits {height:max(100svh,700px);}
+  .benefits-scroll {height:calc(max(100svh,700px) + 280svh);}
+  .benefits .benefits__heading {top:32px;}
+  .benefits .benefits__deck {top:25%;height:68%;}
+}

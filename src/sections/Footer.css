@@ -74,3 +74,10 @@
 @media (max-width:767px) {
   .footer .footer__rights {display:block;margin-top:4px;}
 }
+
+@media (min-width:801px) and (max-width:1550px) {
+  .footer .footer__bottom {flex-wrap:wrap;align-items:flex-start;}
+  .footer .footer__bottom p {min-width:0;overflow-wrap:break-word;}
+  .footer .footer__legal {flex-wrap:wrap;}
+  .footer .footer__wordmark {top:0;}
+}
