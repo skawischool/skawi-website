@@ -3,25 +3,25 @@ import './Pricing.css';
 
 const copy={
  UA:['Обери свій формат навчання','«Твій темп. Твій формат. Твій результат»','Що входить:','Записатися на заняття','год',[
- ['Комплексний','Рівень A1–B2','Польська для щоденного життя.',['Мінігрупи до 4–9 осіб','Живе спілкування','Інтерактивні завдання','Поступове зростання рівня']],
- ['Екзаменаційний','Рівень A1–B2','Вільно спілкуйся польською без бар’єрів.',['Повний супровід','Розбір формату іспитів','Мінігрупи до 4–6 осіб','Практика типових завдань']],
- ['Персональний','Індивідуально','Індивідуальне навчання у твоєму темпі.',['Аналіз твого прогресу','Практика з викладачем','Постійний зворотний зв’язок','Індивідуальна програма']]]],
+ ['Комплексний','Рівень A1–B2','Польська для щоденного життя.',['Навчання в групах по 5–9 осіб','Практика живого спілкування','Інтерактивні та творчі завдання','Послідовне опанування мовних рівнів']],
+ ['Екзаменаційний','Рівень A1–B2','Вільно спілкуйся польською без бар’єрів.',['Повний екзаменаційний супровід','Підготовка до всіх частин іспиту','Надаємо навчальні матеріали','Практика екзаменаційних завдань']],
+ ['Персональний','Індивідуально','Індивідуальне навчання у твоєму темпі.',['Регулярний аналіз прогресу','Гнучкий графік занять','Постійний зв’язок із викладачем','Персональна програма навчання']]]],
  RU:['Выбери свой формат обучения','«Твой темп. Твой формат. Твой результат»','Что входит:','Записаться на занятия','ч',[
- ['Комплексный','Уровень A1–B2','Польский для повседневной жизни.',['Мини-группы 4–9 человек','Живое общение','Интерактивные задания','Постепенное повышение уровня']],
- ['Экзаменационный','Уровень A1–B2','Свободно общайся на польском без барьеров.',['Полное сопровождение','Разбор формата экзаменов','Мини-группы 4–6 человек','Практика типовых заданий']],
- ['Персональный','Индивидуально','Индивидуальное обучение в твоём темпе.',['Анализ твоего прогресса','Практика с преподавателем','Постоянная обратная связь','Индивидуальная программа']]]],
+ ['Комплексный','Уровень A1–B2','Польский для повседневной жизни.',['Обучение в группах по 5–9 человек','Практика живого общения','Интерактивные и творческие задания','Последовательное освоение языковых уровней']],
+ ['Экзаменационный','Уровень A1–B2','Свободно общайся на польском без барьеров.',['Полное экзаменационное сопровождение','Подготовка ко всем частям экзамена','Предоставляем учебные материалы','Практика экзаменационных заданий']],
+ ['Персональный','Индивидуально','Индивидуальное обучение в твоём темпе.',['Регулярный анализ прогресса','Гибкий график занятий','Постоянная связь с преподавателем','Персональная программа обучения']]]],
  EN:['Choose your learning format','“Your pace. Your format. Your result”','What’s included:','Book a lesson','h',[
- ['Comprehensive','Level A1–B2','Polish for everyday life.',['Small groups of 4–9','Real conversations','Interactive exercises','Gradual level progression']],
- ['Exam preparation','Level A1–B2','Speak Polish freely without barriers.',['Full support','Exam format review','Small groups of 4–6','Practice with typical tasks']],
- ['Personal','Individual','Individual learning at your own pace.',['Progress analysis','Practice with a teacher','Continuous feedback','Personalised programme']]]],
+ ['Comprehensive','Level A1–B2','Polish for everyday life.',['Learning in groups of 5–9 people','Real conversation practice','Interactive and creative tasks','Step-by-step progression through language levels']],
+ ['Exam preparation','Level A1–B2','Speak Polish freely without barriers.',['Full exam support','Preparation for all parts of the exam','Learning materials provided','Exam task practice']],
+ ['Personal','Individual','Individual learning at your own pace.',['Regular progress analysis','Flexible lesson schedule','Ongoing contact with your teacher','Personalised learning programme']]]],
  PL:['Wybierz swój format nauki','„Twoje tempo. Twój format. Twój wynik”','Co obejmuje:','Zapisz się na zajęcia','godz.',[
- ['Kompleksowy','Poziom A1–B2','Polski w codziennym życiu.',['Małe grupy 4–9 osób','Żywa komunikacja','Interaktywne zadania','Stopniowy rozwój poziomu']],
- ['Egzaminacyjny','Poziom A1–B2','Rozmawiaj po polsku swobodnie, bez barier.',['Pełne wsparcie','Omówienie formatu egzaminów','Małe grupy 4–6 osób','Ćwiczenie typowych zadań']],
- ['Personalny','Indywidualnie','Indywidualna nauka w Twoim tempie.',['Analiza postępów','Praktyka z lektorem','Stała informacja zwrotna','Indywidualny program']]]],
+ ['Kompleksowy','Poziom A1–B2','Polski w codziennym życiu.',['Nauka w grupach 5–9-osobowych','Praktyka żywej komunikacji','Zadania interaktywne i kreatywne','Stopniowe opanowywanie poziomów językowych']],
+ ['Egzaminacyjny','Poziom A1–B2','Rozmawiaj po polsku swobodnie, bez barier.',['Pełne wsparcie egzaminacyjne','Przygotowanie do wszystkich części egzaminu','Zapewniamy materiały dydaktyczne','Ćwiczenie zadań egzaminacyjnych']],
+ ['Personalny','Indywidualnie','Indywidualna nauka w Twoim tempie.',['Regularna analiza postępów','Elastyczny harmonogram zajęć','Stały kontakt z lektorem','Indywidualny program nauki']]]],
  SP:['Elige tu formato de aprendizaje','«Tu ritmo. Tu formato. Tu resultado»','Qué incluye:','Inscríbete en las clases','h',[
- ['Integral','Nivel A1–B2','Polaco para la vida cotidiana.',['Grupos pequeños de 4–9 personas','Conversación real','Ejercicios interactivos','Progreso gradual de nivel']],
- ['Preparación de examen','Nivel A1–B2','Habla polaco libremente y sin barreras.',['Acompañamiento completo','Análisis del formato de los exámenes','Grupos pequeños de 4–6 personas','Práctica de tareas típicas']],
- ['Personal','Individual','Aprendizaje individual a tu ritmo.',['Análisis de tu progreso','Práctica con el profesor','Comentarios continuos','Programa individual']]]]
+ ['Integral','Nivel A1–B2','Polaco para la vida cotidiana.',['Aprendizaje en grupos de 5–9 personas','Práctica de conversación real','Actividades interactivas y creativas','Dominio progresivo de los niveles del idioma']],
+ ['Preparación de examen','Nivel A1–B2','Habla polaco libremente y sin barreras.',['Apoyo integral para el examen','Preparación para todas las partes del examen','Proporcionamos materiales didácticos','Práctica de ejercicios de examen']],
+ ['Personal','Individual','Aprendizaje individual a tu ritmo.',['Análisis periódico del progreso','Horario flexible de clases','Contacto continuo con el profesor','Programa de aprendizaje personalizado']]]]
 };
 function PlanButton({dark,label,onApply}){
  const ref=useRef(null),textRef=useRef(null),arrow=useRef(null);
@@ -94,7 +94,7 @@ export default function Pricing({language='UA',onApply}){
     <div className="pricing__card-content">
      <div className="pricing__head"><h3>{name}</h3><span>{level}</span></div>
      <p className="pricing__description">{description}</p>
-     <p className="pricing__price">{i===0?'1390 zł':i===1?'1500 zł':'75 - 85 zł/'+hour}</p>
+     <p className="pricing__price">{i<2?`${({UA:'Від',RU:'От',EN:'From',PL:'Od',SP:'Desde'}[language]??'Від')} ${i===0?40:45} zł/${hour}`:`75–85 zł/${hour}`}</p>
      <div className="pricing__line" aria-hidden="true"/>
      <div className="pricing__features"><p>{includes}</p><ul>{features.map(feature=><li key={feature}>{feature}</li>)}</ul></div>
      <PlanButton dark={i===1} label={cta} onApply={()=>onApply?.(i)}/>
