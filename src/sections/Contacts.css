@@ -131,7 +131,7 @@
   }
   .contacts__details {
     position: absolute;
-    top: calc(50% + 40px);
+    top: calc(50% + 70px);
     left: calc(40px + clamp(0px, 3.75vw, 72px));
     width: calc(50% - 140px);
     transform: translateY(-50%);
