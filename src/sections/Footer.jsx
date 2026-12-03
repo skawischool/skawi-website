@@ -94,7 +94,7 @@ export default function Footer({language='UA', inert=false, onModalChange}) {
   </div>
   <div className="footer__wordmark" aria-hidden="true">SKAWI</div>
   <div className="footer__bottom">
-   <p>© 2022–2026 SKAWI Premium Szkoła językowa. <span className="footer__rights">{rights}</span></p>
+   <p>© 2022–2026 Skawi Szkoła języka polskiego dla cudzoziemców. <span className="footer__rights">{rights}</span></p>
    <div className="footer__legal"><button type="button" onClick={e=>openLegal('privacy',e)}>{privacy}</button><button type="button" onClick={e=>openLegal('data',e)}>{data}</button></div>
   </div>
  </footer>{legal && <LegalModal kind={legal} language={language} title={legal==='privacy'?privacy:data} onClose={closeLegal} onModalChange={onModalChange} />}</>;
