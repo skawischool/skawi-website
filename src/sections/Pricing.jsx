@@ -139,8 +139,7 @@ export default function Pricing({language='UA',onApply}){
    </article>)}
   </div>
   <div className="pricing__note">
-   <p>{note}</p>
-   <p>{contact}</p>
+   <p>{note} {contact}</p>
   </div>
  </section>;
 }

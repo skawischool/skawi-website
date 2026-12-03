@@ -579,19 +579,17 @@
 }
 
 /* Hourly prices: equal information hierarchy across all three plans. */
-.pricing .pricing__grid {margin-top:70.6px;}
+.pricing .pricing__grid {margin-top:40.6px;}
 .pricing .pricing__price-block {margin-top:55px;display:flex;flex-direction:column;gap:8px;}
 .pricing .pricing__price-label {margin:0;font:400 14px/1.4 Inter;}
 .pricing .pricing__price {margin:0;}
-.pricing .pricing__note {position:relative;margin:60px auto 0;max-width:1000px;text-align:center;color:#EAF4F0;font:400 18px/1.5 Inter;text-wrap:pretty;}
-.pricing .pricing__note p {margin:0;}
-.pricing .pricing__note p+p {margin-top:16px;}
+.pricing .pricing__note {position:relative;margin:60px auto 0;max-width:1000px;text-align:center;color:#EAF4F0;font:400 16px/1.5 Inter;text-wrap:pretty;}
+.pricing .pricing__note p {margin:0;font:inherit;font-weight:400;}
 @media (max-width:950px) {
   .pricing .pricing__grid {margin-top:30px;}
   .pricing .pricing__price-block {margin-top:35px;}
 }
 @media (max-width:767px) {
   .pricing .pricing__price-label {font-size:12px;}
-  .pricing .pricing__note {margin-top:40px;font:400 14px/1.5 Inter;}
-  .pricing .pricing__note p+p {margin-top:12px;}
+  .pricing .pricing__note {margin-top:40px;font:400 13px/1.5 Inter;}
 }
