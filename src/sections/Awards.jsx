@@ -9,9 +9,9 @@ const copy = {
   SP: ['Nuestros logros', '«Detrás de cada logro hay una historia»', 'Filosofía SKAWI'],
 };
 const photos = [
-  ['one',550,414], ['two',394,298], ['three',378,285],
-  ['four',473,375], ['five',488,355], ['six',361,285],
-  ['seven',637,477], ['eight',358,285], ['nine',439,330],
+  ['three',378,285], ['six',361,285], ['nine',439,330],
+  ['one',550,414], ['two',394,298], ['four',473,375],
+  ['five',488,355], ['seven',637,477], ['eight',358,285],
   ['ten',539,477], ['eleven',416,406],
 ];
 const count = photos.length;
