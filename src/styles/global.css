@@ -326,3 +326,74 @@ main > .pricing {
   }
   .pricing .pricing__cta {font-size:clamp(10px,3.2vw,12px);}
 }
+
+/* Locale-safe layout: retain the approved full-size composition while
+   reserving space for longer translations at narrower breakpoints. */
+@media (min-width:768px) and (max-width:1550px) {
+  .hero .hero__heading {left:clamp(40px,25.2vw,484px);right:var(--page-gutter);width:auto;max-width:none;}
+  .hero .hero__heading h1 {font-size:clamp(48px,6.6vw,102px);white-space:normal;overflow-wrap:break-word;}
+  .hero .hero__pretitle {font-size:clamp(32px,3.65vw,56px);}
+  .hero-header .hero-header__cta {font-size:14px;}
+  .hero-header .hero-header__cta-label {min-width:0;white-space:normal;}
+  .enrollment .enrollment__card-head h3 {min-width:0;overflow-wrap:break-word;}
+  .enrollment .enrollment__lead {overflow-wrap:break-word;}
+  .awards .awards__quote {min-width:0;text-align:right;flex-wrap:wrap;justify-content:flex-end;}
+  .awards .awards__heading {white-space:normal;}
+  .level-test-section .level-test__cards {min-width:0;}
+  .level-test-section .level-test__meta {flex-wrap:wrap;}
+  .level-test-section .level-test__card .pricing__cta-label {min-width:0;white-space:normal;}
+  .level-test-section .level-test__card .application__action.pricing__cta {height:auto;}
+}
+@media (min-width:1321px) and (max-width:1690px) {
+  .hero-header .hero-header__nav {gap:clamp(8px,1vw,16px);min-width:0;}
+  .hero-header .hero-header__nav > :is(.hero-header__group,.hero-header__direct) {min-width:0;}
+  .hero-header .hero-header__group-trigger,.hero-header .hero-header__direct > a {font-size:14px;white-space:normal;}
+  .hero-header .language-switcher {gap:6px;flex-shrink:0;}
+  .hero-header .language-switcher__item {gap:6px;}
+  .hero-header .language-switcher__button {font-size:14px;}
+  .hero-header .hero-header__cta {flex-basis:235px;margin-left:16px;font-size:14px;}
+}
+@media (min-width:768px) and (max-width:1000px) {
+  .hero-header .language-switcher {gap:5px;}
+  .hero-header .language-switcher__item {gap:5px;}
+  .hero-header .hero-header__cta {flex-basis:215px;margin-left:12px;}
+  .enrollment .enrollment__grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (min-width:1001px) and (max-width:1550px) {
+  .application:not(.application--success) .application__middle {grid-template-columns:minmax(0,1fr) minmax(0,52%);}
+  .application:not(.application--success) .application__panel {width:52%;}
+  .application .application__intro {min-width:0;}
+  .application .application__intro h2 {font-size:clamp(32px,3.3vw,48px);overflow-wrap:break-word;}
+  .application .application__intro p {white-space:normal;}
+  .application .application__bottom .application__actions {min-width:0;flex-wrap:wrap;}
+  .application .application__action.pricing__cta {max-width:100%;}
+}
+@media (min-width:768px) and (max-height:850px) {
+  .application.application--success .application__shell {grid-template-rows:auto minmax(min-content,1fr) auto;align-content:normal;gap:24px;padding-block:32px;}
+  .application.application--success .application__top {position:relative;inset:auto;grid-row:1;}
+  .application.application--success .application__middle {grid-row:2;min-height:450px;}
+  .application.application--success .application__panel {min-height:450px;height:auto;max-height:none;}
+  .application.application--success .application__content--3 {min-height:450px;gap:28px;padding:32px;}
+  .application.application--success .application__bottom {grid-row:3;}
+  .level-test-modal {justify-content:flex-start;padding-top:32px;gap:28px;}
+  .level-test-modal .level-test__topline,.level-test-modal .level-test__progress {position:static;width:100%;flex-shrink:0;}
+  .level-test-modal .level-test__question-panel {min-height:0;padding:32px 40px;}
+  .level-test-modal .level-test__question-content {min-height:0;}
+  .level-test-modal .level-test__options {margin-top:32px;gap:24px;}
+  .level-test-modal .level-test__success {min-height:420px;padding:32px;gap:28px;}
+}
+@media (max-width:767px) {
+  .enrollment .enrollment__grid {grid-template-columns:minmax(0,1fr);}
+  .enrollment .enrollment__grid .enrollment__card {grid-column:auto;grid-row:auto;}
+  .gallery-section .gallery__canvas {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .level-test-modal .level-test__score-head {flex-wrap:wrap;}
+  .level-test-modal .level-test__contact {min-width:0;}
+  .level-test-modal .level-test__options .application__option > span:last-child {min-width:0;overflow-wrap:break-word;}
+}
+@media (max-width:374px) {
+  .hero .hero__heading h1 {font-size:clamp(44px,15vw,56px);overflow-wrap:break-word;}
+  .hero .hero__pretitle {font-size:30px;}
+  .application .application__action.pricing__cta .pricing__cta-label,
+  .level-test-modal .level-test__actions .pricing__cta-label,
+  .level-test-section .level-test__card .pricing__cta-label {white-space:normal;overflow-wrap:break-word;}
+}
