@@ -126,7 +126,7 @@ export default function Hero({ revealing = false, language = 'UA', onLanguageCha
     <section className={revealing ? "hero hero--revealing" : "hero hero--waiting"} id="home" aria-labelledby="hero-heading">
       <div className="hero__media" aria-hidden="true">
         <video ref={videoRef} className="hero__video" autoPlay muted loop playsInline preload="auto">
-          <source src={`${import.meta.env.BASE_URL}videos/video-hero.mp4`} type="video/mp4" />
+          <source src={`${import.meta.env.BASE_URL}videos/HeroVideo.mp4`} type="video/mp4" />
         </video>
         <div className="hero__gradient" />
       </div>
