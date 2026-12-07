@@ -148,7 +148,7 @@ const mobileDescriptionLines = {
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const ease = t => t * t * (3 - 2 * t);
 const number = i => String(i + 1).padStart(2, '0');
-const photo = import.meta.env.BASE_URL + 'images/Benefits-Content.webp';
+const photo = import.meta.env.BASE_URL + 'images/Benefits-Content%20v.2.webp';
 
 export default function Benefits({ language = 'UA' }) {
   const data = copy[language] ?? copy.UA;
