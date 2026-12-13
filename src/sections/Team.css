@@ -558,3 +558,20 @@
   .team {height:max(100svh,780px);}
   .team-scroll {height:calc(max(100svh,780px) + 180svh);}
 }
+
+/* Manual teacher carousel on all screen sizes; no pinned page-scroll sequence. */
+.team-scroll {height:auto;}
+.team {position:relative;top:auto;}
+.team .team__viewport {
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  overscroll-behavior-x:contain;
+  touch-action:pan-x pan-y;
+  cursor:grab;
+}
+.team .team__viewport::-webkit-scrollbar {display:none;}
+.team .team__viewport.is-dragging {scroll-snap-type:none;cursor:grabbing;}
+.team .team__track {will-change:auto;}
+.team .team__slide {scroll-snap-align:start;scroll-snap-stop:always;}

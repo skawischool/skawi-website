@@ -76,105 +76,99 @@ const pad = (number) => String(number).padStart(2, '0');
 
 export default function Team({ language = 'UA' }) {
   const copy = translations[language] ?? translations.UA;
-  const rootRef = useRef(null);
-  const stageRef = useRef(null);
-  const trackRef = useRef(null);
+  const viewportRef = useRef(null);
   const activeRef = useRef(0);
   const [active, setActive] = useState(0);
 
-  useEffect(() => {
-    let frame = 0;
-    let previousTime = 0;
-    let currentX = null;
-    let targetX = 0;
-    let startY = 0;
-    let travelY = 1;
-    let slideWidth = 1;
-
-    const measure = () => {
-      const root = rootRef.current;
-      const stage = stageRef.current;
-      if (!root || !stage) return;
-      startY = window.scrollY + root.getBoundingClientRect().top;
-      travelY = Math.max(1, root.offsetHeight - stage.offsetHeight);
-      slideWidth = stage.clientWidth;
-    };
-
-    const paint = (time) => {
-      frame = 0;
-      const track = trackRef.current;
-      if (!track) return;
-      const delta = previousTime ? Math.min(0.05, (time - previousTime) / 1000) : 1 / 60;
-      previousTime = time;
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const factor = reduceMotion ? 1 : 1 - Math.exp(-delta * 12);
-      if (currentX === null) currentX = targetX;
-      else currentX += (targetX - currentX) * factor;
-      if (Math.abs(targetX - currentX) < 0.1) currentX = targetX;
-
-      // All content for each teacher belongs to a separate 100%-wide card.
-      // The full track moves as one unit: no fades or independently moving layers.
-      track.style.transform = 'translate3d(' + currentX.toFixed(2) + 'px, 0, 0)';
-      if (currentX !== targetX) frame = window.requestAnimationFrame(paint);
-      else previousTime = 0;
-    };
-
-    const update = () => {
-      const progress = Math.max(0, Math.min(1, (window.scrollY - startY) / travelY));
-      const position = progress * (teachers.length - 1);
-      const segment = Math.min(teachers.length - 2, Math.floor(position));
-      const raw = position - segment;
-      // Short resting moment at each teacher; faster through the empty middle,
-      // then a gentle stop when the next complete card reaches its Figma position.
-      const t = Math.max(0, Math.min(1, (raw - 0.06) / 0.88));
-      const eased = t * t * (3 - 2 * t);
-      targetX = -(segment + eased) * slideWidth;
-      const nextActive = Math.round(segment + eased);
-      if (nextActive !== activeRef.current) {
-        activeRef.current = nextActive;
-        setActive(nextActive);
-      }
-      if (!frame) frame = window.requestAnimationFrame(paint);
-    };
-
-    const onResize = () => {
-      measure();
-      update();
-    };
-
-    measure();
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', onResize);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', onResize);
-    };
-  }, []);
-
   const goToTeacher = (index) => {
-    const root = rootRef.current;
-    const stage = stageRef.current;
-    if (!root || !stage) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
     const destination = Math.max(0, Math.min(teachers.length - 1, index));
-    const start = window.scrollY + root.getBoundingClientRect().top;
-    const distance = Math.max(0, root.offsetHeight - stage.offsetHeight);
-    window.scrollTo({
-      top: start + distance * destination / (teachers.length - 1),
+    viewport.scrollTo({
+      left: destination * viewport.clientWidth,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
   };
 
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    let drag = null;
+    let frame = 0;
+    let width = viewport.clientWidth;
+    const update = () => {
+      const index = Math.max(0, Math.min(teachers.length - 1, Math.round(viewport.scrollLeft / Math.max(1, viewport.clientWidth))));
+      if (index !== activeRef.current) {
+        activeRef.current = index;
+        setActive(index);
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; update(); });
+    };
+    const resize = () => {
+      if (viewport.clientWidth === width) return;
+      width = viewport.clientWidth;
+      viewport.scrollTo({ left: activeRef.current * width, behavior: 'instant' });
+    };
+    const down = (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      drag = { id: event.pointerId, x: event.clientX, left: viewport.scrollLeft };
+      viewport.setPointerCapture(event.pointerId);
+      viewport.classList.add('is-dragging');
+      event.preventDefault();
+    };
+    const move = (event) => {
+      if (!drag || drag.id !== event.pointerId) return;
+      viewport.scrollLeft = drag.left + drag.x - event.clientX;
+    };
+    const finish = (event) => {
+      if (!drag || drag.id !== event.pointerId) return;
+      const delta = drag.x - event.clientX;
+      const initial = Math.round(drag.left / Math.max(1, viewport.clientWidth));
+      const nearest = Math.round(viewport.scrollLeft / Math.max(1, viewport.clientWidth));
+      const destination = Math.abs(delta) > 55 ? (nearest === initial ? initial + Math.sign(delta) : nearest) : nearest;
+      drag = null;
+      viewport.classList.remove('is-dragging');
+      goToTeacher(destination);
+    };
+    const wheel = (event) => {
+      // Horizontal trackpad scrolling and Shift+wheel stay within the carousel.
+      // Ordinary vertical scrolling continues down the page.
+      if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+        event.stopPropagation();
+      }
+    };
+    viewport.addEventListener('scroll', onScroll, { passive: true });
+    viewport.addEventListener('pointerdown', down);
+    viewport.addEventListener('pointermove', move);
+    viewport.addEventListener('pointerup', finish);
+    viewport.addEventListener('pointercancel', finish);
+    viewport.addEventListener('lostpointercapture', finish);
+    viewport.addEventListener('wheel', wheel, { passive: false });
+    window.addEventListener('resize', resize);
+    return () => {
+      cancelAnimationFrame(frame);
+      viewport.removeEventListener('scroll', onScroll);
+      viewport.removeEventListener('pointerdown', down);
+      viewport.removeEventListener('pointermove', move);
+      viewport.removeEventListener('pointerup', finish);
+      viewport.removeEventListener('pointercancel', finish);
+      viewport.removeEventListener('lostpointercapture', finish);
+      viewport.removeEventListener('wheel', wheel);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
   return (
-    <section className="team-scroll" id="team" ref={rootRef} aria-label={copy.heading}>
-      <div className="team" ref={stageRef}>
+    <section className="team-scroll" id="team" aria-label={copy.heading}>
+      <div className="team">
         <div className="team__topline">
           <span>{copy.heading}</span>
           <span>{copy.slogan}</span>
         </div>
-        <div className="team__viewport" role="region" aria-roledescription="carousel" aria-label={copy.heading}>
-          <div className="team__track" ref={trackRef}>
+        <div className="team__viewport" ref={viewportRef} tabIndex={0} onKeyDown={event => { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); goToTeacher(activeRef.current + (event.key === "ArrowRight" ? 1 : -1)); } }} role="region" aria-roledescription="carousel" aria-label={copy.heading}>
+          <div className="team__track">
             {teachers.map((teacher, i) => {
               const localized = copy.teachers[i];
               return (
