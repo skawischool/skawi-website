@@ -14,30 +14,7 @@ const ukrainianServices = [
       'Успіхи учнів — складені іспити B1/B2',
     ],
   },
-  {
-    left: 'Слова стають розмовами',
-    right: 'А розмови відкривають можливості',
-    title: 'Польська для життя та роботи',
-    description: 'Розумієш польську, але складно говорити?',
-    benefits: [
-      'Комплексний курс — польська для життя',
-      'Кар’єра — підготовка до співбесід і переговорів',
-      'Жива мова — практика щоденного спілкування',
-      'Робоче середовище — взаємодія в команді',
-    ],
-  },
-  {
-    left: 'Чим ближче знайомишся з Польщею',
-    right: 'Тим швидше почуваєшся своїм',
-    title: 'Мова та адаптація в Польщі',
-    description: 'Адаптуйся до нового життя разом зі SKAWI.',
-    benefits: [
-      'Мова та культура — знайомство з Польщею',
-      'Індивідуальний підхід — навчання під твої цілі',
-      'Мовні іспити — підготовка та підтримка',
-      'Мовна адаптація — впевненість у спілкуванні',
-    ],
-  },
+
   {
     left: 'Тут усе починається з навчання',
     right: 'А продовжується спілкуванням',
@@ -51,7 +28,6 @@ const ukrainianServices = [
     ],
   },
 ];
-
 
 // Only text changes with the selected language; original CSS and animations are shared.
 const serviceTranslations = {
@@ -72,30 +48,7 @@ const serviceTranslations = {
           "Sukcesy uczniów — zdane egzaminy B1/B2"
         ]
       },
-      {
-        "left": "Słowa stają się rozmowami",
-        "right": "A rozmowy otwierają możliwości",
-        "title": "Polski do życia i pracy",
-        "description": "Rozumiesz polski, ale trudno Ci mówić?",
-        "benefits": [
-          "Kompleksowy kurs — polski do życia",
-          "Kariera — przygotowanie do rozmów o pracę i negocjacji",
-          "Żywy język — praktyka codziennej komunikacji",
-          "Środowisko pracy — współpraca w zespole"
-        ]
-      },
-      {
-        "left": "Im lepiej poznajesz Polskę",
-        "right": "Tym szybciej czujesz się jak u siebie",
-        "title": "Język i adaptacja w Polsce",
-        "description": "Odnajdź się w nowym życiu ze SKAWI.",
-        "benefits": [
-          "Język i kultura — poznawanie Polski",
-          "Indywidualne podejście — nauka pod Twoje cele",
-          "Egzaminy językowe — przygotowanie i wsparcie",
-          "Adaptacja językowa — pewność w komunikacji"
-        ]
-      },
+
       {
         "left": "Tu wszystko zaczyna się od nauki",
         "right": "A trwa dalej dzięki rozmowom",
@@ -127,30 +80,7 @@ const serviceTranslations = {
           "Student success — passed B1/B2 exams"
         ]
       },
-      {
-        "left": "Words become conversations",
-        "right": "And conversations open doors",
-        "title": "Polish for life and work",
-        "description": "Understand Polish but find speaking difficult?",
-        "benefits": [
-          "Comprehensive course — Polish for life",
-          "Career — preparation for interviews and negotiations",
-          "Living language — everyday communication practice",
-          "Workplace — communication within your team"
-        ]
-      },
-      {
-        "left": "The more you discover Poland",
-        "right": "The sooner you feel at home",
-        "title": "Language and adaptation in Poland",
-        "description": "Settle into your new life with SKAWI.",
-        "benefits": [
-          "Language and culture — discovering Poland",
-          "Individual approach — learning tailored to your goals",
-          "Language exams — preparation and support",
-          "Language adaptation — confidence in communication"
-        ]
-      },
+
       {
         "left": "It all begins with learning",
         "right": "And continues with conversation",
@@ -182,30 +112,7 @@ const serviceTranslations = {
           "Logros de alumnos — exámenes B1/B2 aprobados"
         ]
       },
-      {
-        "left": "Las palabras se vuelven conversaciones",
-        "right": "Y las conversaciones abren oportunidades",
-        "title": "Polaco para la vida y el trabajo",
-        "description": "¿Entiendes polaco, pero te cuesta hablar?",
-        "benefits": [
-          "Curso integral — polaco para la vida",
-          "Carrera — preparación para entrevistas y negociaciones",
-          "Idioma vivo — práctica de la comunicación diaria",
-          "Entorno laboral — colaboración en equipo"
-        ]
-      },
-      {
-        "left": "Cuanto más conoces Polonia",
-        "right": "Antes te sientes como en casa",
-        "title": "Idioma y adaptación en Polonia",
-        "description": "Adáptate a tu nueva vida con SKAWI.",
-        "benefits": [
-          "Idioma y cultura — descubrir Polonia",
-          "Enfoque individual — aprendizaje según tus metas",
-          "Exámenes de idiomas — preparación y apoyo",
-          "Adaptación lingüística — confianza al comunicarte"
-        ]
-      },
+
       {
         "left": "Todo empieza con el aprendizaje",
         "right": "Y continúa con las conversaciones",
@@ -237,30 +144,7 @@ const serviceTranslations = {
           "Успехи учеников — сданные экзамены B1/B2"
         ]
       },
-      {
-        "left": "Слова становятся разговорами",
-        "right": "А разговоры открывают возможности",
-        "title": "Польский для жизни и работы",
-        "description": "Понимаешь польский, но сложно говорить?",
-        "benefits": [
-          "Комплексный курс — польский для жизни",
-          "Карьера — подготовка к собеседованиям и переговорам",
-          "Живой язык — практика повседневного общения",
-          "Рабочая среда — взаимодействие в команде"
-        ]
-      },
-      {
-        "left": "Чем ближе знакомишься с Польшей",
-        "right": "Тем быстрее чувствуешь себя своим",
-        "title": "Язык и адаптация в Польше",
-        "description": "Адаптируйся к новой жизни со SKAWI.",
-        "benefits": [
-          "Язык и культура — знакомство с Польшей",
-          "Индивидуальный подход — обучение под твои цели",
-          "Языковые экзамены — подготовка и поддержка",
-          "Языковая адаптация — уверенность в общении"
-        ]
-      },
+
       {
         "left": "Здесь всё начинается с обучения",
         "right": "А продолжается общением",

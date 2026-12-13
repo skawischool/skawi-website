@@ -1,7 +1,7 @@
 .services-scroll {
   position: relative;
   
-  height: calc(1002px + 270vh);
+  height: calc(1002px + 90vh);
   background: #023536;
 }
 
@@ -296,7 +296,7 @@
   }
   /* Keep the pinned stage fully within a 1440px desktop viewport. */
   .services-scroll {
-    height: calc(100svh + 270vh);
+    height: calc(100svh + 90vh);
   }
   .services {
     height: 100svh;
@@ -335,7 +335,7 @@
 
 @media (max-width: 1100px) {
   .services-scroll {
-    height: calc(100svh + 270vh);
+    height: calc(100svh + 90vh);
   }
   .services {
     height: 100svh;
@@ -377,7 +377,7 @@
 
 @media (max-width: 650px) {
   .services-scroll {
-    height: calc(100svh + 270vh);
+    height: calc(100svh + 90vh);
   }
   .services {
     height: 100svh;
@@ -579,7 +579,7 @@
 
 /* Mobile services: centered introductory copy and vertically centered slide. */
 @media (max-width:767px) {
-  .services-scroll {height:calc(max(650px,100svh) + 270vh);}
+  .services-scroll {height:calc(max(650px,100svh) + 90vh);}
   .services {height:100svh;min-height:650px;}
   .services .services__nav {display:none;}
   .services .services__eyebrow,
@@ -632,7 +632,7 @@
   .services .services__pagination {bottom:4%;}
 }
 @media (min-width:768px) and (max-width:1100px) {
-  .services-scroll {height:calc(max(780px,100svh) + 270vh);}
+  .services-scroll {height:calc(max(780px,100svh) + 90vh);}
   .services .services__deck {top:90px;height:calc(100% - 340px);transform:translateX(-50%);}
   .services .services__card-inner {top:50%;}
   .services .services__title,.services .services__benefits li,.services .services__nav-item {white-space:normal;}
