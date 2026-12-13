@@ -32,7 +32,8 @@ export default function Contacts({ language = 'UA' }) {
       <p className="contacts__intro">{intro}</p>
       <address className="contacts__details">
         <ContactLink icon="location" href={mapUrl} external>{address}<br />91-463 Łódź</ContactLink>
-        <ContactLink icon="phone" href="tel:+48535228262">+48 535 228 262</ContactLink>
+        <ContactLink icon="phone" href="tel:+48535228264">+48 535 228 264</ContactLink>
+        <ContactLink icon="phone" href="tel:+48725220935">+48 725 220 935</ContactLink>
         <ContactLink icon="instagram" href={instagram} external>@skawi.pl_school</ContactLink>
         <ContactLink icon="facebook" href={facebook} external>Facebook</ContactLink>
       </address>

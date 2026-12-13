@@ -243,7 +243,8 @@
   .contacts .contacts__link img {width:26px;height:26px;flex:0 0 26px;}
   .contacts .contacts__link span {min-width:0;overflow-wrap:anywhere;}
   .contacts .contacts__details > .contacts__link:nth-child(1) {order:3;}
-  .contacts .contacts__details > .contacts__link:nth-child(2) {order:4;margin-top:8px;}
+  .contacts .contacts__details > .contacts__link:nth-child(2),
+  .contacts .contacts__details > .contacts__link:nth-child(3) {order:4;margin-top:8px;}
   .contacts .contacts__map {
     order:5;width:100%;margin:24px 0;
     height:376px;border-radius:20px;background:#EAF4F0;
@@ -251,8 +252,8 @@
   .contacts .contacts__map img {
     width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:left center;
   }
-  .contacts .contacts__details > .contacts__link:nth-child(3) {order:6;}
-  .contacts .contacts__details > .contacts__link:nth-child(4) {order:7;margin-top:8px;}
+  .contacts .contacts__details > .contacts__link:nth-child(4) {order:7;}
+  .contacts .contacts__details > .contacts__link:nth-child(5) {order:8;margin-top:8px;}
 }
 @media (max-width:360px) {
   .contacts .contacts__content h2 {font-size:29px;}
@@ -275,4 +276,10 @@
   .contacts .contacts__details {position:static;transform:none;margin:clamp(42px,5vw,76px) 0 0;max-width:100%;width:min(510px,100%);}
   .contacts .contacts__link {min-height:76px;padding:12px 20px;}
   .contacts .contacts__quote {max-width:48%;white-space:normal;text-wrap:balance;}
+}
+
+/* Keep five contact rows clear of the heading on wide screens. */
+@media (min-width:1551px) {
+  .contacts__details {gap:12px;}
+  .contacts__link {min-height:76px;}
 }
