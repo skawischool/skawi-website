@@ -397,3 +397,15 @@ main > .pricing {
   .level-test-modal .level-test__actions .pricing__cta-label,
   .level-test-section .level-test__card .pricing__cta-label {white-space:normal;overflow-wrap:break-word;}
 }
+
+/* Hero pretitle: approved desktop typography; mobile remains unchanged. */
+@media (min-width:768px) {
+  .hero .hero__pretitle {
+    color: #023536;
+    font-family: Inter;
+    font-size: 70px;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 90%;
+  }
+}
