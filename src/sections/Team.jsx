@@ -76,6 +76,7 @@ const pad = (number) => String(number).padStart(2, '0');
 
 export default function Team({ language = 'UA' }) {
   const copy = translations[language] ?? translations.UA;
+  const arrowLabels = ({"UA":["Попередній викладач","Наступний викладач"],"PL":["Poprzedni nauczyciel","Następny nauczyciel"],"EN":["Previous teacher","Next teacher"],"SP":["Profesor anterior","Siguiente profesor"],"RU":["Предыдущий преподаватель","Следующий преподаватель"]})[language] ?? ["Попередній викладач","Наступний викладач"];
   const viewportRef = useRef(null);
   const activeRef = useRef(0);
   const [active, setActive] = useState(0);
@@ -191,6 +192,9 @@ export default function Team({ language = 'UA' }) {
           </div>
         </div>
         <div className="team__controls">
+          <button type="button" className="team__arrow team__arrow--prev" aria-label={arrowLabels[0]} disabled={active === 0} onClick={() => goToTeacher(active - 1)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
           <div className="team__pagination" aria-label={pad(active + 1) + ' / ' + pad(teachers.length)}>
             <span>{pad(active + 1)}</span>
             <div className="team__progress">
@@ -207,6 +211,9 @@ export default function Team({ language = 'UA' }) {
             </div>
             <span>{pad(teachers.length)}</span>
           </div>
+          <button type="button" className="team__arrow team__arrow--next" aria-label={arrowLabels[1]} disabled={active === teachers.length - 1} onClick={() => goToTeacher(active + 1)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
         </div>
       </div>
     </section>

@@ -575,3 +575,22 @@
 .team .team__viewport.is-dragging {scroll-snap-type:none;cursor:grabbing;}
 .team .team__track {will-change:auto;}
 .team .team__slide {scroll-snap-align:start;scroll-snap-stop:always;}
+
+/* Explicit previous/next controls for the manual team carousel. */
+.team .team__controls {gap:16px;pointer-events:none;}
+.team .team__pagination,.team .team__arrow {pointer-events:auto;}
+.team .team__arrow {
+  display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
+  padding:0;border:1px solid #A2E1CD;border-radius:50%;
+  color:#A2E1CD;background:transparent;cursor:pointer;
+  transition:background .3s ease,color .3s ease,opacity .3s ease,transform .3s ease;
+}
+.team .team__arrow:disabled {opacity:.3;cursor:default;}
+@media (hover:hover) {.team .team__arrow:not(:disabled):hover {background:#A2E1CD;color:#023536;}}
+.team .team__arrow:not(:disabled):active {transform:scale(.92);}
+@media(max-width:767px) {
+  .team .team__controls {gap:12px;}
+  .team .team__pagination {flex:1;min-width:0;max-width:245px;}
+  .team .team__progress {min-width:0;}
+}
+@media(prefers-reduced-motion:reduce) {.team .team__arrow {transition:none;}}
