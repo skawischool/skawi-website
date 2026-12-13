@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import './Benefits.css';
 
 const copy = {
@@ -152,73 +152,39 @@ const photo = import.meta.env.BASE_URL + 'images/Benefits-Content%20v.2.webp';
 
 export default function Benefits({ language = 'UA' }) {
   const data = copy[language] ?? copy.UA;
-  const root = useRef(null);
-  const stage = useRef(null);
-  const cards = useRef([]);
-  const progressRef = useRef(0);
-  const activeRef = useRef(0);
   const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const section = root.current;
-    const sticky = stage.current;
-    if (!section || !sticky) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-    let previous = 0;
-    const goal = () => {
-      const travel = section.offsetHeight - sticky.offsetHeight;
-      if (travel <= 0) return 0;
-      // Leave a short hold at the beginning and end of the pinned sequence.
-      const fraction = clamp(-section.getBoundingClientRect().top / travel, 0, 1);
-      return clamp((fraction - .07) / .86 * 3, 0, 3);
-    };
-    const paint = p => {
-      const index = clamp(Math.round(p), 0, 3);
-      cards.current.forEach((el, i) => {
-        if (!el) return;
-        const d = p - i;
-        // Move only the copy. The glass and its shadow never move.
-        // Use a single visible text group at a time to avoid ghosting.
-        const opacity = motion.matches ? Number(i === index) : 1 - ease(clamp(Math.abs(d) / .5, 0, 1));
-        const shift = motion.matches ? 0 : -Math.sign(d) * ease(clamp(Math.abs(d) / .5, 0, 1)) * 24;
-        el.style.visibility = opacity > 0 ? 'visible' : 'hidden';
-        el.style.opacity = String(opacity);
-        el.style.transform = 'translate3d(0,' + shift + 'px,0)';
-      });
-      if (index !== activeRef.current) {
-        activeRef.current = index;
-        setActive(index);
-      }
-    };
-    const tick = now => {
-      frame = 0;
-      const target = goal();
-      const dt = previous ? Math.min(.05, (now - previous) / 1000) : 1 / 60;
-      previous = now;
-      const next = motion.matches ? target : progressRef.current + (target - progressRef.current) * (1 - Math.exp(-dt * 12));
-      progressRef.current = Math.abs(next - target) < .001 ? target : next;
-      paint(progressRef.current);
-      if (progressRef.current !== target) frame = requestAnimationFrame(tick);
-      else previous = 0;
-    };
-    const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
-    progressRef.current = goal();
-    paint(progressRef.current);
-    window.addEventListener('scroll', wake, { passive: true });
-    window.addEventListener('resize', wake);
-    motion.addEventListener('change', wake);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', wake);
-      window.removeEventListener('resize', wake);
-      motion.removeEventListener('change', wake);
-    };
-  }, []);
+  const gesture = useRef(null);
+  const labels = ({UA:['Попередня перевага','Наступна перевага'],PL:['Poprzednia zaleta','Następna zaleta'],EN:['Previous benefit','Next benefit'],SP:['Ventaja anterior','Siguiente ventaja'],RU:['Предыдущее преимущество','Следующее преимущество']})[language] ?? ['Попередня перевага','Наступна перевага'];
+  const last = data.cards.length - 1;
+  const choose = index => setActive(Math.max(0, Math.min(last, index)));
+  const step = direction => setActive(index => Math.max(0, Math.min(last, index + direction)));
+  const pointerDown = event => {
+    if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    gesture.current = {id:event.pointerId,x:event.clientX,y:event.clientY};
+    if (event.pointerType === 'mouse') event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const pointerEnd = event => {
+    const start = gesture.current;
+    gesture.current = null;
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x, dy = event.clientY - start.y;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) step(dx < 0 ? 1 : -1);
+  };
+  const wheelGesture = useRef({time:0,total:0,locked:false});
+  const onWheel = event => {
+    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) && !event.shiftKey) return;
+    event.stopPropagation();
+    const now = performance.now(), state = wheelGesture.current;
+    if (now - state.time > 180) {state.total=0;state.locked=false;}
+    state.time=now;
+    if (state.locked) return;
+    state.total += (event.deltaX || event.deltaY) * (event.deltaMode === 1 ? 16 : 1);
+    if (Math.abs(state.total) >= 45) {step(state.total > 0 ? 1 : -1);state.locked=true;}
+  };
 
   return (
-    <section className="benefits-scroll" id="benefits" ref={root} aria-labelledby="benefits-heading">
-      <div className="benefits" ref={stage}>
+    <section className="benefits-scroll" id="benefits" aria-labelledby="benefits-heading">
+      <div className="benefits">
         <div className="benefits__upper">
           <div className="benefits__left">
             <img className="benefits__photo" src={photo} alt="" loading="lazy" decoding="async" />
@@ -228,9 +194,9 @@ export default function Benefits({ language = 'UA' }) {
                 <img className="benefits__card-photo" src={photo} alt="" loading="lazy" decoding="async" />
                 <div className="benefits__card-tint" />
               </div>
-              <div className="benefits__copy-window">
+              <div className="benefits__copy-window" role="region" aria-roledescription="carousel" aria-label={data.heading} tabIndex={0} onPointerDown={pointerDown} onPointerUp={pointerEnd} onPointerCancel={() => {gesture.current=null;}} onWheel={onWheel} onKeyDown={event => {if (event.key === "ArrowRight" || event.key === "ArrowLeft") {event.preventDefault();step(event.key === "ArrowRight" ? 1 : -1);}}}>
                 {data.cards.map(([title, description], i) => (
-                  <article key={i} ref={el => { cards.current[i] = el; }} className="benefits__card" aria-hidden={i !== active}>
+                  <article key={i} className={`benefits__card ${i === active ? "is-active" : ""}`} aria-hidden={i !== active} inert={i !== active}>
                     <div className="benefits__card-number">{number(i)}</div>
                     <div className="benefits__card-line" aria-hidden="true" />
                     <h3>{title}</h3>
@@ -246,10 +212,14 @@ export default function Benefits({ language = 'UA' }) {
           </div>
         </div>
         <div className="benefits__banner">
-          <div className="benefits__pagination" aria-label={number(active) + ' / 04'}>
+          <div className="benefits__controls">
+          <button type="button" className="benefits__arrow" aria-label={labels[0]} disabled={active === 0} onClick={() => step(-1)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+          <div className="benefits__pagination" aria-label={number(active) + " / " + number(last)}>
             <span>{number(active)}</span>
-            <div className="benefits__segments" aria-hidden="true">{data.cards.map((_, i) => <i key={i} className={i <= active ? 'is-filled' : ''} />)}</div>
-            <span>04</span>
+            <div className="benefits__segments">{data.cards.map(([title], i) => <button key={i} type="button" aria-label={title} aria-current={i === active ? "true" : undefined} onClick={() => choose(i)} className={i <= active ? "is-filled" : ""} />)}</div>
+            <span>{number(last)}</span>
+          </div>
+          <button type="button" className="benefits__arrow" aria-label={labels[1]} disabled={active === last} onClick={() => step(1)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
           </div>
           <p className="benefits__motto">{data.motto}</p>
         </div>

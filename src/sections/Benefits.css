@@ -654,3 +654,27 @@
   .benefits .benefits__heading {top:32px;}
   .benefits .benefits__deck {top:25%;height:68%;}
 }
+
+/* Manual benefits carousel: retain the stationary frosted glass surface. */
+.benefits-scroll {height:auto;}
+.benefits {position:relative;top:auto;}
+.benefits .benefits__copy-window {touch-action:pan-y;cursor:grab;user-select:none;}
+.benefits .benefits__copy-window:active {cursor:grabbing;}
+.benefits .benefits__card {visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .2s ease,transform .28s ease,visibility 0s linear .2s;}
+.benefits .benefits__card.is-active {visibility:visible;opacity:1;transform:none;transition:opacity .3s ease .18s,transform .3s ease .18s,visibility 0s linear .18s;}
+.benefits__controls {position:absolute;left:9.862%;width:32.5%;display:flex;align-items:center;gap:16px;}
+.benefits .benefits__pagination {position:static;flex:1;min-width:0;width:auto;}
+.benefits__segments button {position:relative;height:20px;padding:0;border:0;background:transparent;cursor:pointer;}
+.benefits__segments button::after {content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(162,225,205,.27);transition:background .3s ease;}
+.benefits__segments button.is-filled::after {background:#A2E1CD;}
+.benefits__arrow {display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid #A2E1CD;border-radius:50%;color:#A2E1CD;background:transparent;cursor:pointer;transition:background .3s ease,color .3s ease,opacity .3s ease,transform .3s ease;}
+.benefits__arrow:disabled {opacity:.3;cursor:default;}
+@media(hover:hover) {.benefits__arrow:not(:disabled):hover {background:#A2E1CD;color:#023536;}}
+.benefits__arrow:not(:disabled):active {transform:scale(.92);}
+@media(max-width:800px) {
+  .benefits__controls {position:static;width:min(100%,360px);gap:12px;}
+  .benefits .benefits__pagination {max-width:245px;}
+  .benefits__banner {gap:10px;}
+  .benefits {min-height:760px;height:max(100svh,760px);}
+}
+@media(prefers-reduced-motion:reduce) {.benefits .benefits__card,.benefits .benefits__card.is-active,.benefits__arrow {transition:none;transform:none;}}
